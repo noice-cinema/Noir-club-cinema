@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#080808" />
+<title>NOIR CLUB — Онлайн-кинотеатр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--text:#f7f7f7;--muted:#929292;--accent:#fff;--radius:22px;--max:1440px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.07),transparent 28%),radial-gradient(circle at 88% 55%,rgba(255,255,255,.035),transparent 32%),var(--bg);color:var(--text);font-family:Manrope,Jura,sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{width:min(100% - 48px,var(--max));margin:auto}
+.topbar{height:82px;display:flex;align-items:center;gap:34px;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:20;background:rgba(8,8,8,.78);backdrop-filter:blur(22px)}.topbar-inner{display:flex;align-items:center;width:min(100% - 48px,var(--max));margin:auto;gap:36px}.logo{font-size:27px;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,#777,#fff,#888);background-size:200%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 5s linear infinite;white-space:nowrap}.logo small{font-size:9px;letter-spacing:2px;display:block;margin-top:-3px;text-align:center;color:#aaa;-webkit-text-fill-color:#aaa}.nav{display:flex;gap:26px;align-items:center}.nav a{font-size:13px;color:#999;text-decoration:none;transition:.2s}.nav a:hover,.nav a.active{color:#fff}.search{margin-left:auto;position:relative;width:min(340px,30vw)}.search input{width:100%;height:43px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.055);color:#fff;padding:0 42px 0 15px;outline:none;transition:.25s}.search input:focus{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.09)}.search span{position:absolute;right:14px;top:10px;color:#aaa;font-size:18px}.profile{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#777);color:#080808;font-weight:800;display:grid;place-items:center}
+main{padding:34px 0 90px}.hero{min-height:390px;border:1px solid var(--line);border-radius:30px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:clamp(24px,5vw,58px);background:radial-gradient(ellipse at 75% 30%,rgba(180,180,180,.32),transparent 25%),radial-gradient(ellipse at 82% 65%,rgba(90,90,90,.5),transparent 38%),linear-gradient(110deg,#242424 0%,#111 50%,#292929 100%);box-shadow:0 25px 70px rgba(0,0,0,.4)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 70%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 65%)}.hero:after{content:"NOIR";position:absolute;right:5%;top:5%;font-size:clamp(90px,18vw,230px);font-weight:800;letter-spacing:-.09em;color:rgba(255,255,255,.045);line-height:1}.hero-content{position:relative;z-index:1;max-width:570px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c5c5c5;margin-bottom:14px}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-2px;margin-bottom:15px}.hero p{max-width:490px;color:#c1c1c1;font-size:14px;line-height:1.7}.hero-meta{display:flex;gap:13px;align-items:center;color:#ddd;font-size:12px;margin:20px 0}.rating{padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid var(--line);font-weight:800}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:13px;padding:12px 19px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px);font-size:13px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.17)}.btn.primary{background:#fff;color:#080808;border-color:#fff}.btn.primary:hover{background:#ddd}
+.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h2{font-size:20px;letter-spacing:-.5px}.section-head a{font-size:12px;color:#aaa;text-decoration:none}.section-head a:hover{color:#fff}.chips{display:flex;gap:9px;overflow:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:30px;padding:9px 16px;font-size:12px;color:#aaa}.chip.active,.chip:hover{background:#fff;color:#080808;border-color:#fff}
+.movie-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.movie-card{min-width:0;cursor:pointer;transition:transform .25s}.movie-card:hover{transform:translateY(-5px)}.poster{aspect-ratio:2/3;border-radius:17px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,#343434,#111);box-shadow:0 12px 28px rgba(0,0,0,.3)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.25),transparent 24%),linear-gradient(155deg,transparent 30%,rgba(0,0,0,.85))}.poster:after{content:attr(data-mark);position:absolute;left:12px;bottom:15px;right:10px;font-size:clamp(17px,2vw,26px);font-weight:800;letter-spacing:-1px;line-height:1.05;text-shadow:0 3px 14px #000}.poster .poster-year{position:absolute;top:10px;left:10px;font-size:10px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);z-index:1}.poster .poster-rating{position:absolute;right:9px;top:9px;background:rgba(255,255,255,.92);color:#080808;padding:5px 7px;border-radius:7px;font-size:10px;font-weight:800;z-index:1}.poster.p1{background:linear-gradient(145deg,#5b5149,#161616 65%)}.poster.p2{background:linear-gradient(145deg,#34434a,#101316 65%)}.poster.p3{background:linear-gradient(145deg,#51433c,#171311 65%)}.poster.p4{background:linear-gradient(145deg,#3b3d51,#101018 65%)}.poster.p5{background:linear-gradient(145deg,#4a4b3b,#11120e 65%)}.poster.p6{background:linear-gradient(145deg,#4c3b48,#130e13 65%)}.movie-title{font-size:13px;font-weight:700;margin:10px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-sub{font-size:11px;color:var(--muted)}
+.feature-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}.feature{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:21px;min-height:115px;backdrop-filter:blur(15px)}.feature strong{display:block;font-size:15px;margin-bottom:7px}.feature p{font-size:12px;color:var(--muted);line-height:1.5}.feature .symbol{font-size:21px;margin-bottom:10px}
+.footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#666;font-size:11px;display:flex;justify-content:space-between;gap:20px}
+.mobile-nav{display:none}.mobile-search{display:none}
+@keyframes shine{to{background-position:200% center}}
+@media(max-width:1100px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:350px}.nav{gap:17px}}
+@media(max-width:700px){.shell{width:calc(100% - 30px)}.topbar{height:66px}.topbar-inner{width:calc(100% - 30px);gap:14px}.logo{font-size:23px}.logo small{font-size:8px}.nav{display:none}.search{display:none}.profile{margin-left:auto;width:37px;height:37px}.mobile-search{display:block;margin:18px 0 22px;position:relative}.mobile-search input{width:100%;height:46px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:#fff;padding:0 44px 0 15px;outline:none}.mobile-search span{position:absolute;right:15px;top:11px;color:#aaa;font-size:18px}main{padding:0 0 100px}.hero{min-height:410px;border-radius:23px;padding:24px}.hero h1{font-size:39px}.hero p{font-size:12px}.hero:after{font-size:100px;right:2%;top:9%}.hero-meta{margin:14px 0}.btn{padding:11px 14px;font-size:12px}.section{margin-top:31px}.section-head h2{font-size:17px}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.poster{border-radius:14px}.poster:after{font-size:23px}.movie-title{font-size:12px}.feature-strip{grid-template-columns:1fr;gap:9px}.feature{min-height:unset;padding:16px}.footer{padding-bottom:20px;display:block;line-height:1.8}.mobile-nav{position:fixed;display:flex;left:15px;right:15px;bottom:calc(12px + env(safe-area-inset-bottom));height:65px;z-index:30;border:1px solid rgba(255,255,255,.15);border-radius:24px;background:rgba(22,22,22,.78);backdrop-filter:blur(24px) saturate(150%);box-shadow:0 15px 40px rgba(0,0,0,.55);align-items:center;justify-content:space-around}.mobile-nav a{color:#858585;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;min-width:58px}.mobile-nav a span{font-size:19px}.mobile-nav a.active{color:#fff}.desktop-only{display:none}}
+@media(min-width:701px){.mobile-search{display:none}}
+
+/* API + real catalogue */
+.api-tools{display:flex;align-items:center;gap:10px;margin:18px 0 0;color:#888;font-size:11px;flex-wrap:wrap}.api-status{display:inline-flex;align-items:center;gap:7px}.api-dot{width:7px;height:7px;border-radius:50%;background:#777}.api-dot.ok{background:#9ee6ad;box-shadow:0 0 10px #9ee6ad}.api-btn{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 12px;color:#ddd;font-size:11px}.api-btn:hover{background:#fff;color:#080808}.api-note{color:#888;font-size:11px;line-height:1.6;margin-top:12px}.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.poster:before,.poster:after{pointer-events:none}.poster.has-image:before{background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%)}.movie-card .movie-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.loading-state{grid-column:1/-1;color:#888;padding:35px 0;text-align:center;font-size:13px}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#111;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 25px 80px #000}.modal h3{font-size:21px;margin-bottom:8px}.modal p{font-size:13px;color:#aaa;line-height:1.7}.modal input{width:100%;margin:16px 0 10px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#080808;color:white;outline:none}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.detail-layout{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:16px}.detail-poster{width:100%;border-radius:14px}.detail-meta{color:#aaa;font-size:12px;margin:9px 0 13px}.detail-overview{font-size:13px;color:#ccc;line-height:1.65}.search-hint{color:#777;font-size:11px;margin-top:8px;display:none}
+@media(max-width:700px){.api-tools{margin-top:14px}.detail-layout{grid-template-columns:100px 1fr}.modal{padding:19px}}
+
+
+/* NOIR player overlay */
+.player-backdrop{position:fixed;inset:0;z-index:120;background:#050505;display:none;overflow:auto}
+.player-backdrop.open{display:block}
+.player-shell{width:min(100% - 32px,1240px);margin:0 auto;padding:22px 0 42px}
+.player-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.player-back{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 15px;color:#eee;font-size:12px}
+.player-brand{font-weight:800;letter-spacing:3px;color:#eee}.player-brand span{display:block;text-align:center;font-size:9px;color:#888;letter-spacing:2px}
+.player-heading{margin:8px 0 16px}.player-heading h2{font-size:clamp(22px,4vw,34px);margin-bottom:5px}.player-heading p{color:#888;font-size:12px}
+.player-screen{width:100%;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#1a1a1a,#050505 70%);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;display:grid;place-items:center}
+.player-screen iframe{width:100%;height:100%;border:0;background:#000}.player-empty{text-align:center;padding:24px;max-width:560px}.player-empty .play-symbol{font-size:42px;color:#777;margin-bottom:12px}.player-empty h3{font-size:18px;margin-bottom:8px}.player-empty p{font-size:12px;color:#888;line-height:1.7}
+.player-source{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.player-source label{display:block;font-size:12px;color:#bbb;margin-bottom:9px}.player-source-row{display:flex;gap:9px}.player-source input{flex:1;min-width:0;background:#0b0b0b;border:1px solid var(--line);border-radius:11px;padding:12px;color:#fff;outline:none}.player-source small{display:block;color:#777;font-size:11px;line-height:1.6;margin-top:10px}.player-error{color:#ffaaaa;font-size:12px;margin-top:9px;min-height:16px}
+@media(max-width:600px){.player-shell{width:calc(100% - 24px);padding-top:14px}.player-screen{border-radius:13px}.player-source{padding:14px}.player-source-row{flex-direction:column}.player-source-row .btn{width:100%}}
+
+
+/* NOIR CLUB accounts */
+.account-summary{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;margin:14px 0}.account-summary strong{display:block;font-size:14px;margin-bottom:4px}.account-summary small{color:#999;font-size:11px}.usage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.usage-cell{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.usage-cell b{display:block;font-size:22px}.usage-cell span{font-size:10px;color:#999}.auth-tabs{display:flex;gap:8px;margin:15px 0}.auth-tabs button{flex:1}.modal .field-label{display:block;font-size:11px;color:#aaa;margin:10px 0 5px}.modal .field-input{margin:0 0 8px}.account-error{font-size:12px;color:#ffaaaa;min-height:18px;margin-top:8px}.admin-tag{display:inline-block;border:1px solid #d5bd79;color:#e8d49a;border-radius:20px;padding:4px 8px;font-size:10px;margin-left:7px}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="logo" href="#home" style="text-decoration:none">NOIR<small>CLUB</small></a>
+  <nav class="nav"><a class="active" href="#home">Главная</a><a href="#popular">Фильмы</a><a href="#series">Сериалы</a><a href="#genres">Жанры</a></nav>
+  <label class="search"><input id="desktopSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
+  <button class="profile" id="accountButton" aria-label="Аккаунт">В</button>
+</div></header>
+<main class="shell" id="home">
+  <label class="mobile-search"><input id="mobileSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
+  <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span><button class="api-btn" id="apiSettings">⚙ Подключить каталог</button><span id="apiCredit"></span></div>
+  <section class="hero">
+    <div class="hero-content"><div class="eyebrow" id="heroEyebrow">ТВОЙ КИНОВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</div><h1 id="heroTitle">Истории,<br>которые остаются.</h1><p id="heroOverview">Открывай новые миры, возвращайся к любимым историям и выбирай, что посмотреть сегодня.</p><div class="hero-meta"><span class="rating" id="heroRating">NOIR</span><span id="heroYear">Кино и сериалы</span><span id="heroGenres">Твоя следующая история</span></div><div class="actions"><button class="btn primary" id="heroWatch">▶ Смотреть</button><button class="btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">К каталогу</button></div></div>
+  </section>
+  <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры →</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section></section>
+  <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все →</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Добавь ключ TMDB, чтобы загрузить реальные фильмы.</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
+  <section class="section" id="series"><div class="section-head"><h2>Почему NOIR</h2></div><div class="feature-strip"><div class="feature"><div class="symbol">◈</div><strong>Всё в одном месте</strong><p>Удобный каталог фильмов и сериалов с быстрым поиском.</p></div><div class="feature"><div class="symbol">⌕</div><strong>Легко найти</strong><p>Подборки и жанры помогут выбрать фильм под настроение.</p></div><div class="feature"><div class="symbol">▣</div><strong>На любом экране</strong><p>Интерфейс адаптируется под телефон, планшет и компьютер.</p></div></div></section>
+  <footer class="footer"><span>© 2026 NOIR CLUB</span><span>Данные и постеры: TMDB · Не связан с TMDB и не одобрен им</span></footer>
+</main>
+<nav class="mobile-nav"><a class="active" href="#home"><span>⌂</span>Главная</a><a href="#popular"><span>▣</span>Фильмы</a><a href="#genres"><span>⌕</span>Поиск</a><a href="#series"><span>♡</span>Моё</a></nav>
+
+
+<div class="modal-backdrop" id="accountModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>Аккаунт NOIR CLUB</h3><button class="api-btn" id="closeAccount">✕</button></div>
+  <div id="authPanel"><p>Войди или создай аккаунт, чтобы сохранять дневной лимит просмотров.</p><div class="auth-tabs"><button class="btn primary" id="showLogin">Войти</button><button class="btn" id="showRegister">Регистрация</button></div><label class="field-label" for="authEmail">Электронная почта</label><input class="field-input" id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"><label class="field-label" for="authPassword">Пароль</label><input class="field-input" id="authPassword" type="password" autocomplete="current-password" placeholder="Минимум 8 символов"><div class="modal-actions"><button class="btn primary" id="authSubmit">Войти</button></div><div class="account-error" id="authError"></div></div>
+  <div id="signedPanel" style="display:none"><div class="account-summary"><strong id="accountEmail">Пользователь</strong><small id="accountRole">Стандартный аккаунт</small><div class="usage-grid"><div class="usage-cell"><b id="filmUsage">0 / 3</b><span>Фильмы сегодня</span></div><div class="usage-cell"><b id="episodeUsage">0 / 5</b><span>Сериалы сегодня</span></div></div></div><p class="api-note" id="usageHint">Лимиты обновляются каждый день.</p><div class="modal-actions"><button class="btn" id="refreshUsage">Обновить</button><button class="btn" id="signOut">Выйти</button></div><div class="account-error" id="signedError"></div></div>
+  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:14px"><strong style="font-size:13px">Подключение аккаунтов</strong><p class="api-note">Для входа нужен проект Supabase. Вставь URL проекта и публичный anon key. Секретный service_role key сюда вставлять нельзя.</p><label class="field-label" for="supabaseUrl">Supabase Project URL</label><input class="field-input" id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co"><label class="field-label" for="supabaseAnon">Supabase anon / publishable key</label><input class="field-input" id="supabaseAnon" type="password" placeholder="eyJ... или sb_publishable_..."><div class="modal-actions"><button class="btn primary" id="saveSupabase">Сохранить подключение</button></div><p class="api-note">После сохранения настрой таблицы и функции SQL из файла-инструкции в Supabase.</p></div>
+</div></div>
+
+<div class="modal-backdrop" id="apiModal"><div class="modal"><h3>Подключение каталога</h3><p>TMDB загружает фильмы, описания и постеры. Дополнительный ключ Kinopoisk API нужен, чтобы автоматически находить настоящий ID Кинопоиска и открывать страницу фильма на r.vtop.to.</p><label class="api-note" for="apiKeyInput">TMDB Read Access Token</label><input id="apiKeyInput" type="password" placeholder="Вставь TMDB API Read Access Token" autocomplete="off"><label class="api-note" for="kpApiKeyInput">Kinopoisk API key (обязателен для ID)</label><input id="kpApiKeyInput" type="password" placeholder="Вставь X-API-KEY от api.poiskkino.dev" autocomplete="off"><div class="modal-actions"><button class="btn primary" id="saveApiKey">Сохранить ключи</button><button class="btn" id="getApiKey">Получить ключ TMDB</button><button class="btn" id="getKpApiKey">Получить ключ Kinopoisk API</button><button class="btn" id="closeApiModal">Закрыть</button></div><p class="api-note">Ключи сохраняются только в этом браузере. Не отправляй их в чат и не публикуй в открытом коде. Для публичного сайта безопаснее перенести запросы на сервер.</p></div></div>
+<div class="modal-backdrop" id="movieModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="detailTitle">Фильм</h3><button class="api-btn" id="closeMovieModal">✕</button></div><div class="detail-layout"><img class="detail-poster" id="detailPoster" alt="Постер фильма"><div><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="modal-actions"><button class="btn primary" id="detailWatch">▶ Найти на Кинопоиске</button></div></div></div><p class="api-note" id="kpMatchStatus">ID Кинопоиска будет определён автоматически при нажатии «Смотреть».</p><p class="api-note">Информация и изображения предоставлены TMDB.</p></div></div>
+
+<div class="player-backdrop" id="playerModal" aria-hidden="true">
+  <div class="player-shell">
+    <div class="player-top"><button class="player-back" id="playerBack">← Назад к фильму</button><div class="player-brand">NOIR<span>CINEMA</span></div></div>
+    <div class="player-heading"><h2 id="playerTitle">Просмотр фильма</h2><p id="playerSubtitle">NOIR CLUB · Плеер</p></div>
+    <div class="player-screen" id="playerScreen"><div class="player-empty"><div class="play-symbol">▷</div><h3>Источник ещё не подключён</h3><p>После определения ID откроется страница фильма на r.vtop.to.</p></div></div>
+    <div class="player-source"><label for="playerUrl">Источник видеоплеера (можно заменить на другую разрешённую HTTPS-ссылку)</label><div class="player-source-row"><input id="playerUrl" type="url" inputmode="url" placeholder="https://example.com/embed/..." autocomplete="off"><button class="btn primary" id="loadPlayer">Открыть плеер</button></div><div class="player-error" id="playerError"></div><small>Кнопка просмотра открывает страницу фильма на r.vtop.to по настоящему ID Кинопоиска. Если ID не найден, сайт покажет ошибку и не откроет неработающий поиск.</small></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const API_BASE='https://api.themoviedb.org/3';
+const IMG='https://image.tmdb.org/t/p/';
+let apiToken=localStorage.getItem('noir_tmdb_token')||'';
+let kpApiToken=localStorage.getItem('noir_kp_api_token')||'';
+let activeMovie=null;
+let kpIdCache=(()=>{try{return JSON.parse(localStorage.getItem('noir_kp_id_cache')||'{}')}catch(_){return {}}})();
+let currentMovies=[];
+let currentGenre='all';
+let searchTimer=null;
+let cataloguePage=1;
+let cataloguePages=1;
+let catalogueMode='popular';
+let catalogueQuery='';
+let catalogueLoading=false;
+let catalogueLane=0;
+const catalogueLanes=[
+  {label:'Популярность',sort:'popularity.desc'},
+  {label:'Количество оценок',sort:'vote_count.desc'},
+  {label:'Новинки',sort:'primary_release_date.desc'},
+  {label:'Кассовые сборы',sort:'revenue.desc'},
+  {label:'Рейтинг',sort:'vote_average.desc',extra:'&vote_count.gte=100'},
+  {label:'Боевики',genre:28},{label:'Приключения',genre:12},{label:'Мультфильмы',genre:16},
+  {label:'Комедии',genre:35},{label:'Драмы',genre:18},{label:'Фантастика',genre:878},
+  {label:'Триллеры',genre:53},{label:'Ужасы',genre:27},{label:'Документальные',genre:99}
+];
+let seenMovieIds=new Set();
+const $=id=>document.getElementById(id);
+const FILM_LIMIT=3, SERIES_LIMIT=5;
+let sb=null, sbSession=null, sbUser=null, isRegisterMode=false, activeUsage={films_count:0,series_count:0,is_admin:false};
+let supabaseUrl=localStorage.getItem('noir_supabase_url')||'', supabaseAnon=localStorage.getItem('noir_supabase_anon')||'';
+function initSupabase(){if(!supabaseUrl||!supabaseAnon||!window.supabase?.createClient){sb=null;return false}try{sb=window.supabase.createClient(supabaseUrl,supabaseAnon);return true}catch(e){sb=null;return false}}
+
+const modal=$('apiModal'), movieModal=$('movieModal'), playerModal=$('playerModal');
+let activeMovieTitle='';
+let activeMovieYear='';
+// Для каждого фильма формируем поиск на зеркальном домене Кинопоиска.
+function setStatus(text,ok=false){$('apiStatus').textContent=text;$('apiDot').classList.toggle('ok',ok)}
+function openApiModal(){modal.classList.add('open');$('apiKeyInput').value=apiToken;$('kpApiKeyInput').value=kpApiToken}
+function closeApiModal(){modal.classList.remove('open')}
+$('apiSettings').addEventListener('click',openApiModal);
+$('accountButton').addEventListener('click',openAccountModal);
+$('closeAccount').addEventListener('click',()=>$('accountModal').classList.remove('open'));
+$('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))$('accountModal').classList.remove('open')});
+$('showLogin').addEventListener('click',()=>setAuthMode(false));$('showRegister').addEventListener('click',()=>setAuthMode(true));
+$('authSubmit').addEventListener('click',submitAuth);$('signOut').addEventListener('click',signOutUser);$('refreshUsage').addEventListener('click',refreshUsage);
+$('saveSupabase').addEventListener('click',saveSupabaseConfig);
+
+$('closeApiModal').addEventListener('click',closeApiModal);
+$('getApiKey').addEventListener('click',()=>window.open('https://www.themoviedb.org/settings/api','_blank','noopener'));
+$('getKpApiKey').addEventListener('click',()=>window.open('https://poiskkino.dev/documentation','_blank','noopener'));
+$('saveApiKey').addEventListener('click',async()=>{const token=$('apiKeyInput').value.trim();const kpToken=$('kpApiKeyInput').value.trim();if(!token){notify('Сначала вставь ключ TMDB');return}apiToken=token;kpApiToken=kpToken;localStorage.setItem('noir_tmdb_token',token);if(kpToken)localStorage.setItem('noir_kp_api_token',kpToken);else localStorage.removeItem('noir_kp_api_token');closeApiModal();await loadPopular()});
+$('closeMovieModal').addEventListener('click',()=>movieModal.classList.remove('open'));
+$('playerBack').addEventListener('click',closePlayer);
+$('loadPlayer').addEventListener('click',loadPlayerFrame);
+$('playerUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadPlayerFrame()});
+[modal,movieModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+function setAuthMode(register){isRegisterMode=register;$('showLogin').classList.toggle('primary',!register);$('showRegister').classList.toggle('primary',register);$('authSubmit').textContent=register?'Создать аккаунт':'Войти';$('authPassword').autocomplete=register?'new-password':'current-password';$('authError').textContent=''}
+function openAccountModal(){ $('accountModal').classList.add('open'); $('supabaseUrl').value=supabaseUrl; $('supabaseAnon').value=supabaseAnon; if(!sb){$('authPanel').style.display='block';$('signedPanel').style.display='none';$('authError').textContent='Сначала подключи Supabase ниже.';return} if(sbUser)renderSignedPanel();else{$('authPanel').style.display='block';$('signedPanel').style.display='none'} }
+async function saveSupabaseConfig(){const url=$('supabaseUrl').value.trim().replace(/\/$/,'');const key=$('supabaseAnon').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key){$('authError').textContent='Проверь URL проекта и anon key.';return}supabaseUrl=url;supabaseAnon=key;localStorage.setItem('noir_supabase_url',url);localStorage.setItem('noir_supabase_anon',key);if(!initSupabase()){$('authError').textContent='Не удалось инициализировать Supabase. Проверь подключение.';return}const {data,error}=await sb.auth.getSession();if(error){$('authError').textContent=error.message;return}sbSession=data.session;sbUser=data.session?.user||null;sb.auth.onAuthStateChange((_event,session)=>{sbSession=session;sbUser=session?.user||null;updateAccountButton();if(sbUser)refreshUsage()});updateAccountButton();if(sbUser)renderSignedPanel();else{$('authPanel').style.display='block';$('signedPanel').style.display='none';$('authError').textContent='Подключение сохранено. Теперь войди или зарегистрируйся.'}}
+async function submitAuth(){if(!sb){$('authError').textContent='Сначала подключи Supabase.';return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<8){$('authError').textContent='Укажи почту и пароль не короче 8 символов.';return}$('authSubmit').disabled=true;$('authError').textContent='';try{let result;if(isRegisterMode)result=await sb.auth.signUp({email,password});else result=await sb.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(isRegisterMode&&!result.data.session){$('authError').textContent='Проверь почту и подтверди регистрацию, затем войди.';return}sbSession=result.data.session;sbUser=result.data.user;updateAccountButton();if(sbUser)renderSignedPanel()}catch(e){$('authError').textContent=e.message||'Ошибка авторизации'}finally{$('authSubmit').disabled=false}}
+async function signOutUser(){if(!sb)return;const {error}=await sb.auth.signOut();if(error){$('signedError').textContent=error.message;return}sbSession=null;sbUser=null;activeUsage={films_count:0,series_count:0,is_admin:false};updateAccountButton();$('signedPanel').style.display='none';$('authPanel').style.display='block';$('authError').textContent='Ты вышел из аккаунта.'}
+function updateAccountButton(){const b=$('accountButton');b.textContent=sbUser?(sbUser.email||'U').slice(0,1).toUpperCase():'В';b.title=sbUser?sbUser.email:'Войти / регистрация'}
+function renderSignedPanel(){$('authPanel').style.display='none';$('signedPanel').style.display='block';$('accountEmail').textContent=sbUser?.email||'Пользователь';$('accountRole').innerHTML=activeUsage.is_admin?'Администратор <span class=\"admin-tag\">БЕЗ ЛИМИТОВ</span>':'Стандартный аккаунт';$('filmUsage').textContent=activeUsage.is_admin?'∞':`${activeUsage.films_count||0} / ${FILM_LIMIT}`;$('episodeUsage').textContent=activeUsage.is_admin?'∞':`${activeUsage.series_count||0} / ${SERIES_LIMIT}`;$('usageHint').textContent=activeUsage.is_admin?'Администраторский аккаунт не ограничен.':'Лимит сбрасывается ежедневно по UTC. Фильмы и сериалы считаются отдельно.'}
+async function refreshUsage(){if(!sb||!sbUser)return;try{const {data,error}=await sb.rpc('noir_get_usage');if(error)throw error;activeUsage={films_count:Number(data?.films_count||0),series_count:Number(data?.series_count||0),is_admin:!!data?.is_admin};renderSignedPanel();$('signedError').textContent=''}catch(e){$('signedError').textContent='Не удалось получить лимиты: '+e.message+' Проверь SQL-настройку.'}}
+async function consumeView(kind){if(!sb||!sbUser){openAccountModal();throw new Error('Войди или зарегистрируйся, чтобы смотреть фильмы и сериалы.')}const {data,error}=await sb.rpc('noir_consume_view',{p_kind:kind});if(error)throw new Error('Счётчик просмотров не настроен: '+error.message);if(!data?.allowed){await refreshUsage();throw new Error(data?.message||'Дневной лимит просмотров исчерпан.')}activeUsage={films_count:Number(data.films_count||0),series_count:Number(data.series_count||0),is_admin:!!data.is_admin};if($('accountModal').classList.contains('open'))renderSignedPanel();return data}
+async function bootAuth(){if(!initSupabase()){updateAccountButton();return}const {data,error}=await sb.auth.getSession();if(!error){sbSession=data.session;sbUser=data.session?.user||null;updateAccountButton();if(sbUser)refreshUsage()}sb.auth.onAuthStateChange((_event,session)=>{sbSession=session;sbUser=session?.user||null;updateAccountButton();if(sbUser)refreshUsage()})}
+function closePlayer(){playerModal.classList.remove('open');playerModal.setAttribute('aria-hidden','true');$('playerScreen').innerHTML='<div class="player-empty"><div class="play-symbol">▷</div><h3>Источник ещё не подключён</h3><p>После определения ID откроется страница фильма на r.vtop.to.</p></div>'}
+function loadPlayerFrame(){const raw=$('playerUrl').value.trim();const error=$('playerError');error.textContent='';let url;try{url=new URL(raw)}catch(_){error.textContent='Введи корректную ссылку.';return}if(url.protocol!=='https:'){error.textContent='Для безопасности поддерживаются только HTTPS-ссылки.';return}const frame=document.createElement('iframe');frame.src=url.href;frame.title='Плеер: '+activeMovieTitle;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';$('playerScreen').replaceChildren(frame)}
+async function openPlayer(){
+  if(!activeMovie){notify('Сначала выбери фильм');return}
+  const button=$('detailWatch');
+  button.disabled=true;button.textContent='Ищем ID Кинопоиска…';
+  try{
+    const kpId=await resolveKinopoiskId(activeMovie);
+    if(!kpId) throw new Error('Для этого фильма не найден ID Кинопоиска. Проверь название и год или попробуй позже.');
+    const mediaKind=activeMovie.media_type==='tv'?'series':'film';
+    await consumeView(mediaKind);
+    const target='https://r.vtop.to/film/'+encodeURIComponent(kpId)+'/';
+    movieModal.classList.remove('open');
+    const opened=window.open(target,'_blank','noopener,noreferrer');
+    if(!opened) window.location.assign(target);
+  }catch(e){
+    $('kpMatchStatus').textContent=e.message;
+    notify(e.message);
+  }finally{button.disabled=false;button.textContent='▶ Смотреть на Кинопоиске'}
+}
+function saveKpCache(){try{localStorage.setItem('noir_kp_id_cache',JSON.stringify(kpIdCache))}catch(_){notify('Кэш ID переполнен — старые записи могут не сохраниться')}}
+function normalizeTitle(v){return String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,' ').trim().replace(/\s+/g,' ')}
+function yearMatch(a,b){if(!a||!b||a==='—')return true;return Math.abs(Number(a)-Number(b))<=1}
+function candidateMatches(c,m){const wanted=normalizeTitle(titleOf(m));const names=[c.name,c.alternativeName,c.enName,...(c.names||[]).map(x=>x.name)].filter(Boolean).map(normalizeTitle);const titleOk=names.some(n=>n===wanted||n.includes(wanted)||wanted.includes(n));return titleOk&&yearMatch(yearOf(m),c.year)}
+async function kpFetch(path){
+  if(!kpApiToken) throw new Error('Не подключён Kinopoisk API key. Открой настройки каталога и добавь ключ ПоискКино.');
+  // Для запросов из-за пределов РФ документация API рекомендует EU endpoint.
+  const base='https://eu-api.poiskkino.dev';
+  const r=await fetch(base+path,{headers:{'X-API-KEY':kpApiToken,accept:'application/json'}});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.message||data.error||('Kinopoisk API: '+r.status));
+  return data;
+}
+async function resolveKinopoiskId(m){
+  const key=(m.media_type||'movie')+':'+m.id;
+  if(kpIdCache[key]&&kpIdCache[key].id) return String(kpIdCache[key].id);
+  if(!kpApiToken) throw new Error('Не подключён Kinopoisk API key. Нажми ⚙ «Подключить каталог» и добавь ключ ПоискКино.');
+  const type=m.media_type==='tv'?'tv-series':'movie';
+  const params=new URLSearchParams();
+  params.set('externalId.tmdb',String(m.id));
+  params.set('limit','10');
+  params.append('selectFields','id');
+  params.append('selectFields','externalId');
+  params.append('selectFields','name');
+  params.append('selectFields','alternativeName');
+  params.append('selectFields','year');
+  params.append('selectFields','type');
+  let data=await kpFetch('/v1.5/movie?'+params.toString());
+  let docs=Array.isArray(data.docs)?data.docs:[];
+  let match=docs.find(c=>String(c.externalId?.tmdb)===String(m.id)&&(!c.type||c.type===type));
+  if(!match){
+    const q=new URLSearchParams({query:titleOf(m),page:'1',limit:'20'});
+    data=await kpFetch('/v1.5/movie/search?'+q.toString());
+    docs=Array.isArray(data.docs)?data.docs:[];
+    // Если совпадение по TMDB ID есть в результатах поиска, оно приоритетнее названия.
+    match=docs.find(c=>String(c.externalId?.tmdb)===String(m.id))||docs.find(c=>candidateMatches(c,m)&&(!c.type||c.type===type))||null;
+  }
+  if(match&&match.id){
+    kpIdCache[key]={id:Number(match.id),title:titleOf(m),year:yearOf(m),savedAt:Date.now()};
+    saveKpCache();
+    $('kpMatchStatus').textContent='ID Кинопоиска найден: '+match.id+' · '+(match.name||titleOf(m));
+    return String(match.id);
+  }
+  $('kpMatchStatus').textContent='В базе ПоискКино не найден точный ID для этого фильма.';
+  return null;
+}
+function notify(message){let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';n.style.cssText='position:fixed;left:50%;bottom:95px;transform:translateX(-50%);z-index:100;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(30,30,30,.94);backdrop-filter:blur(18px);font-size:12px;box-shadow:0 12px 35px #0008;max-width:90vw;text-align:center';document.body.appendChild(n)}n.textContent=message;n.style.display='block';clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.style.display='none',3200)}
+async function api(path){if(!apiToken)throw new Error('Сначала подключи ключ TMDB');const res=await fetch(API_BASE+path,{headers:{Authorization:'Bearer '+apiToken,accept:'application/json'}});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.status_message||('Ошибка API: '+res.status));return data}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function posterUrl(path,size='w500'){return path?IMG+size+path:''}
+function yearOf(m){return (m.release_date||m.first_air_date||'').slice(0,4)||'—'}
+function titleOf(m){return m.title||m.name||m.original_title||'Без названия'}
+function genreNames(m){return (m.genre_ids||[]).map(id=>genreMap.get(id)).filter(Boolean).slice(0,2).join(' · ')||'Фильм'}
+let genreMap=new Map();
+function renderMovies(items,append=false){const incoming=items||[];if(!append){currentMovies=[];seenMovieIds.clear();$('movieGrid').innerHTML=''}const fresh=incoming.filter(m=>m&&m.id&&!seenMovieIds.has(String(m.media_type||'movie')+':'+m.id));fresh.forEach(m=>seenMovieIds.add(String(m.media_type||'movie')+':'+m.id));currentMovies.push(...fresh);const grid=$('movieGrid');$('emptyState').style.display=currentMovies.length?'none':'block';if(!currentMovies.length){grid.innerHTML='<div class="loading-state">Ничего не найдено. Попробуй изменить запрос.</div>';return}fresh.forEach(m=>{const card=document.createElement('article');card.className='movie-card';const poster=document.createElement('div');poster.className='poster'+(m.poster_path?' has-image':'');poster.dataset.mark=titleOf(m).toUpperCase();if(m.poster_path){const img=document.createElement('img');img.loading='lazy';img.src=posterUrl(m.poster_path);img.alt='Постер: '+titleOf(m);img.onerror=()=>img.remove();poster.appendChild(img)}const yr=document.createElement('span');yr.className='poster-year';yr.textContent=yearOf(m);const rate=document.createElement('span');rate.className='poster-rating';rate.textContent='★ '+(m.vote_average?Number(m.vote_average).toFixed(1):'—');poster.append(yr,rate);const title=document.createElement('div');title.className='movie-title';title.textContent=titleOf(m);const sub=document.createElement('div');sub.className='movie-sub';sub.textContent=genreNames(m)+' · '+yearOf(m);card.append(poster,title,sub);card.addEventListener('click',()=>openMovie(m));grid.appendChild(card)});$('loadMore').style.display=(catalogueMode==='popular'?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1):cataloguePage<cataloguePages)?'inline-flex':'none';$('loadMore').disabled=catalogueLoading}
+async function loadPopular(){if(!apiToken){setStatus('Каталог не подключён');$('movieGrid').innerHTML='<div class="loading-state">Нажми «Подключить каталог» и добавь ключ TMDB — появятся реальные фильмы и постеры.</div>';return}try{catalogueMode='popular';catalogueQuery='';cataloguePage=1;catalogueLane=0;setStatus('Загружаем каталог…');const [data,genres]=await Promise.all([api('/discover/movie?language=ru-RU&sort_by=popularity.desc&page=1&include_adult=false'),api('/genre/movie/list?language=ru-RU')]);genreMap=new Map((genres.genres||[]).map(g=>[g.id,g.name]));cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies(data.results||[]);setStatus('Каталог подключён · '+Number(data.total_results||0).toLocaleString('ru-RU')+' найдено',true);$('apiCredit').textContent='TMDB · несколько подборок · до 50 000 уникальных карточек при наличии результатов'}catch(e){setStatus('Не удалось подключиться');$('movieGrid').innerHTML='<div class="loading-state">'+esc(e.message)+'<br><br>Проверь ключ и попробуй снова.</div>';notify(e.message)}}
+async function loadNextPage(){
+  if(catalogueLoading)return;
+  if(catalogueMode==='popular'&&cataloguePage>=cataloguePages){if(catalogueLane>=catalogueLanes.length-1){$('loadMore').style.display='none';notify('Все доступные подборки загружены');return}catalogueLane++;cataloguePage=0}
+  if(catalogueMode!=='popular'&&(cataloguePage>=cataloguePages||cataloguePage>=500))return;
+  catalogueLoading=true;$('loadMore').disabled=true;$('loadMore').textContent='Загружаем…';
+  try{
+    const next=cataloguePage+1;let path;
+    if(catalogueMode==='search')path='/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page='+next;
+    else if(catalogueMode==='genre')path='/discover/movie?language=ru-RU&with_genres='+encodeURIComponent(currentGenre)+'&sort_by=popularity.desc&page='+next+'&include_adult=false';
+    else {const lane=catalogueLanes[catalogueLane];path='/discover/movie?language=ru-RU&sort_by='+encodeURIComponent(lane.sort||'popularity.desc')+'&page='+next+'&include_adult=false'+(lane.genre?'&with_genres='+lane.genre:'')+(lane.extra||'')}
+    const data=await api(path);cataloguePage=next;cataloguePages=Math.min(Number(data.total_pages)||cataloguePage,500);
+    renderMovies((data.results||[]).filter(x=>catalogueMode!=='search'||x.media_type==='movie'||x.media_type==='tv'),true);
+    const laneName=catalogueMode==='popular'?catalogueLanes[catalogueLane].label:'текущая подборка';setStatus('Загружено: '+currentMovies.length.toLocaleString('ru-RU')+' · '+laneName,true);
+    if(catalogueMode==='popular'&&currentMovies.length>=50000){$('loadMore').style.display='none';notify('Достигнут лимит 50 000 фильмов')}
+  }catch(e){notify('Не удалось загрузить следующую страницу: '+e.message)}
+  finally{catalogueLoading=false;$('loadMore').disabled=false;$('loadMore').textContent='Загрузить ещё фильмы';$('loadMore').style.display=(catalogueMode==='popular'?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1):cataloguePage<cataloguePages)?'inline-flex':'none'}
+}
+$('loadMore').addEventListener('click',loadNextPage);
+async function searchMovies(q){if(!apiToken){notify('Сначала подключи каталог TMDB');openApiModal();return}if(!q.trim()){await loadPopular();return}try{catalogueMode='search';catalogueQuery=q.trim();cataloguePage=1;setStatus('Ищем…');const data=await api('/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page=1');cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies((data.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv'));setStatus('Поиск: '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',true)}catch(e){setStatus('Ошибка поиска');notify(e.message)}}
+function bindSearch(id,other){const el=$(id);el.addEventListener('input',()=>{if(other)$(other).value=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchMovies(el.value),350)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);searchMovies(el.value)}})}
+bindSearch('desktopSearch','mobileSearch');bindSearch('mobileSearch','desktopSearch');
+$('genreChips').querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',async()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));chip.classList.add('active');currentGenre=chip.dataset.filter;if(!apiToken){openApiModal();return}try{catalogueMode=currentGenre==='all'?'popular':'genre';catalogueQuery='';cataloguePage=1;setStatus('Загружаем подборку…');const endpoint=currentGenre==='all'?'/discover/movie?language=ru-RU&sort_by=popularity.desc&page=1&include_adult=false':'/discover/movie?language=ru-RU&with_genres='+encodeURIComponent(currentGenre)+'&sort_by=popularity.desc&page=1&include_adult=false';const data=await api(endpoint);cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies(data.results||[]);setStatus('Подборка · '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',true)}catch(e){notify(e.message);setStatus('Ошибка загрузки')}}));
+async function openMovie(m){activeMovie=m;activeMovieTitle=titleOf(m);activeMovieYear=yearOf(m);$('detailTitle').textContent=activeMovieTitle;$('detailPoster').src=posterUrl(m.poster_path,'w342');$('detailMeta').textContent=[yearOf(m),m.vote_average?'★ '+Number(m.vote_average).toFixed(1):'',genreNames(m)].filter(Boolean).join(' · ');$('detailOverview').textContent=m.overview||'Описание пока отсутствует.';$('detailWatch').onclick=openPlayer;$('detailWatch').textContent='▶ Смотреть на Кинопоиске';$('kpMatchStatus').textContent=kpApiToken?'ID будет найден автоматически при нажатии «Смотреть».':'Для открытия фильма по ID подключи Kinopoisk API key в настройках.';movieModal.classList.add('open');if(m.id){try{const type=m.media_type==='tv'?'tv':'movie';const detail=await api('/'+type+'/'+m.id+'?language=ru-RU');$('detailOverview').textContent=detail.overview||m.overview||'Описание пока отсутствует.';$('detailMeta').textContent=[yearOf(detail),detail.vote_average?'★ '+Number(detail.vote_average).toFixed(1):'',(detail.genres||[]).slice(0,3).map(g=>g.name).join(' · ')].filter(Boolean).join(' · ')}catch(_){}}}
+$('heroWatch').addEventListener('click',()=>{document.querySelector('#popular').scrollIntoView({behavior:'smooth'});notify('Выбери фильм из каталога')});
+if(apiToken)loadPopular();else{setStatus('Каталог не подключён');$('movieGrid').innerHTML='<div class="loading-state">Нажми «Подключить каталог», чтобы загрузить реальные фильмы.</div>'}
+bootAuth();
+</script>
+</body></html>
