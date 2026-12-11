@@ -2316,7 +2316,72 @@ function titleOf(m){return m.title||m.name||m.original_title||'Без назва
 function genreNames(m){return (m.genre_ids||[]).map(id=>genreMap.get(id)).filter(Boolean).slice(0,2).join(' · ')||'Фильм'}
 let genreMap=new Map();
 function renderMovies(items,append=false){const incoming=items||[];if(!append){currentMovies=[];seenMovieIds.clear();$('movieGrid').innerHTML=''}const fresh=incoming.filter(m=>m&&m.id&&!seenMovieIds.has(String(m.media_type||'movie')+':'+m.id));fresh.forEach(m=>seenMovieIds.add(String(m.media_type||'movie')+':'+m.id));currentMovies.push(...fresh);const grid=$('movieGrid');$('emptyState').style.display=currentMovies.length?'none':'block';if(!currentMovies.length){grid.innerHTML='<div class="loading-state">Ничего не найдено. Попробуй изменить запрос.</div>';return}fresh.forEach(m=>{const card=document.createElement('article');card.className='movie-card';const poster=document.createElement('div');poster.className='poster'+(m.poster_path?' has-image':'');poster.dataset.mark=titleOf(m).toUpperCase();if(m.poster_path){const img=document.createElement('img');img.loading='lazy';img.src=posterUrl(m.poster_path);img.alt='Постер: '+titleOf(m);img.onerror=()=>img.remove();poster.appendChild(img)}const yr=document.createElement('span');yr.className='poster-year';yr.textContent=yearOf(m);const rate=document.createElement('span');rate.className='poster-rating';rate.textContent='★ '+(m.vote_average?Number(m.vote_average).toFixed(1):'—');poster.append(yr,rate);const title=document.createElement('div');title.className='movie-title';title.textContent=titleOf(m);const sub=document.createElement('div');sub.className='movie-sub';sub.textContent=genreNames(m)+' · '+yearOf(m);card.append(poster,title,sub);card.addEventListener('click',()=>openMovie(m));grid.appendChild(card)});$('loadMore').style.display=(catalogueMode==='popular'?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1):cataloguePage<cataloguePages)?'inline-flex':'none';$('loadMore').disabled=catalogueLoading}
-async function loadPopular(){if(!apiToken){setStatus('Каталог не подключён');$('movieGrid').innerHTML='<div class="loading-state">Нажми «Подключить каталог» и добавь ключ TMDB — появятся реальные фильмы и постеры.</div>';return}try{catalogueMode='popular';catalogueQuery='';cataloguePage=1;catalogueLane=0;setStatus('Загружаем каталог…');const [data,genres]=await Promise.all([api('/discover/movie?language=ru-RU&sort_by=popularity.desc&page=1&include_adult=false'),api('/genre/movie/list?language=ru-RU')]);genreMap=new Map((genres.genres||[]).map(g=>[g.id,g.name]));cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies(data.results||[]);setStatus('Каталог подключён · '+Number(data.total_results||0).toLocaleString('ru-RU')+' найдено',true);$('apiCredit').textContent='TMDB · несколько подборок · до 50 000 уникальных карточек при наличии результатов'}catch(e){setStatus('Не удалось подключиться');$('movieGrid').innerHTML='<div class="loading-state">'+esc(e.message)+'<br><br>Проверь ключ и попробуй снова.</div>';notify(e.message)}}
+async function loadPopular() {
+  if (!apiToken) {
+    setStatus('Каталог не подключён');
+    $('movieGrid').innerHTML =
+      '<div class="loading-state">Нажми «Подключить каталог» и добавь ключ TMDB — появятся реальные фильмы и постеры.</div>';
+    return;
+  }
+
+  try {
+    catalogueMode = 'popular';
+    catalogueQuery = '';
+    cataloguePage = 1;
+    catalogueLane = 0;
+
+    setStatus('Подбираем фильмы…');
+
+    const [data, genres] = await Promise.all([
+      api('/discover/movie?language=ru-RU&sort_by=popularity.desc&page=1&include_adult=false'),
+      api('/genre/movie/list?language=ru-RU')
+    ]);
+
+    genreMap = new Map((genres.genres || []).map(g => [g.id, g.name]));
+
+    cataloguePages = Math.min(Number(data.total_pages) || 1, 500);
+
+    const lastPage = Number(localStorage.getItem('noir_last_random_page') || 0);
+
+    let randomPage = Math.floor(Math.random() * cataloguePages) + 1;
+
+    if (cataloguePages > 1 && randomPage === lastPage) {
+      randomPage = randomPage === cataloguePages ? 1 : randomPage + 1;
+    }
+
+    localStorage.setItem('noir_last_random_page', randomPage);
+
+    const randomData = randomPage === 1
+      ? data
+      : await api(
+          '/discover/movie?language=ru-RU&sort_by=popularity.desc&page=' +
+          randomPage +
+          '&include_adult=false'
+        );
+
+    cataloguePage = randomPage;
+
+    renderMovies(randomData.results || []);
+
+    setStatus(
+      'Каталог подключён · ' +
+      Number(data.total_results || 0).toLocaleString('ru-RU') +
+      ' найдено',
+      true
+    );
+
+    $('apiCredit').textContent = 'BY LOVXDX';
+
+  } catch (e) {
+    setStatus('Не удалось подключиться');
+    $('movieGrid').innerHTML =
+      '<div class="loading-state">' +
+      esc(e.message) +
+      '<br><br>Проверь ключ и попробуй снова.</div>';
+
+    notify(e.message);
+  }
+}
 async function loadNextPage(){
   if(catalogueLoading)return;
   if(catalogueMode==='popular'&&cataloguePage>=cataloguePages){if(catalogueLane>=catalogueLanes.length-1){$('loadMore').style.display='none';notify('Все доступные подборки загружены');return}catalogueLane++;cataloguePage=0}
@@ -2338,7 +2403,67 @@ $('loadMore').addEventListener('click',loadNextPage);
 async function searchMovies(q){if(!apiToken){notify('Сначала подключи каталог TMDB');openApiModal();return}if(!q.trim()){await loadPopular();return}try{catalogueMode='search';catalogueQuery=q.trim();cataloguePage=1;setStatus('Ищем…');const data=await api('/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page=1');cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies((data.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv'));setStatus('Поиск: '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',true)}catch(e){setStatus('Ошибка поиска');notify(e.message)}}
 function bindSearch(id,other){const el=$(id);el.addEventListener('input',()=>{if(other)$(other).value=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchMovies(el.value),350)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);searchMovies(el.value)}})}
 bindSearch('desktopSearch','mobileSearch');bindSearch('mobileSearch','desktopSearch');
-$('genreChips').querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',async()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));chip.classList.add('active');currentGenre=chip.dataset.filter;if(!apiToken){openApiModal();return}try{catalogueMode=currentGenre==='all'?'popular':'genre';catalogueQuery='';cataloguePage=1;setStatus('Загружаем подборку…');const endpoint=currentGenre==='all'?'/discover/movie?language=ru-RU&sort_by=popularity.desc&page=1&include_adult=false':'/discover/movie?language=ru-RU&with_genres='+encodeURIComponent(currentGenre)+'&sort_by=popularity.desc&page=1&include_adult=false';const data=await api(endpoint);cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies(data.results||[]);setStatus('Подборка · '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',true)}catch(e){notify(e.message);setStatus('Ошибка загрузки')}}));
+$('genreChips').querySelectorAll('.chip').forEach(chip =>
+  chip.addEventListener('click', async () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+
+    currentGenre = chip.dataset.filter;
+
+    if (!apiToken) {
+      openApiModal();
+      return;
+    }
+
+    try {
+      catalogueMode = currentGenre === 'all' ? 'popular' : 'genre';
+      catalogueQuery = '';
+      cataloguePage = 1;
+
+      setStatus('Подбираем фильмы…');
+
+      const baseUrl = currentGenre === 'all'
+        ? '/discover/movie?language=ru-RU&sort_by=popularity.desc&include_adult=false'
+        : '/discover/movie?language=ru-RU&with_genres=' +
+          encodeURIComponent(currentGenre) +
+          '&sort_by=popularity.desc&include_adult=false';
+
+      const firstData = await api(baseUrl + '&page=1');
+
+      cataloguePages = Math.min(Number(firstData.total_pages) || 1, 500);
+
+      const storageKey = 'noir_last_genre_page_' + currentGenre;
+      const lastPage = Number(localStorage.getItem(storageKey) || 0);
+
+      let randomPage = Math.floor(Math.random() * cataloguePages) + 1;
+
+      if (cataloguePages > 1 && randomPage === lastPage) {
+        randomPage = randomPage === cataloguePages ? 1 : randomPage + 1;
+      }
+
+      localStorage.setItem(storageKey, randomPage);
+
+      const data = randomPage === 1
+        ? firstData
+        : await api(baseUrl + '&page=' + randomPage);
+
+      cataloguePage = randomPage;
+
+      renderMovies(data.results || []);
+
+      setStatus(
+        'Подборка · ' +
+        Number(data.total_results || 0).toLocaleString('ru-RU') +
+        ' результатов',
+        true
+      );
+
+    } catch (e) {
+      notify(e.message);
+      setStatus('Ошибка загрузки');
+    }
+  })
+);
 async function openMovie(m){activeMovie=m;activeMovieTitle=titleOf(m);activeMovieYear=yearOf(m);$('detailTitle').textContent=activeMovieTitle;$('detailPoster').src=posterUrl(m.poster_path,'w342');$('detailMeta').textContent=[yearOf(m),m.vote_average?'★ '+Number(m.vote_average).toFixed(1):'',genreNames(m)].filter(Boolean).join(' · ');$('detailOverview').textContent=m.overview||'Описание пока отсутствует.';$('detailWatch').onclick=openPlayer;
 
 $('confirmPlayerStarted').onclick=async()=>{
