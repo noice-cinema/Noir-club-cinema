@@ -8,42 +8,1427 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080808;--panel:rgba(255,255,255,.055);--panel2:rgba(255,255,255,.085);--line:rgba(255,255,255,.12);--text:#f7f7f7;--muted:#929292;--accent:#fff;--radius:22px;--max:1440px}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.07),transparent 28%),radial-gradient(circle at 88% 55%,rgba(255,255,255,.035),transparent 32%),var(--bg);color:var(--text);font-family:Manrope,Jura,sans-serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{width:min(100% - 48px,var(--max));margin:auto}
-.topbar{height:82px;display:flex;align-items:center;gap:34px;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:20;background:rgba(8,8,8,.78);backdrop-filter: blur(5px);}.topbar-inner{display:flex;align-items:center;width:min(100% - 48px,var(--max));margin:auto;gap:36px}.logo{font-size:27px;font-weight:800;letter-spacing:3px;background:linear-gradient(90deg,#777,#fff,#888);background-size:200%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:shine 5s linear infinite;white-space:nowrap}.logo small{font-size:9px;letter-spacing:2px;display:block;margin-top:-3px;text-align:center;color:#aaa;-webkit-text-fill-color:#aaa}.nav{display:flex;gap:26px;align-items:center}.nav a{font-size:13px;color:#999;text-decoration:none;transition:.2s}.nav a:hover,.nav a.active{color:#fff}.search{margin-left:auto;position:relative;width:min(340px,30vw)}.search input{width:100%;height:43px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.055);color:#fff;padding:0 42px 0 15px;outline:none;transition:.25s}.search input:focus{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.09)}.search span{position:absolute;right:14px;top:10px;color:#aaa;font-size:18px}.profile{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#777);color:#080808;font-weight:800;display:grid;place-items:center}
-main{padding:34px 0 90px}.hero{min-height:390px;border:1px solid var(--line);border-radius:30px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:clamp(24px,5vw,58px);background:radial-gradient(ellipse at 75% 30%,rgba(180,180,180,.32),transparent 25%),radial-gradient(ellipse at 82% 65%,rgba(90,90,90,.5),transparent 38%),linear-gradient(110deg,#242424 0%,#111 50%,#292929 100%);box-shadow:0 25px 70px rgba(0,0,0,.4)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 70%),linear-gradient(0deg,rgba(0,0,0,.55),transparent 65%)}.hero:after{content:"NOIR";position:absolute;right:5%;top:5%;font-size:clamp(90px,18vw,230px);font-weight:800;letter-spacing:-.09em;color:rgba(255,255,255,.045);line-height:1}.hero-content{position:relative;z-index:1;max-width:570px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c5c5c5;margin-bottom:14px}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.04;letter-spacing:-2px;margin-bottom:15px}.hero p{max-width:490px;color:#c1c1c1;font-size:14px;line-height:1.7}.hero-meta{display:flex;gap:13px;align-items:center;color:#ddd;font-size:12px;margin:20px 0}.rating{padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.14);border:1px solid var(--line);font-weight:800}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:13px;padding:12px 19px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px);font-size:13px;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.17)}.btn.primary{background:#fff;color:#080808;border-color:#fff}.btn.primary:hover{background:#ddd}
-.section{margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h2{font-size:20px;letter-spacing:-.5px}.section-head a{font-size:12px;color:#aaa;text-decoration:none}.section-head a:hover{color:#fff}.chips{display:flex;gap:9px;overflow:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:30px;padding:9px 16px;font-size:12px;color:#aaa}.chip.active,.chip:hover{background:#fff;color:#080808;border-color:#fff}
-.movie-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.movie-card{min-width:0;cursor:pointer;transition:transform .25s}.movie-card:hover{transform:translateY(-5px)}.poster{aspect-ratio:2/3;border-radius:17px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,#343434,#111);box-shadow:0 12px 28px rgba(0,0,0,.3)}.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,rgba(255,255,255,.25),transparent 24%),linear-gradient(155deg,transparent 30%,rgba(0,0,0,.85))}.poster:after{content:attr(data-mark);position:absolute;left:12px;bottom:15px;right:10px;font-size:clamp(17px,2vw,26px);font-weight:800;letter-spacing:-1px;line-height:1.05;text-shadow:0 3px 14px #000}.poster .poster-year{position:absolute;top:10px;left:10px;font-size:10px;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);z-index:1}.poster .poster-rating{position:absolute;right:9px;top:9px;background:rgba(255,255,255,.92);color:#080808;padding:5px 7px;border-radius:7px;font-size:10px;font-weight:800;z-index:1}.poster.p1{background:linear-gradient(145deg,#5b5149,#161616 65%)}.poster.p2{background:linear-gradient(145deg,#34434a,#101316 65%)}.poster.p3{background:linear-gradient(145deg,#51433c,#171311 65%)}.poster.p4{background:linear-gradient(145deg,#3b3d51,#101018 65%)}.poster.p5{background:linear-gradient(145deg,#4a4b3b,#11120e 65%)}.poster.p6{background:linear-gradient(145deg,#4c3b48,#130e13 65%)}.movie-title{font-size:13px;font-weight:700;margin:10px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.movie-sub{font-size:11px;color:var(--muted)}
-.feature-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}.feature{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:21px;min-height:115px;backdrop-filter:blur(15px)}.feature strong{display:block;font-size:15px;margin-bottom:7px}.feature p{font-size:12px;color:var(--muted);line-height:1.5}.feature .symbol{font-size:21px;margin-bottom:10px}
-.footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#666;font-size:11px;display:flex;justify-content:space-between;gap:20px}
-.mobile-nav{display:none}.mobile-search{display:none}
-@keyframes shine{to{background-position:200% center}}
-@media(max-width:1100px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:350px}.nav{gap:17px}}
-@media(max-width:700px){.shell{width:calc(100% - 30px)}.topbar{height:66px}.topbar-inner{width:calc(100% - 30px);gap:14px}.logo{font-size:23px}.logo small{font-size:8px}.nav{display:none}.search{display:none}.profile{margin-left:auto;width:37px;height:37px}.mobile-search{display:block;margin:18px 0 22px;position:relative}.mobile-search input{width:100%;height:46px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:#fff;padding:0 44px 0 15px;outline:none}.mobile-search span{position:absolute;right:15px;top:11px;color:#aaa;font-size:18px}main{padding:0 0 100px}.hero{min-height:410px;border-radius:23px;padding:24px}.hero h1{font-size:39px}.hero p{font-size:12px}.hero:after{font-size:100px;right:2%;top:9%}.hero-meta{margin:14px 0}.btn{padding:11px 14px;font-size:12px}.section{margin-top:31px}.section-head h2{font-size:17px}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}.poster{border-radius:14px}.poster:after{font-size:23px}.movie-title{font-size:12px}.feature-strip{grid-template-columns:1fr;gap:9px}.feature{min-height:unset;padding:16px}.footer{padding-bottom:20px;display:block;line-height:1.8}.mobile-nav{position:fixed;display:flex;left:15px;right:15px;bottom:calc(12px + env(safe-area-inset-bottom));height:65px;z-index:30;border:1px solid rgba(255,255,255,.15);border-radius:24px;background:rgba(2,2,2,);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 15px 40px rgba(0,0,0,.55);align-items:center;justify-content:space-around}.mobile-nav a{color:#f0f0f0;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;min-width:58px}.mobile-nav a span{font-size:19px}.mobile-nav a.active{color:#fff}.desktop-only{display:none}}
-@media(min-width:701px){.mobile-search{display:none}}
 
-/* API + real catalogue */
-.api-tools{display:flex;align-items:center;gap:10px;margin:18px 0;color:#888;font-size:11px;flex-wrap:wrap}.api-status{display:inline-flex;align-items:center;gap:7px}.api-dot{width:7px;height:7px;border-radius:50%;background:#777}.api-dot.ok{background:#9ee6ad;box-shadow:0 0 10px #9ee6ad}.api-btn{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 12px;color:#ddd;font-size:11px}.api-btn:hover{background:#fff;color:#080808}.api-note{color:#888;font-size:11px;line-height:1.6;margin-top:12px}.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.poster:before,.poster:after{pointer-events:none}.poster.has-image:before{background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 50%)}.movie-card .movie-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.loading-state{grid-column:1/-1;color:#888;padding:35px 0;text-align:center;font-size:13px}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#111;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 25px 80px #000}.modal h3{font-size:21px;margin-bottom:8px}.modal p{font-size:13px;color:#aaa;line-height:1.7}.modal input{width:100%;margin:16px 0 10px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#080808;color:white;outline:none}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.detail-layout{display:grid;grid-template-columns:130px 1fr;gap:18px;margin-top:16px}.detail-poster{width:100%;border-radius:14px}.detail-meta{color:#aaa;font-size:12px;margin:9px 0 13px}.detail-overview{font-size:13px;color:#ccc;line-height:1.65}.search-hint{color:#777;font-size:11px;margin-top:8px;display:none}
-@media(max-width:700px){.api-tools{margin-top:14px}.detail-layout{grid-template-columns:100px 1fr}.modal{padding:19px}}
+/* =========================================
+   1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+========================================= */
 
-
-/* NOIR player overlay */
-.player-backdrop{position:fixed;inset:0;z-index:120;background:#050505;display:none;overflow:auto}
-.player-backdrop.open{display:block}
-.player-shell{width:min(100% - 32px,1240px);margin:0 auto;padding:22px 0 42px}
-.player-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
-.player-back{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 15px;color:#eee;font-size:12px}
-.player-brand{font-weight:800;letter-spacing:3px;color:#eee}.player-brand span{display:block;text-align:center;font-size:9px;color:#888;letter-spacing:2px}
-.player-heading{margin:8px 0 16px}.player-heading h2{font-size:clamp(22px,4vw,34px);margin-bottom:5px}.player-heading p{color:#888;font-size:12px}
-.player-screen{width:100%;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#1a1a1a,#050505 70%);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;display:grid;place-items:center}
-.player-screen iframe{width:100%;height:100%;border:0;background:#000}.player-empty{text-align:center;padding:24px;max-width:560px}.player-empty .play-symbol{font-size:42px;color:#777;margin-bottom:12px}.player-empty h3{font-size:18px;margin-bottom:8px}.player-empty p{font-size:12px;color:#888;line-height:1.7}
-.player-source{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.player-source label{display:block;font-size:12px;color:#bbb;margin-bottom:9px}.player-source-row{display:flex;gap:9px}.player-source input{flex:1;min-width:0;background:#0b0b0b;border:1px solid var(--line);border-radius:11px;padding:12px;color:#fff;outline:none}.player-source small{display:block;color:#777;font-size:11px;line-height:1.6;margin-top:10px}.player-error{color:#ffaaaa;font-size:12px;margin-top:9px;min-height:16px}
-@media(max-width:600px){.player-shell{width:calc(100% - 24px);padding-top:14px}.player-screen{border-radius:13px}.player-source{padding:14px}.player-source-row{flex-direction:column}.player-source-row .btn{width:100%}}
+:root {
+  --bg: #080808;
+  --panel: rgba(255, 255, 255, .055);
+  --panel2: rgba(255, 255, 255, .085);
+  --line: rgba(255, 255, 255, .12);
+  --text: #f7f7f7;
+  --muted: #929292;
+  --accent: #fff;
+  --radius: 22px;
+  --max: 1440px;
+}
 
 
-/* NOIR CLUB accounts */
-.account-summary{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:14px;margin:14px 0}.account-summary strong{display:block;font-size:14px;margin-bottom:4px}.account-summary small{color:#999;font-size:11px}.usage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.usage-cell{padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035)}.usage-cell b{display:block;font-size:22px}.usage-cell span{font-size:10px;color:#999}.auth-tabs{display:flex;gap:8px;margin:15px 0}.auth-tabs button{flex:1}.modal .field-label{display:block;font-size:11px;color:#aaa;margin:10px 0 5px}.modal .field-input{margin:0 0 8px}.account-error{font-size:12px;color:#ffaaaa;min-height:18px;margin-top:8px}.admin-tag{display:inline-block;border:1px solid #d5bd79;color:#e8d49a;border-radius:20px;padding:4px 8px;font-size:10px;margin-left:7px}
+/* =========================================
+   2. СБРОС СТИЛЕЙ И ОСНОВА СТРАНИЦЫ
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .07), transparent 28%),
+    radial-gradient(circle at 88% 55%, rgba(255, 255, 255, .035), transparent 32%),
+    var(--bg);
+  color: var(--text);
+  font-family: Manrope, Jura, sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+.shell {
+  width: min(100% - 48px, var(--max));
+  margin: auto;
+}
+
+
+/* =========================================
+   3. ВЕРХНЯЯ ПАНЕЛЬ И НАВИГАЦИЯ
+========================================= */
+
+.topbar {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 8, 8, 0);
+  backdrop-filter: blur(15px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  width: min(100% - 48px, var(--max));
+  margin: auto;
+  gap: 36px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 300;
+  font-family: "Tiny5 Duo", sans-serif;
+  letter-spacing: 3px;
+  
+  /* Начало (0%) и конец (100%) теперь совпадают — анимация бесшовная */
+  background: linear-gradient(
+    90deg, 
+    #2052b8 0%, 
+    #8916ac 25%, 
+    #da3315 50%, 
+    #31b191 75%, 
+    #2052b8 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  
+  /* Легкое цветное свечение в тон градиента вместо чисто белого */
+  filter: 
+    drop-shadow(0 0 8px rgba(137, 22, 172, 0.45))
+    drop-shadow(0 0 18px rgba(32, 82, 184, 0.25));
+  
+  animation: shine 5s linear infinite;
+  white-space: nowrap;
+  display: inline-block; /* Чтобы ширина фона точно равнялась тексту */
+}
+
+.logo small {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 2.5px;
+  display: block;
+  margin-top: -2px;
+  text-align: center;
+  
+  /* Используем вашу переменную --muted, чтобы текст выглядел четким */
+  color: var(--muted, #929292);
+  -webkit-text-fill-color: var(--muted, #929292);
+  
+  /* Убираем лишнее размытие от родительского drop-shadow */
+  text-shadow: none;
+}
+
+.nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 13px;
+  font-family: "Tiny5 Duo", sans-serif;
+  color: #999;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #fff;
+}
+
+
+/* =========================================
+   4. ПОИСК И ПРОФИЛЬ
+========================================= */
+
+.search {
+  margin-left: auto;
+  position: relative;
+  width: min(340px, 30vw);
+}
+
+.search input {
+  width: 100%;
+  height: 43px;
+  font-family: "Tiny5 Duo", sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .055);
+  color: #fff;
+  padding: 0 42px 0 15px;
+  outline: none;
+  transition: .25s;
+}
+
+.search input:focus {
+  border-color: rgba(255, 255, 255, .4);
+  background: rgba(255, 255, 255, .09);
+}
+
+.search span {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  color: #aaa;
+  font-size: 18px;
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #fff, #777);
+  color: #080808;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+
+/* =========================================
+   5. ОСНОВНОЙ КОНТЕНТ
+========================================= */
+
+main {
+  padding: 34px 0 90px;
+}
+
+
+/* =========================================
+   6. ГЛАВНЫЙ БАННЕР (HERO)
+========================================= */
+
+.hero {
+  min-height: 390px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(24px, 5vw, 58px);
+  background: #0c0c0c;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .55);
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 8, 8, 0.94) 0%, rgba(8, 8, 8, 0.65) 45%, rgba(8, 8, 8, 0.05) 100%),
+    linear-gradient(0deg, rgba(8, 8, 8, 0.85) 0%, transparent 55%);
+}
+
+@keyframes heroPlasma {
+  0% {
+    transform: rotate(0deg) scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.15) translate3d(-5%, 4%, 0);
+  }
+  100% {
+    transform: rotate(-10deg) scale(1.08) translate3d(4%, -5%, 0);
+  }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  left: 10%;
+  pointer-events: none;
+  z-index: -2;
+  /* Делаем градиенты чуть мягче (до 55-60%), чтобы уменьшить blur */
+  background:
+    radial-gradient(circle at 30% 35%, rgba(218, 51, 21, 0.85), transparent 55%),
+    radial-gradient(circle at 70% 30%, rgba(137, 22, 172, 0.85), transparent 58%),
+    radial-gradient(circle at 60% 75%, rgba(32, 82, 184, 0.85), transparent 58%),
+    radial-gradient(circle at 30% 75%, rgba(49, 177, 145, 0.65), transparent 55%);
+  /* Статичный фильтр (не пересчитывается в каждом кадре) и меньший радиус */
+  filter: blur(30px) saturate(140%);
+  /* Аппаратное ускорение */
+  will-change: transform;
+  animation: heroPlasma 8s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c5c5c5;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: 1.04;
+  font-family: "Tiny5 Duo", sans-serif;
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+  font-weight: 300;
+}
+
+.hero p {
+  max-width: 490px;
+  color: #c1c1c1;
+  font-size: 14px;
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.7;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  color: #ddd;
+  font-size: 12px;
+  margin: 20px 0;
+}
+
+.rating {
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid var(--line);
+  font-weight: 800;
+}
+
+
+/* =========================================
+   7. КНОПКИ
+========================================= */
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 19px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 100;
+  background: rgba(255, 255, 255, .09);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, .17);
+}
+
+.btn.primary {
+  background: #fff;
+  color: #080808;
+  border-color: #fff;
+}
+
+.btn.primary:hover {
+  background: #ddd;
+}
+
+
+/* =========================================
+   8. СЕКЦИИ И ЗАГОЛОВКИ
+========================================= */
+
+.section {
+  margin-top: 42px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.section-head h2 {
+  font-size: 20px;
+  letter-spacing: -.5px;
+  font-family: "Tiny5 Duo";
+    font-weight: 400;
+}
+
+.section-head a {
+  font-size: 12px;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.section-head a:hover {
+  color: #fff;
+}
+
+
+/* =========================================
+   9. ФИЛЬТРЫ И КАТЕГОРИИ
+========================================= */
+
+.chips {
+  display: flex;
+  gap: 9px;
+  overflow: auto;
+  padding: 2px 0 6px;
+  font-family: "Tiny5 Duo", sans-serif;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.chip.active,
+.chip:hover {
+  background: #fff;
+  color: #080808;
+  border-color: #fff;
+}
+
+
+/* =========================================
+   10. СЕТКА ФИЛЬМОВ
+========================================= */
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.movie-card {
+  min-width: 0;
+  cursor: pointer;
+  transition: transform .25s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* =========================================
+   11. ПОСТЕРЫ ФИЛЬМОВ
+========================================= */
+.poster {
+  aspect-ratio: 2 / 3;
+  border-radius: 17px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, .13);
+  background: linear-gradient(145deg, #343434, #111);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+  cursor: pointer;
+  /* Плавный переход для рамки и легкого подъема карточки */
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+/* Эффект при наведении на карточку (.movie-card:hover .poster) или сам постер */
+.movie-card:hover .poster,
+.poster:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.45);
+  /* Мягкое внешнее свечение (подсветка) */
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6),
+              0 0 24px rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   12. ЦВЕТОВЫЕ ВАРИАНТЫ ПОСТЕРОВ
+========================================= */
+
+.poster.p1 {
+  background: linear-gradient(145deg, #5b5149, #161616 65%);
+}
+
+.poster.p2 {
+  background: linear-gradient(145deg, #34434a, #101316 65%);
+}
+
+.poster.p3 {
+  background: linear-gradient(145deg, #51433c, #171311 65%);
+}
+
+.poster.p4 {
+  background: linear-gradient(145deg, #3b3d51, #101018 65%);
+}
+
+.poster.p5 {
+  background: linear-gradient(145deg, #4a4b3b, #11120e 65%);
+}
+
+.poster.p6 {
+  background: linear-gradient(145deg, #4c3b48, #130e13 65%);
+}
+
+
+/* =========================================
+   13. НАЗВАНИЯ И ИНФОРМАЦИЯ О ФИЛЬМАХ
+========================================= */
+
+.movie-title {
+  font-size: 13px;
+  font-weight: 300;
+  font-family: "Tiny5 Duo", sans-serif;
+  margin: 10px 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+
+/* =========================================
+   14. ИНФОРМАЦИОННЫЕ БЛОКИ
+========================================= */
+
+.feature-strip {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 14px;
+  font-family: "Tiny5 Duo";
+  font-weight: 300;
+}
+
+.feature {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 21px;
+  min-height: 115px;
+  backdrop-filter: blur(15px);
+}
+
+.feature strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.feature .symbol {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+
+/* =========================================
+   15. ПОДВАЛ САЙТА
+========================================= */
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding: 24px 0;
+  color: #666;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+
+/* =========================================
+   16. МОБИЛЬНАЯ НАВИГАЦИЯ
+========================================= */
+
+.mobile-nav {
+  display: none;
+}
+
+.mobile-search {
+  display: none;
+}
+
+
+/* =========================================
+   17. АНИМАЦИЯ ЛОГОТИПА
+========================================= */
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+
+/* =========================================
+   18. АДАПТИВНОСТЬ: ПЛАНШЕТЫ
+========================================= */
+
+@media (max-width: 1100px) {
+  .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero {
+    min-height: 350px;
+  }
+
+  .nav {
+    gap: 17px;
+  }
+}
+
+
+/* =========================================
+   19. АДАПТИВНОСТЬ: МОБИЛЬНЫЕ УСТРОЙСТВА
+========================================= */
+
+@media (max-width: 700px) {
+  .shell {
+    width: calc(100% - 30px);
+  }
+
+  /* Верхняя панель */
+
+  .topbar {
+    height: 66px;
+  }
+
+  .topbar-inner {
+    width: calc(100% - 30px);
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .logo small {
+    font-size: 8px;
+  }
+
+  .nav,
+  .search {
+    display: none;
+  }
+
+  .profile {
+    margin-left: auto;
+    width: 37px;
+    height: 37px;
+  }
+
+
+  /* Мобильный поиск */
+
+  .mobile-search {
+    display: block;
+    margin: 18px 0 22px;
+    position: relative;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+  }
+
+  .mobile-search input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--panel);
+    color: #fff;
+    padding: 0 44px 0 15px;
+    outline: none;
+  }
+
+  .mobile-search span {
+    position: absolute;
+    right: 15px;
+    top: 11px;
+    color: #aaa;
+    font-size: 18px;
+  }
+
+
+  /* Основной контент */
+
+  main {
+    padding: 0 0 100px;
+  }
+
+
+  /* Главный баннер */
+
+  .hero {
+    min-height: 410px;
+    border-radius: 23px;
+    padding: 24px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .hero:after {
+    font-size: 100px;
+    font-family: "Tiny5 Duo";
+    font-weight: 300;
+    right: 2%;
+    top: 9%;
+  }
+
+  .hero-meta {
+    margin: 14px 0;
+  }
+
+
+  /* Кнопки и секции */
+
+  .btn {
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+
+  .section {
+    margin-top: 31px;
+  }
+
+  .section-head h2 {
+    font-size: 17px;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-weight: 300;
+  }
+
+
+  /* Каталог фильмов */
+
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 12px;
+  }
+
+  .poster {
+    border-radius: 14px;
+  }
+
+  .poster:after {
+    font-size: 23px;
+  }
+
+  .movie-title {
+    font-size: 12px;
+  }
+
+
+  /* Информационные блоки */
+
+  .feature-strip {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-weight: 300;
+  }
+
+  .feature {
+    min-height: unset;
+    padding: 16px;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-weight: 300;
+  }
+
+
+  /* Подвал */
+
+  .footer {
+    padding-bottom: 20px;
+    display: block;
+    line-height: 1.8;
+  }
+
+
+  /* Нижняя мобильная навигация */
+
+  .mobile-nav {
+    position: fixed;
+    display: flex;
+    left: 15px;
+    right: 15px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    height: 65px;
+    z-index: 30;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 24px;
+    background: rgba(2, 2, 2, 0);
+    backdrop-filter: blur(20px) saturate(150%);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .55);
+    align-items: center;
+    justify-content: space-around;
+  }
+
+  .mobile-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    min-width: 58px;
+  }
+
+  .mobile-nav a span {
+    font-size: 19px;
+  }
+
+  .mobile-nav a.active {
+    color: #ffffff;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   20. АДАПТИВНОСТЬ: ДЕСКТОП
+========================================= */
+
+@media (min-width: 701px) {
+  .mobile-search {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   21. API И СТАТУС ПОДКЛЮЧЕНИЯ
+========================================= */
+
+.api-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  color: #888;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.api-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #777;
+}
+
+.api-dot.ok {
+  background: #9ee6ad;
+  box-shadow: 0 0 10px #9ee6ad;
+}
+
+.api-btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 11px;
+  padding: 8px 12px;
+  color: #ddd;
+  font-size: 11px;
+}
+
+.api-btn:hover {
+  background: #fff;
+  color: #080808;
+}
+
+.api-note {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   22. КАРТИНКИ ПОСТЕРОВ И АНИМАЦИЯ ЗУМА
+========================================= */
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  /* Плавное увеличение картинки */
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s ease;
+  will-change: transform;
+}
+
+.movie-card:hover .poster img,
+.poster:hover img {
+  transform: scale(1.07);
+  /* Легкое осветление и насыщенность картинки */
+  filter: brightness(1.08) contrast(1.03);
+}
+
+/* Блик и затемнение */
+.poster:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(255, 255, 255, .25), transparent 24%),
+    linear-gradient(155deg, transparent 30%, rgba(0, 0, 0, .85));
+  transition: opacity 0.4s ease;
+}
+
+/* Для постеров с картинкой делаем мягкий блик сверху при наведении */
+.poster.has-image:before {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28), transparent 65%),
+    linear-gradient(0deg, rgba(0, 0, 0, .75), transparent 50%);
+  opacity: 0.75;
+}
+
+.movie-card:hover .poster.has-image:before,
+.poster.has-image:hover:before {
+  opacity: 1;
+}
+
+/* Текст поверх постера (если нет картинки) */
+.poster:after {
+  content: attr(data-mark);
+  position: absolute;
+  left: 12px;
+  bottom: 15px;
+  right: 10px;
+  z-index: 2;
+  pointer-events: none;
+  font-size: clamp(17px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.05;
+  text-shadow: 0 3px 14px #000;
+}
+
+/* Бейджи года и рейтинга (поднимаем z-index выше затемнения) */
+.poster .poster-year,
+.poster .poster-rating {
+  z-index: 2;
+}
+/* =========================================
+   23. СОСТОЯНИЕ ЗАГРУЗКИ
+========================================= */
+
+.loading-state {
+  grid-column: 1 / -1;
+  color: #888;
+  padding: 35px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   24. МОДАЛЬНЫЕ ОКНА
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .78);
+  backdrop-filter: blur(12px);
+  z-index: 80;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(560px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  background: #111;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 25px 80px #000;
+}
+
+.modal h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-weight: 300;
+}
+
+.modal p {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.modal input {
+  width: 100%;
+  margin: 16px 0 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #080808;
+  color: white;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+
+/* =========================================
+   25. ИНФОРМАЦИЯ О ФИЛЬМЕ
+========================================= */
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.detail-poster {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.detail-meta {
+  color: #aaa;
+  font-size: 12px;
+  margin: 9px 0 13px;
+}
+
+.detail-overview {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.65;
+}
+
+.search-hint {
+  color: #777;
+  font-size: 11px;
+  margin-top: 8px;
+  display: none;
+}
+
+
+/* =========================================
+   26. АДАПТИВНОСТЬ МОДАЛЬНЫХ ОКОН
+========================================= */
+
+@media (max-width: 700px) {
+  .api-tools {
+    margin-top: 14px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .modal {
+    padding: 19px;
+  }
+}
+
+
+/* =========================================
+   27. NOIR PLAYER — ОСНОВНОЙ ЭКРАН
+========================================= */
+
+.player-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #050505;
+  display: none;
+  overflow: auto;
+}
+
+.player-backdrop.open {
+  display: block;
+}
+
+.player-shell {
+  width: min(100% - 32px, 1240px);
+  margin: 0 auto;
+  padding: 22px 0 42px;
+}
+
+
+/* =========================================
+   28. NOIR PLAYER — ШАПКА
+========================================= */
+
+.player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.player-back {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 10px 15px;
+  color: #eee;
+  font-size: 12px;
+}
+
+.player-brand {
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #eee;
+}
+
+.player-brand span {
+  display: block;
+  text-align: center;
+  font-size: 9px;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   29. NOIR PLAYER — ЗАГОЛОВОК
+========================================= */
+
+.player-heading {
+  margin: 8px 0 16px;
+}
+
+.player-heading h2 {
+  font-size: clamp(22px, 4vw, 34px);
+  margin-bottom: 5px;
+}
+
+.player-heading p {
+  color: #888;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   30. NOIR PLAYER — ВИДЕОЭКРАН
+========================================= */
+
+.player-screen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(
+    ellipse at center,
+    #1a1a1a,
+    #050505 70%
+  );
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.player-screen iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+
+/* =========================================
+   31. NOIR PLAYER — ПУСТОЙ ЭКРАН
+========================================= */
+
+.player-empty {
+  text-align: center;
+  padding: 24px;
+  max-width: 560px;
+}
+
+.player-empty .play-symbol {
+  font-size: 42px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.player-empty h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.player-empty p {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   32. NOIR PLAYER — ИСТОЧНИК ВИДЕО
+========================================= */
+
+.player-source {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.player-source label {
+  display: block;
+  font-size: 12px;
+  color: #bbb;
+  margin-bottom: 9px;
+}
+
+.player-source-row {
+  display: flex;
+  gap: 9px;
+}
+
+.player-source input {
+  flex: 1;
+  min-width: 0;
+  background: #0b0b0b;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 12px;
+  color: #fff;
+  outline: none;
+}
+
+.player-source small {
+  display: block;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.player-error {
+  color: #ffaaaa;
+  font-size: 12px;
+  margin-top: 9px;
+  min-height: 16px;
+}
+
+
+/* =========================================
+   33. NOIR PLAYER — МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 600px) {
+  .player-shell {
+    width: calc(100% - 24px);
+    padding-top: 14px;
+  }
+
+  .player-screen {
+    border-radius: 13px;
+  }
+
+  .player-source {
+    padding: 14px;
+  }
+
+  .player-source-row {
+    flex-direction: column;
+  }
+
+  .player-source-row .btn {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   34. АККАУНТЫ NOIR CLUB
+========================================= */
+
+.account-summary {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 14px;
+  margin: 14px 0;
+}
+
+.account-summary strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.account-summary small {
+  color: #999;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   35. ЛИМИТЫ ПРОСМОТРОВ
+========================================= */
+
+.usage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.usage-cell {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .035);
+}
+
+.usage-cell b {
+  display: block;
+  font-size: 22px;
+}
+
+.usage-cell span {
+  font-size: 10px;
+  color: #999;
+}
+
+
+/* =========================================
+   36. АВТОРИЗАЦИЯ
+========================================= */
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.auth-tabs button {
+  flex: 1;
+}
+
+.modal .field-label {
+  display: block;
+  font-size: 11px;
+  color: #aaa;
+  margin: 10px 0 5px;
+}
+
+.modal .field-input {
+  margin: 0 0 8px;
+}
+
+.account-error {
+  font-size: 12px;
+  color: #ffaaaa;
+  min-height: 18px;
+  margin-top: 8px;
+}
+
+
+/* =========================================
+   37. АДМИНИСТРАТИВНЫЙ ИНТЕРФЕЙС
+========================================= */
+
+.admin-tag {
+  display: inline-block;
+  border: 1px solid #d5bd79;
+  color: #e8d49a;
+  border-radius: 20px;
+  padding: 4px 8px;
+  font-size: 10px;
+  margin-left: 7px;
+}
 
 </style>
 </head>
