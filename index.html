@@ -1152,6 +1152,9 @@ main {
   padding: 27px 0 55px;
 }
 
+#apiCredit {
+  display: none !important;
+}
 
 /* =========================================
    28. PLAYER — TOP BAR
@@ -1483,7 +1486,14 @@ main {
   }
 }
 
+.player-source {
+  display: none !important;
+}
 
+#confirmPlayerStarted,
+#playerConfirmStatus {
+  display: none !important;
+}
 
 /* =========================================
    28. NOIR PLAYER — ШАПКА
@@ -1826,25 +1836,112 @@ main {
   width: 100%;
   height: 100%;
 }
+
+
+
+/* NOIR CLUB — рекламный дисклеймер */
+.player-disclaimer {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: 15px;
+  margin: 18px 0 0;
+  padding: 15px 18px;
+  background: #111;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 8px;
+  color: #929292;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.player-disclaimer::before {
+  content: "";
+  display: block;
+  background: #a94343;
+  border-radius: 5px;
+  grid-row: 1 / span 2;
+}
+
+.player-disclaimer-title {
+  color: #d6d6d6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.player-disclaimer p {
+  margin: 5px 0;
+}
+
+.player-disclaimer strong {
+  color: #c5c5c5;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .player-disclaimer {
+    gap: 11px;
+    padding: 12px;
+    font-size: 10px;
+  }
+}
+
+.site-footer {
+  margin-top: 70px;
+  padding: 24px 20px 30px;
+  color: #777;
+  text-align: center;
+}
+
+.site-footer-line {
+  max-width: 1400px;
+  height: 1px;
+  margin: 0 auto 22px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.13),
+    transparent
+  );
+}
+
+.site-footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.site-footer-author strong {
+  color: #eee;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-left: 5px;
+}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-  <a class="logo" href="#home" style="text-decoration:none">NOIR<small>CLUB</small></a>
+  <a class="logo" href="#home" style="text-decoration:none">NOIR V2<small>CLUB</small></a>
   <nav class="nav"><a class="active" href="#home">Главная</a><a href="#popular">Фильмы</a><a href="#series">Сериалы</a><a href="#genres">Жанры</a></nav>
   <label class="search"><input id="desktopSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
   <button class="profile" id="accountButton" aria-label="Аккаунт">В</button>
 </div></header>
 <main class="shell" id="home">
   <label class="mobile-search"><input id="mobileSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
-  <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span><button class="api-btn" id="apiSettings">⚙ Подключить каталог</button><span id="apiCredit"></span></div>
+  <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span><button class="api-btn" id="apiSettings">⚙ Подключить каталог</button><span id="apiCredit">BY <strong>LOVXDX</strong></span></div>
   <section class="hero">
     <div class="hero-content"><div class="eyebrow" id="heroEyebrow">ТВОЙ КИНОВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</div><h1 id="heroTitle">Истории,<br>которые остаются.</h1><p id="heroOverview">Открывай новые миры, возвращайся к любимым историям и выбирай, что посмотреть сегодня.</p><div class="hero-meta"><span class="rating" id="heroRating">NOIR</span><span id="heroYear">Кино и сериалы</span><span id="heroGenres">Твоя следующая история</span></div><div class="actions"><button class="btn primary" id="heroWatch">▶ Смотреть</button><button class="btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">К каталогу</button></div></div>
   </section>
   <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры →</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section></section>
   <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все →</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Добавь ключ TMDB, чтобы загрузить реальные фильмы.</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
   <section class="section" id="series"><div class="section-head"><h2>Почему NOIR</h2></div><div class="feature-strip"><div class="feature"><div class="symbol">◈</div><strong>Всё в одном месте</strong><p>Удобный каталог фильмов и сериалов с быстрым поиском.</p></div><div class="feature"><div class="symbol">⌕</div><strong>Легко найти</strong><p>Подборки и жанры помогут выбрать фильм под настроение.</p></div><div class="feature"><div class="symbol">▣</div><strong>На любом экране</strong><p>Интерфейс адаптируется под телефон, планшет и компьютер.</p></div></div></section>
-  <footer class="footer"><span>© 2026 NOIR CLUB</span><span>Данные и постеры: TMDB · Не связан с TMDB и не одобрен им</span></footer>
 </main>
 <nav class="mobile-nav";"><a class="active" href="#home"><span>⌂</span>Главная</a><a href="#popular"><span>▣</span>Фильмы</a><a href="#genres"><span>⌕</span>Поиск</a><a href="#series"><span>♡</span>Моё</a></nav>
 
@@ -1862,6 +1959,30 @@ main {
   <div class="player-shell">
     <div class="player-top"><button class="player-back" id="playerBack">← Назад к фильму</button><div class="player-brand">NOIR<span>CINEMA</span></div></div>
     <div class="player-heading"><h2 id="playerTitle">Просмотр фильма</h2><p id="playerSubtitle">NOIR CLUB · Плеер</p></div>
+  <div class="player-disclaimer">
+  <div class="player-disclaimer-content">
+    <div class="player-disclaimer-title">⚠ ВНИМАНИЕ</div>
+
+    <p>
+      В видеоплеере могут демонстрироваться рекламные материалы третьих лиц,
+      в том числе реклама казино, азартных игр и подобных сервисов.
+    </p>
+
+    <p>
+      <strong>
+        Автор NOIR CLUB не несёт ответственности за содержание сторонней рекламы,
+        не получает дохода от её размещения, не поддерживает и не одобряет азартные игры
+        и казино, а также категорически осуждает их распространение.
+        Организация и проведение азартных игр без соответствующего разрешения запрещены
+        законодательством РФ.
+      </strong>
+    </p>
+
+    <p>
+      Рекламные материалы размещаются сторонними площадками и не отражают позицию автора проекта.
+    </p>
+  </div>
+</div>
 <div class="player-screen" id="playerScreen">
   <div class="player-empty">
     <div class="play-symbol">▷</div>
@@ -2259,4 +2380,19 @@ $('heroWatch').addEventListener('click',()=>{document.querySelector('#popular').
 if(apiToken)loadPopular();else{setStatus('Каталог не подключён');$('movieGrid').innerHTML='<div class="loading-state">Нажми «Подключить каталог», чтобы загрузить реальные фильмы.</div>'}
 bootAuth();
 </script>
+<footer class="site-footer">
+  <div class="site-footer-line"></div>
+
+  <div class="site-footer-content">
+    <span class="site-footer-copy">© 2026 NOIR CLUB</span>
+
+    <span class="site-footer-author">
+      CREATED BY <strong>LOVXDX</strong>
+    </span>
+
+    <span class="site-footer-tmdb">
+      Данные и постеры: TMDB · Не связан с TMDB и не одобрен им
+    </span>
+  </div>
+</footer>
 </body></html>
