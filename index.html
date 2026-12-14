@@ -13,6 +13,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <style>
 
+/* Скрыть статус определения ID Кинопоиска */
+#kpMatchStatus {
+  display: none !important;
+}
+
 /* =========================================
    1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
 ========================================= */
@@ -46,10 +51,7 @@ html {
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .07), transparent 28%),
-    radial-gradient(circle at 88% 55%, rgba(255, 255, 255, .035), transparent 32%),
-    var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: Manrope, Jura, sans-serif;
   overflow-x: hidden;
@@ -80,7 +82,6 @@ button {
   display: flex;
   align-items: center;
   gap: 34px;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -332,44 +333,164 @@ main {
 
 
 /* =========================================
-   7. КНОПКИ
+7. КНОПКИ — АДАПТИВ + ИНВЕРСИЯ БЕЛЫЙ / ЧЁРНЫЙ
 ========================================= */
 
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.btn,
+.api-btn,
+.chip {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease;
+  will-change: transform;
 }
 
+/* Десктоп / планшет */
 .btn {
-  border: 1px solid var(--line);
   border-radius: 13px;
-  padding: 12px 19px;
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 100;
-  background: rgba(255, 255, 255, .09);
-  backdrop-filter: blur(12px);
-  font-size: 13px;
-  font-weight: 700;
-  transition: .2s;
+  padding: clamp(10px, 1.2vw, 12px) clamp(14px, 1.8vw, 19px);
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(12px, 1vw, 13px);
+  font-weight: 400;
+  line-height: 1.2;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, .17);
+.api-btn {
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-family: "Tiny5 Duo", sans-serif;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Белая заливка при наведении */
+.btn::before,
+.api-btn::before,
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: #ffffff;
+  transform: translate3d(-101%, 0, 0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "Tiny5 Duo", sans-serif;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  .api-btn:hover,
+  .chip:hover {
+    color: #080808;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 255, 255, 0.14);
+  }
+
+  .btn:hover::before,
+  .api-btn:hover::before,
+  .chip:hover::before {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Активные / главные кнопки (белые с чёрным текстом) */
+.btn.primary,
+.chip.active {
+  background: #ffffff;
+  color: #080808;
+  border-color: #ffffff;
 }
 
 .btn.primary {
-  background: #fff;
-  color: #080808;
-  border-color: #fff;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-weight: 400;
 }
 
-.btn.primary:hover {
-  background: #ddd;
+.btn.primary::before,
+.chip.active::before {
+  background: #080808;
+  transform: translate3d(-101%, 0, 0);
 }
 
+@media (hover: hover) {
+  .btn.primary:hover,
+  .chip.active:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    
+  }
 
+  .btn.primary:hover::before,
+  .chip.active:hover::before {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.btn:active,
+.api-btn:active,
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* В основном стиле */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* В блоке @media (max-width: 700px) */
+@media (max-width: 700px) {
+  .actions {
+    gap: 10px;
+  }
+}
+
+/* Мобильные устройства (<= 700px) */
+@media (max-width: 700px) {
+  .btn {
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-family: "Tiny5 Duo", sans-serif;
+    font-weight: 400;
+  }
+
+  .chip {
+    padding: 8px 13px;
+    font-size: 11px;
+  }
+
+  .api-btn {
+    padding: 7px 10px;
+    font-size: 10.5px;
+  }
+}
 /* =========================================
    8. СЕКЦИИ И ЗАГОЛОВКИ
 ========================================= */
@@ -557,6 +678,18 @@ main {
   padding: 21px;
   min-height: 115px;
   backdrop-filter: blur(15px);
+  transition: all ease-in 0.3s;
+}
+
+.feature:hover {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 21px;
+  min-height: 115px;
+  backdrop-filter: blur(15px);
+  transition: all ease-in 0.3s;
+  box-shadow: 1px -1px 37px 3px rgba(86, 85, 168, 0.3);
 }
 
 .feature strong {
@@ -806,48 +939,91 @@ main {
   }
 
 
-  /* Нижняя мобильная навигация */
-
+ /* Нижняя мобильная навигация — Liquid Glass */
   .mobile-nav {
     position: fixed;
     display: flex;
     left: 15px;
     right: 15px;
     bottom: calc(12px + env(safe-area-inset-bottom));
-    height: 65px;
+    height: 66px;
+    padding: 6px;
     z-index: 30;
-    border: 1px solid rgba(255, 255, 255, .15);
-    border-radius: 24px;
-    background: rgba(2, 2, 2, 0);
-    backdrop-filter: blur(20px) saturate(150%);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(16, 16, 16, 0.72);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    box-shadow:
+      0 16px 36px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
+    isolation: isolate;
+  }
+
+  /* Овальная стеклянная капля */
+  .nav-glass-pill {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    border-radius: 999px;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0.10) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.42),
+      inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+    transition:
+      transform 0.45s cubic-bezier(0.32, 1.38, 0.58, 1),
+      width 0.4s cubic-bezier(0.32, 1.38, 0.58, 1);
+    will-change: transform, width;
   }
 
   .mobile-nav a {
-    color: #ffffff;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.55);
     text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 3px;
     font-family: "Tiny5 Duo", sans-serif;
     font-size: 9px;
     font-weight: 300;
-    min-width: 58px;
+    border-radius: 999px;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s ease, transform 0.22s ease;
   }
 
   .mobile-nav a span {
     font-size: 19px;
+    line-height: 1;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .mobile-nav a.active {
     color: #ffffff;
   }
 
-  .desktop-only {
-    display: none;
+  .mobile-nav a.active span {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .mobile-nav a:active {
+    transform: scale(0.94);
   }
 }
 
@@ -990,80 +1166,54 @@ main {
   z-index: 2;
 }
 /* =========================================
-   23. СОСТОЯНИЕ ЗАГРУЗКИ
+23. СОСТОЯНИЕ ЗАГРУЗКИ
 ========================================= */
 
 .loading-state {
   grid-column: 1 / -1;
-  color: #888;
-  padding: 35px 0;
+  padding: 35px 16px;
   text-align: center;
   font-size: 13px;
-}
-
-
-/* =========================================
-   24. МОДАЛЬНЫЕ ОКНА
-========================================= */
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, .78);
-  backdrop-filter: blur(12px);
-  z-index: 80;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal {
-  width: min(560px, 100%);
-  max-height: 88vh;
-  overflow: auto;
-  background: #111;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 25px 80px #000;
-}
-
-.modal h3 {
-  font-size: 21px;
-  margin-bottom: 8px;
   font-family: "Tiny5 Duo", sans-serif;
-  font-weight: 300;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+
+  /* Мягкий белый блик, бегущий по приглушённому серому тексту */
+  background: linear-gradient(
+    90deg,
+    rgba(136, 136, 136, 0.55) 0%,
+    rgba(136, 136, 136, 0.55) 38%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(136, 136, 136, 0.55) 62%,
+    rgba(136, 136, 136, 0.55) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: whiteShimmer 2.8s ease-in-out infinite;
+  will-change: background-position;
 }
 
-.modal p {
-  font-size: 13px;
-  color: #aaa;
-  line-height: 1.7;
+@keyframes whiteShimmer {
+  0% {
+    background-position: 100% center;
+  }
+  100% {
+    background-position: -100% center;
+  }
 }
 
-.modal input {
-  width: 100%;
-  margin: 16px 0 10px;
-  padding: 13px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #080808;
-  color: white;
-  outline: none;
+@media (prefers-reduced-motion: reduce) {
+  .loading-state {
+    animation: none;
+    background: none;
+    color: #929292;
+    -webkit-text-fill-color: #929292;
+  }
 }
-
-.modal-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
 
 /* =========================================
    25. ИНФОРМАЦИЯ О ФИЛЬМЕ
@@ -1091,6 +1241,7 @@ main {
   font-size: 13px;
   color: #ccc;
   line-height: 1.65;
+  margin-bottom: 10px;
 }
 
 .search-hint {
@@ -1102,7 +1253,55 @@ main {
 
 
 /* =========================================
-   26. АДАПТИВНОСТЬ МОДАЛЬНЫХ ОКОН
+   26. МОДАЛЬНЫЕ ОКНА NOIR CLUB
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(100%, 480px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 25px;
+  background: #111;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  color: #eee;
+  box-shadow: 0 25px 90px rgba(0,0,0,.7);
+  animation: noirModalIn .25s ease;
+}
+
+@keyframes noirModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+
+/* =========================================
+   27. АДАПТИВНОСТЬ МОДАЛЬНЫХ ОКОН
 ========================================= */
 
 @media (max-width: 700px) {
@@ -1117,43 +1316,6 @@ main {
   .modal {
     padding: 19px;
   }
-}
-
-
-
-/* =========================================
-   27. NOIR PLAYER — CINEMATIC DESIGN
-========================================= */
-
-.player-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: none;
-  overflow-y: auto;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(80, 80, 80, .13), transparent 55%),
-    #070707;
-  animation: playerFadeIn .35s ease;
-}
-
-.player-backdrop.open {
-  display: block;
-}
-
-@keyframes playerFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.player-shell {
-  width: min(100% - 64px, 1320px);
-  margin: 0 auto;
-  padding: 27px 0 55px;
-}
-
-#apiCredit {
-  display: none !important;
 }
 
 /* =========================================
@@ -1686,6 +1848,65 @@ main {
 
 
 /* =========================================
+   35. NOIR PLAYER — ОСНОВНОЕ ОКНО
+========================================= */
+
+.player-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 30px 16px;
+  overflow-y: auto;
+
+  background: rgba(0, 0, 0, .92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.player-backdrop.open {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+
+.player-shell {
+  position: relative;
+  width: min(100%, 1050px);
+  min-height: 200px;
+
+  margin: auto;
+  padding: 25px;
+
+  background: #0b0b0b;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+
+  color: #fff;
+  box-shadow: 0 25px 100px rgba(0,0,0,.8);
+}
+
+@media (max-width: 700px) {
+  .player-backdrop {
+    padding: 12px 0;
+  }
+
+  .player-shell {
+    width: calc(100% - 20px);
+    padding: 15px;
+    border-radius: 16px;
+  }
+}
+
+/* =========================================
    34. АККАУНТЫ NOIR CLUB
 ========================================= */
 
@@ -1737,6 +1958,76 @@ main {
   color: #999;
 }
 
+/* Рейтинг постера */
+.poster {
+  position: relative;
+  isolation: isolate;
+  --poster-glow: rgba(150, 150, 180, .35);
+}
+
+.poster .poster-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  background: rgba(8,8,12,.85);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 1;
+  visibility: visible;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+.poster .poster-rating::first-letter {
+  color: #ffd36a;
+}
+
+.poster .poster-year {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Плавность анимации */
+.movie-card {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.poster {
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+
+.poster img {
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Свечение при наведении */
+.movie-card:hover {
+  transform: translateY(-7px);
+}
+
+.movie-card:hover .poster {
+  box-shadow:
+    0 0 12px var(--poster-glow),
+    0 0 28px var(--poster-glow),
+    0 0 55px color-mix(in srgb, var(--poster-glow) 55%, transparent);
+}
+
+.movie-card:hover .poster img {
+  transform: scale(1.07);
+}
+
+.movie-card:hover .poster-rating {
+  border-color: var(--poster-glow);
+  box-shadow: 0 0 14px var(--poster-glow);
+}
 
 /* =========================================
    36. АВТОРИЗАЦИЯ
@@ -1769,8 +2060,6 @@ main {
   min-height: 18px;
   margin-top: 8px;
 }
-
-
 /* =========================================
    37. АДМИНИСТРАТИВНЫЙ ИНТЕРФЕЙС
 ========================================= */
@@ -1852,6 +2141,7 @@ main {
   color: #929292;
   font-size: 11px;
   line-height: 1.7;
+  margin-bottom: 15px;
 }
 
 .player-disclaimer::before {
@@ -1924,9 +2214,660 @@ main {
   margin-left: 5px;
 }
 
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.bg-layer {
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Основной медленный слой: глубокие акценты синего, фиолетового и красного */
+.bg-layer--slow {
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse 46% 38% at 18% 24%, rgba(32, 82, 184, 0.25), transparent 72%),
+    radial-gradient(ellipse 44% 42% at 82% 20%, rgba(137, 22, 172, 0.21), transparent 72%),
+    radial-gradient(ellipse 52% 44% at 74% 82%, rgba(218, 51, 21, 0.14), transparent 74%);
+  animation: noirAuraSlow 24s ease-in-out infinite alternate;
+}
+
+/* Вторичный слой: изумрудный акцент и мягкий центр, реагирующий на мышь */
+.bg-layer--interactive {
+  opacity: 0.78;
+  background:
+    radial-gradient(ellipse 42% 38% at 24% 78%, rgba(49, 177, 145, 0.15), transparent 72%),
+    radial-gradient(circle 34% at var(--mx, 55%) var(--my, 45%), rgba(137, 22, 172, 0.16), transparent 68%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: noirAuraPulse 16s ease-in-out infinite alternate;
+}
+
+@keyframes noirAuraSlow {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2.5%, 1.5%, 0) scale(1.06) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(-1.5%, 3%, 0) scale(1.03) rotate(-4deg);
+  }
+}
+
+@keyframes noirAuraPulse {
+  0% {
+    opacity: 0.68;
+  }
+  100% {
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-layer--slow,
+  .bg-layer--interactive {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   NOIR CLUB — AUTH MODAL FIX
+========================================= */
+
+#accountModal .modal {
+  width: min(100%, 440px);
+  padding: 28px;
+  background: linear-gradient(145deg, #151515, #090909);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  color: #fff;
+}
+
+#accountModal h3 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+#accountModal p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+#accountModal .auth-tabs {
+  display: flex;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+#accountModal .auth-tabs button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 10px;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-weight: 300;
+}
+
+#accountModal .field-label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+#accountModal .field-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  outline: none;
+  background: #080808;
+  color: #fff;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+#accountModal .field-input:focus {
+  border-color: rgba(255,255,255,.55);
+  box-shadow: 0 0 15px rgba(255,255,255,.08);
+}
+
+#accountModal .modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#accountModal .modal-actions .btn {
+  flex: 1;
+  min-height: 43px;
+  border-radius: 10px;
+}
+
+#accountModal .account-error {
+  color: #ff7777;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+#accountModal .account-summary {
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 13px;
+  background: rgba(255,255,255,.035);
+}
+
+#accountModal .account-summary strong,
+#accountModal .account-summary small {
+  display: block;
+}
+
+#accountModal .account-summary small {
+  color: #999;
+  margin-top: 5px;
+}
+
+#accountModal .usage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+#accountModal .usage-cell {
+  padding: 13px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.06);
+}
+
+#accountModal .usage-cell b,
+#accountModal .usage-cell span {
+  display: block;
+}
+
+#accountModal .usage-cell b {
+  font-size: 19px;
+  color: #fff;
+}
+
+#accountModal .usage-cell span {
+  margin-top: 5px;
+  color: #999;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   NOIR CLUB — FIX MODAL VISIBILITY
+========================================= */
+
+.modal-backdrop {
+  display: none;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+/* Окно видеоплеера */
+#playerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+#playerModal.open {
+  display: flex;
+}
+
+#playerModal .player-shell {
+  width: min(100% - 32px, 1050px);
+  margin: auto;
+}
+
+@media (max-width: 700px) {
+  #playerModal .player-shell {
+    width: calc(100% - 20px);
+  }
+}
+/* =========================================
+ПРИВЕТСТВИЕ NOIR V2 (ЗАСТАВКА + ИЗМЕНЕНИЯ)
+========================================= */
+
+.noir-v2-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 5, 6, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+@media (min-width: 701px) {
+  .noir-v2-overlay {
+    align-items: center;
+    padding: 28px;
+  }
+}
+
+.noir-v2-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Этап 1: заставка логотипа */
+.noir-splash-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #060607;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.65s ease;
+}
+
+.noir-v2-overlay.is-splash-fading .noir-splash-stage,
+.noir-v2-overlay.is-notes-stage .noir-splash-stage {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.noir-splash-logo-wrap {
+  position: relative;
+  text-align: center;
+  padding: 16px 28px;
+}
+
+.noir-splash-logo {
+  position: relative;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(54px, 12vw, 108px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: clamp(6px, 1.5vw, 16px);
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.28) 34%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.28) 66%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.noir-splash-logo::after {
+  content: "✦";
+  position: absolute;
+  top: -6px;
+  right: 6%;
+  font-family: sans-serif;
+  font-size: clamp(18px, 3vw, 30px);
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transform: scale(0.2) rotate(-35deg);
+  pointer-events: none;
+}
+
+.noir-v2-overlay.is-splash-active .noir-splash-logo {
+  opacity: 1;
+  transform: scale(1);
+  animation:
+    noirWhiteSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    noirTextFadeOut 0.55s ease 1.45s forwards;
+}
+
+.noir-v2-overlay.is-splash-active .noir-splash-logo::after {
+  animation: noirStarTwinkle 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes noirWhiteSweep {
+  0% {
+    background-position: 120% center;
+  }
+  100% {
+    background-position: -120% center;
+  }
+}
+
+@keyframes noirStarTwinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-35deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.25) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(35deg);
+  }
+}
+
+@keyframes noirTextFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.noir-splash-ver {
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.noir-splash-ver span {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(13px, 2vw, 17px);
+  letter-spacing: 5px;
+  color: #ffffff;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.5s ease 0.2s,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.noir-v2-overlay.is-splash-active .noir-splash-ver span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  animation: noirTextFadeOut 0.55s ease 1.45s forwards;
+}
+
+.noir-splash-line {
+  width: 0;
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.5s ease 1.45s;
+}
+
+.noir-v2-overlay.is-splash-active .noir-splash-line {
+  width: min(200px, 50vw);
+  opacity: 0;
+}
+
+.noir-skip-btn {
+  position: absolute;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  right: 22px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #b8b8b8;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.noir-skip-btn:hover {
+  background: #ffffff;
+  color: #080808;
+}
+
+/* Этап 2: карточка с изменениями */
+.noir-notes-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 490px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  padding: 22px;
+  background: rgba(14, 14, 16, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--text, #f7f7f7);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.97);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 0.5s cubic-bezier(0.22, 1.15, 0.36, 1) 0.12s;
+  will-change: transform, opacity;
+}
+
+.noir-v2-overlay.is-notes-stage .noir-notes-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.noir-notes-glow {
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 75%;
+  height: 75%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(137, 22, 172, 0.24), transparent 68%),
+    radial-gradient(circle at 75% 65%, rgba(32, 82, 184, 0.22), transparent 70%);
+}
+
+.noir-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.noir-notes-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.noir-notes-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #31b191;
+  box-shadow: 0 0 10px rgba(49, 177, 145, 0.8);
+}
+
+.noir-notes-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cfcfcf;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.noir-notes-close:hover {
+  background: #ffffff;
+  color: #080808;
+}
+
+.noir-notes-title {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.noir-notes-lead {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #a8a8a8;
+  margin-bottom: 16px;
+}
+
+.noir-notes-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.noir-notes-box {
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.noir-notes-box-title {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.noir-notes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+}
+
+.noir-notes-list li {
+  position: relative;
+  padding-left: 15px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d2d2d2;
+}
+
+.noir-notes-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #8c8c8c;
+}
+
+.noir-notes-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 13px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #080808;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.noir-notes-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 700px) {
+  .noir-notes-card {
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: calc(6px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .noir-v2-overlay,
+  .noir-splash-stage,
+  .noir-splash-logo,
+  .noir-splash-logo::after,
+  .noir-splash-ver span,
+  .noir-splash-line,
+  .noir-notes-card {
+    animation: none;
+    transition: none;
+  }
+}
+
 </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+  <div class="bg-layer bg-layer--slow"></div>
+  <div class="bg-layer bg-layer--interactive"></div>
+</div>
 <header class="topbar"><div class="topbar-inner">
   <a class="logo" href="#home" style="text-decoration:none">NOIR V2<small>CLUB</small></a>
   <nav class="nav"><a class="active" href="#home">Главная</a><a href="#popular">Фильмы</a><a href="#series">Сериалы</a><a href="#genres">Жанры</a></nav>
@@ -1935,24 +2876,43 @@ main {
 </div></header>
 <main class="shell" id="home">
   <label class="mobile-search"><input id="mobileSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
-  <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span><button class="api-btn" id="apiSettings">⚙ Подключить каталог</button><span id="apiCredit">BY <strong>LOVXDX</strong></span></div>
+  <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span></div>
   <section class="hero">
     <div class="hero-content"><div class="eyebrow" id="heroEyebrow">ТВОЙ КИНОВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</div><h1 id="heroTitle">Истории,<br>которые остаются.</h1><p id="heroOverview">Открывай новые миры, возвращайся к любимым историям и выбирай, что посмотреть сегодня.</p><div class="hero-meta"><span class="rating" id="heroRating">NOIR</span><span id="heroYear">Кино и сериалы</span><span id="heroGenres">Твоя следующая история</span></div><div class="actions"><button class="btn primary" id="heroWatch">▶ Смотреть</button><button class="btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">К каталогу</button></div></div>
   </section>
-  <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры →</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section></section>
-  <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все →</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Добавь ключ TMDB, чтобы загрузить реальные фильмы.</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
+  <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры →</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section>
+  <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все →</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Идет загрузка.. Если возникла ошибка, проверьте подключение</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
   <section class="section" id="series"><div class="section-head"><h2>Почему NOIR</h2></div><div class="feature-strip"><div class="feature"><div class="symbol">◈</div><strong>Всё в одном месте</strong><p>Удобный каталог фильмов и сериалов с быстрым поиском.</p></div><div class="feature"><div class="symbol">⌕</div><strong>Легко найти</strong><p>Подборки и жанры помогут выбрать фильм под настроение.</p></div><div class="feature"><div class="symbol">▣</div><strong>На любом экране</strong><p>Интерфейс адаптируется под телефон, планшет и компьютер.</p></div></div></section>
 </main>
-<nav class="mobile-nav";"><a class="active" href="#home"><span>⌂</span>Главная</a><a href="#popular"><span>▣</span>Фильмы</a><a href="#genres"><span>⌕</span>Поиск</a><a href="#series"><span>♡</span>Моё</a></nav>
+<nav class="mobile-nav">
+  <div class="nav-glass-pill" aria-hidden="true"></div>
+  <a class="active" href="#home"><span>⌂</span>Главная</a>
+  <a href="#popular"><span>▣</span>Фильмы</a>
+  <a href="#genres"><span>⌕</span>Поиск</a>
+  <a href="#series"><span>♡</span>Моё</a>
+</nav>
 
 
-<div class="modal-backdrop" id="accountModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>Аккаунт NOIR CLUB</h3><button class="api-btn" id="closeAccount">✕</button></div>
-  <div id="authPanel"><p>Войди или создай аккаунт, чтобы сохранять дневной лимит просмотров.</p><div class="auth-tabs"><button class="btn primary" id="showLogin">Войти</button><button class="btn" id="showRegister">Регистрация</button></div><label class="field-label" for="authEmail">Электронная почта</label><input class="field-input" id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"><label class="field-label" for="authPassword">Пароль</label><input class="field-input" id="authPassword" type="password" autocomplete="current-password" placeholder="Минимум 8 символов"><div class="modal-actions"><button class="btn primary" id="authSubmit">Войти</button></div><div class="account-error" id="authError"></div></div>
-  <div id="signedPanel" style="display:none"><div class="account-summary"><strong id="accountEmail">Пользователь</strong><small id="accountRole">Стандартный аккаунт</small><div class="usage-grid"><div class="usage-cell"><b id="filmUsage">0 / 3</b><span>Фильмы сегодня</span></div><div class="usage-cell"><b id="episodeUsage">0 / 5</b><span>Сериалы сегодня</span></div></div></div><p class="api-note" id="usageHint">Лимиты обновляются каждый день.</p><div class="modal-actions"><button class="btn" id="refreshUsage">Обновить</button><button class="btn" id="signOut">Выйти</button></div><div class="account-error" id="signedError"></div></div>
-  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:14px"><strong style="font-size:13px">Подключение аккаунтов</strong><p class="api-note">Для входа нужен проект Supabase. Вставь URL проекта и публичный anon key. Секретный service_role key сюда вставлять нельзя.</p><label class="field-label" for="supabaseUrl">Supabase Project URL</label><input class="field-input" id="supabaseUrl" type="url" placeholder="https://xxxx.supabase.co"><label class="field-label" for="supabaseAnon">Supabase anon / publishable key</label><input class="field-input" id="supabaseAnon" type="password" placeholder="eyJ... или sb_publishable_..."><div class="modal-actions"><button class="btn primary" id="saveSupabase">Сохранить подключение</button></div><p class="api-note">После сохранения настрой таблицы и функции SQL из файла-инструкции в Supabase.</p></div>
-</div></div>
-
-<div class="modal-backdrop" id="apiModal"><div class="modal"><h3>Подключение каталога</h3><p>TMDB загружает фильмы, описания и постеры. Дополнительный ключ Kinopoisk API нужен, чтобы автоматически находить настоящий ID Кинопоиска и открывать страницу фильма на r.vtop.to.</p><label class="api-note" for="apiKeyInput">TMDB Read Access Token</label><input id="apiKeyInput" type="password" placeholder="Вставь TMDB API Read Access Token" autocomplete="off"><label class="api-note" for="kpApiKeyInput">Kinopoisk API key (обязателен для ID)</label><input id="kpApiKeyInput" type="password" placeholder="Вставь X-API-KEY от api.poiskkino.dev" autocomplete="off"><div class="modal-actions"><button class="btn primary" id="saveApiKey">Сохранить ключи</button><button class="btn" id="getApiKey">Получить ключ TMDB</button><button class="btn" id="getKpApiKey">Получить ключ Kinopoisk API</button><button class="btn" id="closeApiModal">Закрыть</button></div><p class="api-note">Ключи сохраняются только в этом браузере. Не отправляй их в чат и не публикуй в открытом коде. Для публичного сайта безопаснее перенести запросы на сервер.</p></div></div>
+<div class="modal-backdrop" id="accountModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3>Авторизация</h3><button class="api-btn" id="closeAccount">✕</button></div>
+  <div id="authPanel"><p>Войди или создай аккаунт, чтобы сохранять дневной лимит просмотров.</p><div class="auth-tabs"><button class="btn primary" id="showLogin">Вход</button><button class="btn" id="showRegister">Регистрация</button></div><label class="field-label" for="authEmail">Электронная почта</label><input class="field-input" id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"><label class="field-label" for="authPassword">Пароль</label><input class="field-input" id="authPassword" type="password" autocomplete="current-password" placeholder="Минимум 8 символов"><div class="modal-actions"><button class="btn primary" id="authSubmit">Войти</button></div><div class="account-error" id="authError"></div></div>
+  <div id="signedPanel" style="display:none"><div class="account-summary"><strong id="accountEmail">Пользователь</strong><small id="accountRole">Стандартный аккаунт</small><div class="usage-grid"><div class="usage-cell"><b id="filmUsage">0 / 3</b><span>Фильмы сегодня</span></div><div class="usage-cell"><b id="episodeUsage">0 / 5</b><span>Сериалы сегодня</span></div></div></div><p class="api-note" id="usageHint">Лимиты обновляются каждый день.</p><div class="modal-actions"><button class="btn" id="refreshUsage">Обновить</button><button class="btn" id="signOut">Выйти</button></div><div class="account-error" id="signedError"></div></div></div></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="apiModal">
+  <div class="modal">
+    <h3>Каталог NOIR CLUB</h3>
+    <p>
+      Каталог подключается через защищённую серверную функцию Supabase.
+      Ключи TMDB и Kinopoisk хранятся на сервере и не передаются браузеру.
+    </p>
+    <div class="api-note" id="apiConnectionStatus">
+      Проверка подключения…
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="closeApiModal">Закрыть</button>
+    </div>
+  </div>
+</div>
 <div class="modal-backdrop" id="movieModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="detailTitle">Фильм</h3><button class="api-btn" id="closeMovieModal">✕</button></div><div class="detail-layout"><img class="detail-poster" id="detailPoster" alt="Постер фильма"><div><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="modal-actions"><button class="btn primary" id="detailWatch">▶ Найти на Кинопоиске</button></div></div></div><p class="api-note" id="kpMatchStatus">ID Кинопоиска будет определён автоматически при нажатии «Смотреть».</p><p class="api-note">Информация и изображения предоставлены TMDB.</p></div></div>
 
 <div class="player-backdrop" id="playerModal" aria-hidden="true">
@@ -2001,12 +2961,47 @@ main {
   </div>
 </div>
 
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const API_BASE='https://api.themoviedb.org/3';
-const IMG='https://image.tmdb.org/t/p/';
-let apiToken=localStorage.getItem('noir_tmdb_token')||'';
-let kpApiToken=localStorage.getItem('noir_kp_api_token')||'';
+  // Ликвид глесс для телефонов
+  (function () {
+    const nav = document.querySelector('.mobile-nav');
+    if (!nav) return;
+
+    const pill = nav.querySelector('.nav-glass-pill');
+    const links = Array.from(nav.querySelectorAll('a'));
+
+    function movePill(target, instant) {
+      if (!target || !pill) return;
+      if (instant) pill.style.transition = 'none';
+
+      pill.style.width = target.offsetWidth + 'px';
+      pill.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+
+      if (instant) {
+        pill.getBoundingClientRect();
+        pill.style.transition = '';
+      }
+    }
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        links.forEach((a) => a.classList.remove('active'));
+        link.classList.add('active');
+        movePill(link, false);
+      });
+    });
+
+    const active = nav.querySelector('a.active') || links[0];
+    requestAnimationFrame(() => movePill(active, true));
+
+    window.addEventListener('resize', () => {
+      movePill(nav.querySelector('a.active') || links[0], true);
+    });
+  })();
+
+const IMG='https://uollhadjltyloczwldga.supabase.co/functions/v1/noir-image';
 let activeMovie=null;
 let playerPendingKind = null;
 let playerSourceLoaded = false;
@@ -2035,42 +3030,270 @@ const catalogueLanes=[
 let seenMovieIds=new Set();
 const $=id=>document.getElementById(id);
 const FILM_LIMIT=3, SERIES_LIMIT=5;
-let sb=null, sbSession=null, sbUser=null, isRegisterMode=false, activeUsage={films_count:0,series_count:0,is_admin:false};
-let supabaseUrl=localStorage.getItem('noir_supabase_url')||'', supabaseAnon=localStorage.getItem('noir_supabase_anon')||'';
-function initSupabase(){if(!supabaseUrl||!supabaseAnon||!window.supabase?.createClient){sb=null;return false}try{sb=window.supabase.createClient(supabaseUrl,supabaseAnon);return true}catch(e){sb=null;return false}}
+let sb = null;
+let sbSession = null;
+let sbUser = null;
+let isRegisterMode = false;
+let activeUsage = {
+  films_count: 0,
+  series_count: 0,
+  is_admin: false
+};
+
+// Адрес публичной функции конфигурации
+const SUPABASE_CONFIG_ENDPOINT =
+  'https://uollhadjltyloczwldga.supabase.co/functions/v1/noir-config';
+
+let supabaseUrl = '';
+let supabaseAnon = '';
+let supabaseConfigPromise = null;
+
+async function loadSupabaseConfig() {
+  if (sb) return true;
+
+  if (supabaseConfigPromise) {
+    return supabaseConfigPromise;
+  }
+
+  supabaseConfigPromise = (async () => {
+    const response = await fetch(SUPABASE_CONFIG_ENDPOINT, {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json'
+      },
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Не удалось получить конфигурацию Supabase');
+    }
+
+    const config = await response.json();
+
+    if (!config.supabaseUrl || !config.supabaseAnon) {
+      throw new Error('Конфигурация Supabase неполная');
+    }
+
+    if (!window.supabase?.createClient) {
+      throw new Error('Библиотека Supabase не загружена');
+    }
+
+    supabaseUrl = config.supabaseUrl;
+    supabaseAnon = config.supabaseAnon;
+
+    sb = window.supabase.createClient(
+      supabaseUrl,
+      supabaseAnon
+    );
+
+    return true;
+  })().catch(error => {
+    supabaseConfigPromise = null;
+    sb = null;
+    throw error;
+  });
+
+  return supabaseConfigPromise;
+}
+
+async function ensureSupabaseReady() {
+  if (sb) return true;
+
+  await loadSupabaseConfig();
+
+  return !!sb;
+}
 
 const modal=$('apiModal'), movieModal=$('movieModal'), playerModal=$('playerModal');
 let activeMovieTitle='';
 let activeMovieYear='';
+
 // Для каждого фильма формируем поиск на зеркальном домене Кинопоиска.
 function setStatus(text,ok=false){$('apiStatus').textContent=text;$('apiDot').classList.toggle('ok',ok)}
-function openApiModal(){modal.classList.add('open');$('apiKeyInput').value=apiToken;$('kpApiKeyInput').value=kpApiToken}
+
+function openApiModal(){
+  const modal=$('apiModal');
+  const status=$('apiConnectionStatus');
+
+  if(status){
+    status.textContent=sb
+      ? 'Supabase подключён. TMDB и Kinopoisk работают через защищённую функцию.'
+      : 'Supabase не подключён. Сначала настрой подключение в разделе аккаунта.';
+  }
+
+  modal.classList.add('open');
+}
+
 function closeApiModal(){modal.classList.remove('open')}
-$('apiSettings').addEventListener('click',openApiModal);
+
 $('accountButton').addEventListener('click',openAccountModal);
 $('closeAccount').addEventListener('click',()=>$('accountModal').classList.remove('open'));
 $('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))$('accountModal').classList.remove('open')});
-$('showLogin').addEventListener('click',()=>setAuthMode(false));$('showRegister').addEventListener('click',()=>setAuthMode(true));
-$('authSubmit').addEventListener('click',submitAuth);$('signOut').addEventListener('click',signOutUser);$('refreshUsage').addEventListener('click',refreshUsage);
-$('saveSupabase').addEventListener('click',saveSupabaseConfig);
+$('showLogin').addEventListener('click',()=>setAuthMode(false));
+$('showRegister').addEventListener('click',()=>setAuthMode(true));
+$('authSubmit').addEventListener('click',submitAuth);
+$('signOut').addEventListener('click',signOutUser);
+$('refreshUsage').addEventListener('click',refreshUsage);
 
 $('closeApiModal').addEventListener('click',closeApiModal);
-$('getApiKey').addEventListener('click',()=>window.open('https://www.themoviedb.org/settings/api','_blank','noopener'));
-$('getKpApiKey').addEventListener('click',()=>window.open('https://poiskkino.dev/documentation','_blank','noopener'));
-$('saveApiKey').addEventListener('click',async()=>{const token=$('apiKeyInput').value.trim();const kpToken=$('kpApiKeyInput').value.trim();if(!token){notify('Сначала вставь ключ TMDB');return}apiToken=token;kpApiToken=kpToken;localStorage.setItem('noir_tmdb_token',token);if(kpToken)localStorage.setItem('noir_kp_api_token',kpToken);else localStorage.removeItem('noir_kp_api_token');closeApiModal();await loadPopular()});
+
 $('closeMovieModal').addEventListener('click',()=>movieModal.classList.remove('open'));
 $('playerBack').addEventListener('click',closePlayer);
 $('loadPlayer').addEventListener('click',loadPlayerFrame);
 $('playerUrl').addEventListener('keydown',e=>{if(e.key==='Enter')loadPlayerFrame()});
+
 [modal,movieModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-function setAuthMode(register){isRegisterMode=register;$('showLogin').classList.toggle('primary',!register);$('showRegister').classList.toggle('primary',register);$('authSubmit').textContent=register?'Создать аккаунт':'Войти';$('authPassword').autocomplete=register?'new-password':'current-password';$('authError').textContent=''}
-function openAccountModal(){ $('accountModal').classList.add('open'); $('supabaseUrl').value=supabaseUrl; $('supabaseAnon').value=supabaseAnon; if(!sb){$('authPanel').style.display='block';$('signedPanel').style.display='none';$('authError').textContent='Сначала подключи Supabase ниже.';return} if(sbUser)renderSignedPanel();else{$('authPanel').style.display='block';$('signedPanel').style.display='none'} }
-async function saveSupabaseConfig(){const url=$('supabaseUrl').value.trim().replace(/\/$/,'');const key=$('supabaseAnon').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!key){$('authError').textContent='Проверь URL проекта и anon key.';return}supabaseUrl=url;supabaseAnon=key;localStorage.setItem('noir_supabase_url',url);localStorage.setItem('noir_supabase_anon',key);if(!initSupabase()){$('authError').textContent='Не удалось инициализировать Supabase. Проверь подключение.';return}const {data,error}=await sb.auth.getSession();if(error){$('authError').textContent=error.message;return}sbSession=data.session;sbUser=data.session?.user||null;sb.auth.onAuthStateChange((_event,session)=>{sbSession=session;sbUser=session?.user||null;updateAccountButton();if(sbUser)refreshUsage()});updateAccountButton();if(sbUser)renderSignedPanel();else{$('authPanel').style.display='block';$('signedPanel').style.display='none';$('authError').textContent='Подключение сохранено. Теперь войди или зарегистрируйся.'}}
-async function submitAuth(){if(!sb){$('authError').textContent='Сначала подключи Supabase.';return}const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<8){$('authError').textContent='Укажи почту и пароль не короче 8 символов.';return}$('authSubmit').disabled=true;$('authError').textContent='';try{let result;if(isRegisterMode)result=await sb.auth.signUp({email,password});else result=await sb.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(isRegisterMode&&!result.data.session){$('authError').textContent='Проверь почту и подтверди регистрацию, затем войди.';return}sbSession=result.data.session;sbUser=result.data.user;updateAccountButton();if(sbUser)renderSignedPanel()}catch(e){$('authError').textContent=e.message||'Ошибка авторизации'}finally{$('authSubmit').disabled=false}}
-async function signOutUser(){if(!sb)return;const {error}=await sb.auth.signOut();if(error){$('signedError').textContent=error.message;return}sbSession=null;sbUser=null;activeUsage={films_count:0,series_count:0,is_admin:false};updateAccountButton();$('signedPanel').style.display='none';$('authPanel').style.display='block';$('authError').textContent='Ты вышел из аккаунта.'}
-function updateAccountButton(){const b=$('accountButton');b.textContent=sbUser?(sbUser.email||'U').slice(0,1).toUpperCase():'В';b.title=sbUser?sbUser.email:'Войти / регистрация'}
-function renderSignedPanel(){$('authPanel').style.display='none';$('signedPanel').style.display='block';$('accountEmail').textContent=sbUser?.email||'Пользователь';$('accountRole').innerHTML=activeUsage.is_admin?'Администратор <span class=\"admin-tag\">БЕЗ ЛИМИТОВ</span>':'Стандартный аккаунт';$('filmUsage').textContent=activeUsage.is_admin?'∞':`${activeUsage.films_count||0} / ${FILM_LIMIT}`;$('episodeUsage').textContent=activeUsage.is_admin?'∞':`${activeUsage.series_count||0} / ${SERIES_LIMIT}`;$('usageHint').textContent=activeUsage.is_admin?'Администраторский аккаунт не ограничен.':'Лимит сбрасывается ежедневно по UTC. Фильмы и сериалы считаются отдельно.'}
-async function refreshUsage(){if(!sb||!sbUser)return;try{const {data,error}=await sb.rpc('noir_get_usage');if(error)throw error;activeUsage={films_count:Number(data?.films_count||0),series_count:Number(data?.series_count||0),is_admin:!!data?.is_admin};renderSignedPanel();$('signedError').textContent=''}catch(e){$('signedError').textContent='Не удалось получить лимиты: '+e.message+' Проверь SQL-настройку.'}}
+
+function setAuthMode(register){
+  isRegisterMode=register;
+  $('showLogin').classList.toggle('primary',!register);
+  $('showRegister').classList.toggle('primary',register);
+  $('authSubmit').textContent=register?'Создать аккаунт':'Войти';
+  $('authPassword').autocomplete=register?'new-password':'current-password';
+  $('authError').textContent='';
+}
+
+function openAccountModal() {
+  $('accountModal').classList.add('open');
+
+  if (!sb) {
+    $('authPanel').style.display = 'block';
+    $('signedPanel').style.display = 'none';
+    $('authError').textContent =
+      'Сервис авторизации временно недоступен. Попробуй обновить страницу.';
+    return;
+  }
+
+  if (sbUser) {
+    renderSignedPanel();
+  } else {
+    $('authPanel').style.display = 'block';
+    $('signedPanel').style.display = 'none';
+    $('authError').textContent = '';
+  }
+}
+
+async function submitAuth(){
+  if(!sb){
+    $('authError').textContent='Сначала подключи Supabase.';
+    return;
+  }
+
+  const email=$('authEmail').value.trim();
+  const password=$('authPassword').value;
+
+  if(!email||password.length<8){
+    $('authError').textContent='Укажи почту и пароль не короче 8 символов.';
+    return;
+  }
+
+  $('authSubmit').disabled=true;
+  $('authError').textContent='';
+
+  try{
+    let result;
+
+    if(isRegisterMode){
+      result=await sb.auth.signUp({email,password});
+    }else{
+      result=await sb.auth.signInWithPassword({email,password});
+    }
+
+    if(result.error)throw result.error;
+
+    if(isRegisterMode&&!result.data.session){
+      $('authError').textContent='Проверь почту и подтверди регистрацию, затем войди.';
+      return;
+    }
+
+    sbSession=result.data.session;
+    sbUser=result.data.user;
+    updateAccountButton();
+
+    if(sbUser)renderSignedPanel();
+
+  }catch(e){
+    $('authError').textContent=e.message||'Ошибка авторизации';
+  }finally{
+    $('authSubmit').disabled=false;
+  }
+}
+
+async function signOutUser(){
+  if(!sb)return;
+
+  const {error}=await sb.auth.signOut();
+
+  if(error){
+    $('signedError').textContent=error.message;
+    return;
+  }
+
+  sbSession=null;
+  sbUser=null;
+
+  activeUsage={
+    films_count:0,
+    series_count:0,
+    is_admin:false
+  };
+
+  updateAccountButton();
+  $('signedPanel').style.display='none';
+  $('authPanel').style.display='block';
+  $('authError').textContent='Ты вышел из аккаунта.';
+}
+
+function updateAccountButton(){
+  const b=$('accountButton');
+  b.textContent=sbUser?(sbUser.email||'U').slice(0,1).toUpperCase():'В';
+  b.title=sbUser?sbUser.email:'Войти / регистрация';
+}
+
+function renderSignedPanel(){
+  $('authPanel').style.display='none';
+  $('signedPanel').style.display='block';
+  $('accountEmail').textContent=sbUser?.email||'Пользователь';
+
+  $('accountRole').innerHTML=activeUsage.is_admin
+    ?'Администратор <span class="admin-tag">БЕЗ ЛИМИТОВ</span>'
+    :'Стандартный аккаунт';
+
+  $('filmUsage').textContent=activeUsage.is_admin
+    ?'∞'
+    :`${activeUsage.films_count||0} / ${FILM_LIMIT}`;
+
+  $('episodeUsage').textContent=activeUsage.is_admin
+    ?'∞'
+    :`${activeUsage.series_count||0} / ${SERIES_LIMIT}`;
+
+  $('usageHint').textContent=activeUsage.is_admin
+    ?'Администраторский аккаунт не ограничен.'
+    :'Лимит сбрасывается ежедневно по UTC. Фильмы и сериалы считаются отдельно.';
+}
+
+async function refreshUsage(){
+  if(!sb||!sbUser)return;
+
+  try{
+    const {data,error}=await sb.rpc('noir_get_usage');
+
+    if(error)throw error;
+
+    activeUsage={
+      films_count:Number(data?.films_count||0),
+      series_count:Number(data?.series_count||0),
+      is_admin:!!data?.is_admin
+    };
+
+    renderSignedPanel();
+    $('signedError').textContent='';
+
+  }catch(e){
+    $('signedError').textContent='Не удалось получить лимиты: '+e.message+' Проверь SQL-настройку.';
+  }
+}
+
 async function consumeView(kind){
   if(!sb||!sbUser){
     openAccountModal();
@@ -2124,10 +3347,8 @@ async function consumeView(kind){
     playerConfirmationBusy=false;
   }
 }
-async function bootAuth(){if(!initSupabase()){updateAccountButton();return}const {data,error}=await sb.auth.getSession();if(!error){sbSession=data.session;sbUser=data.session?.user||null;updateAccountButton();if(sbUser)refreshUsage()}sb.auth.onAuthStateChange((_event,session)=>{sbSession=session;sbUser=session?.user||null;updateAccountButton();if(sbUser)refreshUsage()})}
 
 async function closePlayer(){
-  // Выходим из полноэкранного режима, если он включён
   if(document.fullscreenElement){
     try{
       await document.exitFullscreen();
@@ -2137,7 +3358,6 @@ async function closePlayer(){
   playerModal.classList.remove('open');
   playerModal.setAttribute('aria-hidden','true');
 
-  // Сбрасываем состояние текущего просмотра
   playerPendingKind=null;
   playerSourceLoaded=false;
   playerConsumed=false;
@@ -2153,7 +3373,6 @@ async function closePlayer(){
       '<p>После определения ID откроется страница фильма на r.vtop.to.</p>'+
     '</div>';
 }
-
 
 function loadPlayerFrame(){
   const raw=$('playerUrl').value.trim();
@@ -2219,108 +3438,463 @@ function loadPlayerFrame(){
   $('playerScreen').replaceChildren(wrapper);
 }
 
-async function openPlayer(){
-  if(!activeMovie){
+async function openPlayer() {
+  if (!sb || !sbUser) {
+    movieModal.classList.remove('open');
+    openAccountModal();
+
+    $('authError').textContent =
+      'Войди или зарегистрируйся, чтобы смотреть фильмы и сериалы.';
+
+    return;
+  }
+
+  if (!activeMovie) {
     notify('Сначала выбери фильм');
     return;
   }
 
-  const button=$('detailWatch');
-  button.disabled=true;
-  button.textContent='Ищем ID Кинопоиска…';
+  const button = $('detailWatch');
+  button.disabled = true;
+  button.textContent = 'Ищем ID Кинопоиска…';
 
-  try{
-    const kpId=await resolveKinopoiskId(activeMovie);
+  try {
+    const kpId = await resolveKinopoiskId(activeMovie);
 
-    if(!kpId){
+    if (!kpId) {
       throw new Error('Для этого фильма не найден ID Кинопоиска.');
     }
 
-    // Подготавливаем новый просмотр
-    playerPendingKind=activeMovie.media_type==='tv'?'series':'film';
-    playerSourceLoaded=false;
-    playerConsumed=false;
-    playerConfirmationBusy=false;
+    playerPendingKind =
+      activeMovie.media_type === 'tv' ? 'series' : 'film';
 
-    const confirmButton=$('confirmPlayerStarted');
-    confirmButton.disabled=true;
-    $('playerConfirmStatus').textContent='Ожидаем загрузку источника…';
+    playerSourceLoaded = false;
+    playerConsumed = false;
+    playerConfirmationBusy = false;
 
-    $('playerUrl').value='https://r.vtop.to/film/'+encodeURIComponent(kpId)+'/';
+    const confirmButton = $('confirmPlayerStarted');
+    confirmButton.disabled = true;
+
+    $('playerConfirmStatus').textContent =
+      'Ожидаем загрузку источника…';
+
+    $('playerUrl').value =
+      'https://r.vtop.to/film/' +
+      encodeURIComponent(kpId) +
+      '/';
 
     movieModal.classList.remove('open');
     $('playerModal').classList.add('open');
 
     loadPlayerFrame();
 
-  }catch(e){
-    $('kpMatchStatus').textContent=e.message;
+  } catch (e) {
+    $('kpMatchStatus').textContent = e.message;
     notify(e.message);
-  }finally{
-    button.disabled=false;
-    button.textContent='▶ Смотреть на Кинопоиске';
+
+  } finally {
+    button.disabled = false;
+    button.textContent = '▶ Смотреть на Кинопоиске';
   }
 }
-function saveKpCache(){try{localStorage.setItem('noir_kp_id_cache',JSON.stringify(kpIdCache))}catch(_){notify('Кэш ID переполнен — старые записи могут не сохраниться')}}
-function normalizeTitle(v){return String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,' ').trim().replace(/\s+/g,' ')}
-function yearMatch(a,b){if(!a||!b||a==='—')return true;return Math.abs(Number(a)-Number(b))<=1}
-function candidateMatches(c,m){const wanted=normalizeTitle(titleOf(m));const names=[c.name,c.alternativeName,c.enName,...(c.names||[]).map(x=>x.name)].filter(Boolean).map(normalizeTitle);const titleOk=names.some(n=>n===wanted||n.includes(wanted)||wanted.includes(n));return titleOk&&yearMatch(yearOf(m),c.year)}
+
+function saveKpCache(){
+  try{
+    localStorage.setItem('noir_kp_id_cache',JSON.stringify(kpIdCache));
+  }catch(_){
+    notify('Кэш ID переполнен — старые записи могут не сохраниться');
+  }
+}
+
+function normalizeTitle(v){
+  return String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/gi,' ').trim().replace(/\s+/g,' ');
+}
+
+function yearMatch(a,b){
+  if(!a||!b||a==='—')return true;
+  return Math.abs(Number(a)-Number(b))<=1;
+}
+
+function candidateMatches(c,m){
+  const wanted=normalizeTitle(titleOf(m));
+  const names=[
+    c.name,
+    c.alternativeName,
+    c.enName,
+    ...(c.names||[]).map(x=>x.name)
+  ].filter(Boolean).map(normalizeTitle);
+
+  const titleOk=names.some(n=>n===wanted||n.includes(wanted)||wanted.includes(n));
+
+  return titleOk&&yearMatch(yearOf(m),c.year);
+}
+
 async function kpFetch(path){
-  if(!kpApiToken) throw new Error('Не подключён Kinopoisk API key. Открой настройки каталога и добавь ключ ПоискКино.');
-  // Для запросов из-за пределов РФ документация API рекомендует EU endpoint.
-  const base='https://eu-api.poiskkino.dev';
-  const r=await fetch(base+path,{headers:{'X-API-KEY':kpApiToken,accept:'application/json'}});
-  const data=await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(data.message||data.error||('Kinopoisk API: '+r.status));
+  if(!sb) throw new Error('Сначала подключи Supabase в настройках аккаунта.');
+
+  const {data,error}=await sb.functions.invoke('noir-api',{
+    body:{
+      provider:'kinopoisk',
+      path
+    }
+  });
+
+  if(error) throw new Error(error.message||'Ошибка подключения к Kinopoisk');
+
   return data;
 }
-async function resolveKinopoiskId(m){
-  const key=(m.media_type||'movie')+':'+m.id;
-  if(kpIdCache[key]&&kpIdCache[key].id) return String(kpIdCache[key].id);
-  if(!kpApiToken) throw new Error('Не подключён Kinopoisk API key. Нажми ⚙ «Подключить каталог» и добавь ключ ПоискКино.');
-  const type=m.media_type==='tv'?'tv-series':'movie';
-  const params=new URLSearchParams();
-  params.set('externalId.tmdb',String(m.id));
-  params.set('limit','10');
-  params.append('selectFields','id');
-  params.append('selectFields','externalId');
-  params.append('selectFields','name');
-  params.append('selectFields','alternativeName');
-  params.append('selectFields','year');
-  params.append('selectFields','type');
-  let data=await kpFetch('/v1.5/movie?'+params.toString());
-  let docs=Array.isArray(data.docs)?data.docs:[];
-  let match=docs.find(c=>String(c.externalId?.tmdb)===String(m.id)&&(!c.type||c.type===type));
-  if(!match){
-    const q=new URLSearchParams({query:titleOf(m),page:'1',limit:'20'});
-    data=await kpFetch('/v1.5/movie/search?'+q.toString());
-    docs=Array.isArray(data.docs)?data.docs:[];
-    // Если совпадение по TMDB ID есть в результатах поиска, оно приоритетнее названия.
-    match=docs.find(c=>String(c.externalId?.tmdb)===String(m.id))||docs.find(c=>candidateMatches(c,m)&&(!c.type||c.type===type))||null;
+
+async function resolveKinopoiskId(m) {
+  const key = (m.media_type || 'movie') + ':' + m.id;
+
+  if (kpIdCache[key]?.id) {
+    return String(kpIdCache[key].id);
   }
-  if(match&&match.id){
-    kpIdCache[key]={id:Number(match.id),title:titleOf(m),year:yearOf(m),savedAt:Date.now()};
+
+  if (!sb) {
+    throw new Error('Supabase не подключён.');
+  }
+
+  const title = titleOf(m);
+  const year = yearOf(m);
+
+  const type = m.media_type === 'tv' ? 'tv-series' : 'movie';
+
+  const normalize = value =>
+    String(value || '')
+      .toLowerCase()
+      .replace(/ё/g, 'е')
+      .replace(/[^\p{L}\p{N}]/gu, '');
+
+  const targetTitle = normalize(title);
+
+  let match = null;
+
+  // 1. Поиск по точному TMDB ID
+  try {
+    const params = new URLSearchParams();
+
+    params.set('externalId.tmdb', String(m.id));
+    params.set('limit', '10');
+
+    [
+      'id',
+      'externalId',
+      'name',
+      'alternativeName',
+      'year',
+      'type'
+    ].forEach(field => params.append('selectFields', field));
+
+    const data = await kpFetch(
+      '/v1.5/movie?' + params.toString()
+    );
+
+    const docs = Array.isArray(data?.docs) ? data.docs : [];
+
+    match = docs.find(c =>
+      String(c.externalId?.tmdb) === String(m.id)
+    ) || null;
+
+  } catch (error) {
+    console.warn('Kinopoisk TMDB search:', error);
+  }
+
+  // 2. Поиск по названию
+  if (!match) {
+    try {
+      const params = new URLSearchParams({
+        query: title,
+        page: '1',
+        limit: '20'
+      });
+
+      const data = await kpFetch(
+        '/v1.5/movie/search?' + params.toString()
+      );
+
+      const docs = Array.isArray(data?.docs) ? data.docs : [];
+
+      // Точное совпадение TMDB ID
+      match = docs.find(c =>
+        String(c.externalId?.tmdb) === String(m.id)
+      ) || null;
+
+      // Сравнение названия и года
+      if (!match) {
+        const ranked = docs.map(c => {
+          const names = [
+            c.name,
+            c.alternativeName
+          ].filter(Boolean).map(normalize);
+
+          let score = 0;
+
+          if (names.includes(targetTitle)) {
+            score += 10;
+          } else if (names.some(name =>
+            name.includes(targetTitle) ||
+            targetTitle.includes(name)
+          )) {
+            score += 5;
+          }
+
+          if (
+            year &&
+            c.year &&
+            Number(c.year) === Number(year)
+          ) {
+            score += 5;
+          }
+
+          if (!c.type || c.type === type) {
+            score += 2;
+          }
+
+          return { candidate: c, score };
+        });
+
+        ranked.sort((a, b) => b.score - a.score);
+
+        if (ranked[0]?.score >= 10) {
+          match = ranked[0].candidate;
+        }
+      }
+
+    } catch (error) {
+      console.warn('Kinopoisk title search:', error);
+    }
+  }
+
+  // 3. Сохранение найденного ID
+  if (match?.id) {
+    kpIdCache[key] = {
+      id: Number(match.id),
+      title,
+      year,
+      savedAt: Date.now()
+    };
+
     saveKpCache();
-    $('kpMatchStatus').textContent='ID Кинопоиска найден: '+match.id+' · '+(match.name||titleOf(m));
+
+    $('kpMatchStatus').textContent =
+      'ID Кинопоиска найден: ' +
+      match.id + ' · ' + (match.name || title);
+
     return String(match.id);
   }
-  $('kpMatchStatus').textContent='В базе ПоискКино не найден точный ID для этого фильма.';
+
+  $('kpMatchStatus').textContent =
+    'Не найден ID Кинопоиска для: ' + title;
+
   return null;
 }
-function notify(message){let n=document.getElementById('notice');if(!n){n=document.createElement('div');n.id='notice';n.style.cssText='position:fixed;left:50%;bottom:95px;transform:translateX(-50%);z-index:100;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(30,30,30,.94);backdrop-filter:blur(18px);font-size:12px;box-shadow:0 12px 35px #0008;max-width:90vw;text-align:center';document.body.appendChild(n)}n.textContent=message;n.style.display='block';clearTimeout(window.noticeTimer);window.noticeTimer=setTimeout(()=>n.style.display='none',3200)}
-async function api(path){if(!apiToken)throw new Error('Сначала подключи ключ TMDB');const res=await fetch(API_BASE+path,{headers:{Authorization:'Bearer '+apiToken,accept:'application/json'}});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.status_message||('Ошибка API: '+res.status));return data}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function posterUrl(path,size='w500'){return path?IMG+size+path:''}
-function yearOf(m){return (m.release_date||m.first_air_date||'').slice(0,4)||'—'}
-function titleOf(m){return m.title||m.name||m.original_title||'Без названия'}
-function genreNames(m){return (m.genre_ids||[]).map(id=>genreMap.get(id)).filter(Boolean).slice(0,2).join(' · ')||'Фильм'}
+function notify(message){
+  let n=document.getElementById('notice');
+
+  if(!n){
+    n=document.createElement('div');
+    n.id='notice';
+    n.style.cssText='position:fixed;left:50%;bottom:95px;transform:translateX(-50%);z-index:100;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(30,30,30,.94);backdrop-filter:blur(18px);font-size:12px;box-shadow:0 12px 35px #0008;max-width:90vw;text-align:center';
+    document.body.appendChild(n);
+  }
+
+  n.textContent=message;
+  n.style.display='block';
+
+  clearTimeout(window.noticeTimer);
+
+  window.noticeTimer=setTimeout(()=>n.style.display='none',3200);
+}
+
+async function api(path){
+  if(!sb) throw new Error('Сначала подключи Supabase в настройках аккаунта.');
+
+  const {data,error}=await sb.functions.invoke('noir-api',{
+    body:{
+      provider:'tmdb',
+      path
+    }
+  });
+
+  if(error) throw new Error(error.message||'Ошибка подключения к TMDB');
+
+  return data;
+}
+
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+// Все изображения TMDB теперь загружаются через Supabase noir-image.
+function posterUrl(path,size='w500'){
+  if(!path)return '';
+
+  return IMG+
+    '?size='+encodeURIComponent(size)+
+    '&path='+encodeURIComponent(path);
+}
+
+function yearOf(m){
+  return (m.release_date||m.first_air_date||'').slice(0,4)||'—';
+}
+
+function titleOf(m){
+  return m.title||m.name||m.original_title||'Без названия';
+}
+
 let genreMap=new Map();
-function renderMovies(items,append=false){const incoming=items||[];if(!append){currentMovies=[];seenMovieIds.clear();$('movieGrid').innerHTML=''}const fresh=incoming.filter(m=>m&&m.id&&!seenMovieIds.has(String(m.media_type||'movie')+':'+m.id));fresh.forEach(m=>seenMovieIds.add(String(m.media_type||'movie')+':'+m.id));currentMovies.push(...fresh);const grid=$('movieGrid');$('emptyState').style.display=currentMovies.length?'none':'block';if(!currentMovies.length){grid.innerHTML='<div class="loading-state">Ничего не найдено. Попробуй изменить запрос.</div>';return}fresh.forEach(m=>{const card=document.createElement('article');card.className='movie-card';const poster=document.createElement('div');poster.className='poster'+(m.poster_path?' has-image':'');poster.dataset.mark=titleOf(m).toUpperCase();if(m.poster_path){const img=document.createElement('img');img.loading='lazy';img.src=posterUrl(m.poster_path);img.alt='Постер: '+titleOf(m);img.onerror=()=>img.remove();poster.appendChild(img)}const yr=document.createElement('span');yr.className='poster-year';yr.textContent=yearOf(m);const rate=document.createElement('span');rate.className='poster-rating';rate.textContent='★ '+(m.vote_average?Number(m.vote_average).toFixed(1):'—');poster.append(yr,rate);const title=document.createElement('div');title.className='movie-title';title.textContent=titleOf(m);const sub=document.createElement('div');sub.className='movie-sub';sub.textContent=genreNames(m)+' · '+yearOf(m);card.append(poster,title,sub);card.addEventListener('click',()=>openMovie(m));grid.appendChild(card)});$('loadMore').style.display=(catalogueMode==='popular'?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1):cataloguePage<cataloguePages)?'inline-flex':'none';$('loadMore').disabled=catalogueLoading}
+
+function genreNames(m){
+  return (m.genre_ids||[])
+    .map(id=>genreMap.get(id))
+    .filter(Boolean)
+    .slice(0,2)
+    .join(' · ')||'Фильм';
+}
+
+
+function renderMovies(items,append=false){
+  const incoming=items||[];
+
+  if(!append){
+    currentMovies=[];
+    seenMovieIds.clear();
+    $('movieGrid').innerHTML='';
+  }
+
+  const fresh=incoming.filter(m=>
+    m&&m.id&&!seenMovieIds.has(String(m.media_type||'movie')+':'+m.id)
+  );
+
+  fresh.forEach(m=>
+    seenMovieIds.add(String(m.media_type||'movie')+':'+m.id)
+  );
+
+  currentMovies.push(...fresh);
+
+  const grid=$('movieGrid');
+
+  $('emptyState').style.display=currentMovies.length?'none':'block';
+
+  if(!currentMovies.length){
+    grid.innerHTML='<div class="loading-state">Ничего не найдено. Попробуй изменить запрос.</div>';
+    return;
+  }
+
+  fresh.forEach(m=>{
+    const card=document.createElement('article');
+    card.className='movie-card';
+
+    const poster=document.createElement('div');
+    poster.className='poster'+(m.poster_path?' has-image':'');
+    poster.dataset.mark=titleOf(m).toUpperCase();
+
+    if(m.poster_path){
+      const img=document.createElement('img');
+      img.loading='lazy';
+      img.crossOrigin='anonymous';
+      img.alt='Постер: '+titleOf(m);
+
+      img.onload=()=>{
+        try{
+          const canvas=document.createElement('canvas');
+          canvas.width=24;
+          canvas.height=24;
+
+          const ctx=canvas.getContext('2d',{willReadFrequently:true});
+          ctx.drawImage(img,0,0,24,24);
+
+          const pixels=ctx.getImageData(0,0,24,24).data;
+
+          let r=0,g=0,b=0,count=0;
+
+          for(let i=0;i<pixels.length;i+=4){
+            if(pixels[i+3]<100) continue;
+
+            r+=pixels[i];
+            g+=pixels[i+1];
+            b+=pixels[i+2];
+            count++;
+          }
+
+          if(count){
+            r=Math.round(r/count);
+            g=Math.round(g/count);
+            b=Math.round(b/count);
+
+            const max=Math.max(r,g,b);
+            const min=Math.min(r,g,b);
+
+            if(max-min<25){
+              r=Math.min(255,r+35);
+              b=Math.min(255,b+45);
+            }
+
+            card.style.setProperty(
+              '--poster-glow',
+              `rgba(${r},${g},${b},.65)`
+            );
+          }
+        }catch(error){
+          console.warn('Не удалось определить цвет постера:',error);
+        }
+      };
+
+      img.onerror=()=>img.remove();
+      img.src=posterUrl(m.poster_path);
+      poster.appendChild(img);
+    }
+
+    const yr=document.createElement('span');
+    yr.className='poster-year';
+    yr.textContent=yearOf(m);
+
+    const rate=document.createElement('span');
+    rate.className='poster-rating';
+    rate.textContent='★ '+(
+      m.vote_average
+        ?Number(m.vote_average).toFixed(1)
+        :'—'
+    );
+
+    poster.append(yr,rate);
+
+    const title=document.createElement('div');
+    title.className='movie-title';
+    title.textContent=titleOf(m);
+
+    const sub=document.createElement('div');
+    sub.className='movie-sub';
+    sub.textContent=genreNames(m)+' · '+yearOf(m);
+
+    card.append(poster,title,sub);
+    card.addEventListener('click',()=>openMovie(m));
+
+    grid.appendChild(card);
+  });
+
+  $('loadMore').style.display=
+    (catalogueMode==='popular'
+      ?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1)
+      :cataloguePage<cataloguePages)
+      ?'inline-flex'
+      :'none';
+
+  $('loadMore').disabled=catalogueLoading;
+}
+
 async function loadPopular() {
-  if (!apiToken) {
+  if (!sb) {
     setStatus('Каталог не подключён');
     $('movieGrid').innerHTML =
-      '<div class="loading-state">Нажми «Подключить каталог» и добавь ключ TMDB — появятся реальные фильмы и постеры.</div>';
+      '<div class="loading-state">Идет загрузка..</div>';
     return;
   }
 
@@ -2370,39 +3944,157 @@ async function loadPopular() {
       true
     );
 
-    $('apiCredit').textContent = 'BY LOVXDX';
 
   } catch (e) {
     setStatus('Не удалось подключиться');
+
     $('movieGrid').innerHTML =
       '<div class="loading-state">' +
       esc(e.message) +
-      '<br><br>Проверь ключ и попробуй снова.</div>';
+      '<br><br>Проверьте подключение</div>';
 
     notify(e.message);
   }
 }
+
 async function loadNextPage(){
   if(catalogueLoading)return;
-  if(catalogueMode==='popular'&&cataloguePage>=cataloguePages){if(catalogueLane>=catalogueLanes.length-1){$('loadMore').style.display='none';notify('Все доступные подборки загружены');return}catalogueLane++;cataloguePage=0}
+
+  if(catalogueMode==='popular'&&cataloguePage>=cataloguePages){
+    if(catalogueLane>=catalogueLanes.length-1){
+      $('loadMore').style.display='none';
+      notify('Все доступные подборки загружены');
+      return;
+    }
+
+    catalogueLane++;
+    cataloguePage=0;
+  }
+
   if(catalogueMode!=='popular'&&(cataloguePage>=cataloguePages||cataloguePage>=500))return;
-  catalogueLoading=true;$('loadMore').disabled=true;$('loadMore').textContent='Загружаем…';
+
+  catalogueLoading=true;
+  $('loadMore').disabled=true;
+  $('loadMore').textContent='Загружаем…';
+
   try{
-    const next=cataloguePage+1;let path;
-    if(catalogueMode==='search')path='/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page='+next;
-    else if(catalogueMode==='genre')path='/discover/movie?language=ru-RU&with_genres='+encodeURIComponent(currentGenre)+'&sort_by=popularity.desc&page='+next+'&include_adult=false';
-    else {const lane=catalogueLanes[catalogueLane];path='/discover/movie?language=ru-RU&sort_by='+encodeURIComponent(lane.sort||'popularity.desc')+'&page='+next+'&include_adult=false'+(lane.genre?'&with_genres='+lane.genre:'')+(lane.extra||'')}
-    const data=await api(path);cataloguePage=next;cataloguePages=Math.min(Number(data.total_pages)||cataloguePage,500);
-    renderMovies((data.results||[]).filter(x=>catalogueMode!=='search'||x.media_type==='movie'||x.media_type==='tv'),true);
-    const laneName=catalogueMode==='popular'?catalogueLanes[catalogueLane].label:'текущая подборка';setStatus('Загружено: '+currentMovies.length.toLocaleString('ru-RU')+' · '+laneName,true);
-    if(catalogueMode==='popular'&&currentMovies.length>=50000){$('loadMore').style.display='none';notify('Достигнут лимит 50 000 фильмов')}
-  }catch(e){notify('Не удалось загрузить следующую страницу: '+e.message)}
-  finally{catalogueLoading=false;$('loadMore').disabled=false;$('loadMore').textContent='Загрузить ещё фильмы';$('loadMore').style.display=(catalogueMode==='popular'?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1):cataloguePage<cataloguePages)?'inline-flex':'none'}
+    const next=cataloguePage+1;
+    let path;
+
+    if(catalogueMode==='search'){
+      path='/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page='+next;
+    }else if(catalogueMode==='genre'){
+      path='/discover/movie?language=ru-RU&with_genres='+encodeURIComponent(currentGenre)+'&sort_by=popularity.desc&page='+next+'&include_adult=false';
+    }else{
+      const lane=catalogueLanes[catalogueLane];
+
+      path='/discover/movie?language=ru-RU&sort_by='+encodeURIComponent(lane.sort||'popularity.desc')+'&page='+next+'&include_adult=false'+(lane.genre?'&with_genres='+lane.genre:'')+(lane.extra||'');
+    }
+
+    const data=await api(path);
+
+    cataloguePage=next;
+    cataloguePages=Math.min(Number(data.total_pages)||cataloguePage,500);
+
+    renderMovies(
+      (data.results||[]).filter(x=>
+        catalogueMode!=='search'||x.media_type==='movie'||x.media_type==='tv'
+      ),
+      true
+    );
+
+    const laneName=catalogueMode==='popular'
+      ?catalogueLanes[catalogueLane].label
+      :'текущая подборка';
+
+    setStatus(
+      'Загружено: '+currentMovies.length.toLocaleString('ru-RU')+' · '+laneName,
+      true
+    );
+
+    if(catalogueMode==='popular'&&currentMovies.length>=50000){
+      $('loadMore').style.display='none';
+      notify('Достигнут лимит 50 000 фильмов');
+    }
+
+  }catch(e){
+    notify('Не удалось загрузить следующую страницу: '+e.message);
+
+  }finally{
+    catalogueLoading=false;
+    $('loadMore').disabled=false;
+    $('loadMore').textContent='Загрузить ещё фильмы';
+
+    $('loadMore').style.display=
+      (catalogueMode==='popular'
+        ?(cataloguePage<cataloguePages||catalogueLane<catalogueLanes.length-1)
+        :cataloguePage<cataloguePages)
+        ?'inline-flex'
+        :'none';
+  }
 }
+
 $('loadMore').addEventListener('click',loadNextPage);
-async function searchMovies(q){if(!apiToken){notify('Сначала подключи каталог TMDB');openApiModal();return}if(!q.trim()){await loadPopular();return}try{catalogueMode='search';catalogueQuery=q.trim();cataloguePage=1;setStatus('Ищем…');const data=await api('/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page=1');cataloguePages=Math.min(Number(data.total_pages)||1,500);renderMovies((data.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv'));setStatus('Поиск: '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',true)}catch(e){setStatus('Ошибка поиска');notify(e.message)}}
-function bindSearch(id,other){const el=$(id);el.addEventListener('input',()=>{if(other)$(other).value=el.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchMovies(el.value),350)});el.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);searchMovies(el.value)}})}
-bindSearch('desktopSearch','mobileSearch');bindSearch('mobileSearch','desktopSearch');
+
+async function searchMovies(q){
+  if(!sb){
+    notify('Сначала подключи Supabase в настройках аккаунта');
+    return;
+  }
+
+  if(!q.trim()){
+    await loadPopular();
+    return;
+  }
+
+  try{
+    catalogueMode='search';
+    catalogueQuery=q.trim();
+    cataloguePage=1;
+
+    setStatus('Ищем…');
+
+    const data=await api('/search/multi?query='+encodeURIComponent(catalogueQuery)+'&include_adult=false&language=ru-RU&page=1');
+
+    cataloguePages=Math.min(Number(data.total_pages)||1,500);
+
+    renderMovies(
+      (data.results||[]).filter(x=>x.media_type==='movie'||x.media_type==='tv')
+    );
+
+    setStatus(
+      'Поиск: '+Number(data.total_results||0).toLocaleString('ru-RU')+' результатов',
+      true
+    );
+
+  }catch(e){
+    setStatus('Ошибка поиска');
+    notify(e.message);
+  }
+}
+
+function bindSearch(id,other){
+  const el=$(id);
+
+  el.addEventListener('input',()=>{
+    if(other)$(other).value=el.value;
+
+    clearTimeout(searchTimer);
+
+    searchTimer=setTimeout(()=>searchMovies(el.value),350);
+  });
+
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      clearTimeout(searchTimer);
+      searchMovies(el.value);
+    }
+  });
+}
+
+bindSearch('desktopSearch','mobileSearch');
+bindSearch('mobileSearch','desktopSearch');
+
 $('genreChips').querySelectorAll('.chip').forEach(chip =>
   chip.addEventListener('click', async () => {
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -2410,7 +4102,7 @@ $('genreChips').querySelectorAll('.chip').forEach(chip =>
 
     currentGenre = chip.dataset.filter;
 
-    if (!apiToken) {
+    if (!sb) {
       openApiModal();
       return;
     }
@@ -2464,47 +4156,118 @@ $('genreChips').querySelectorAll('.chip').forEach(chip =>
     }
   })
 );
-async function openMovie(m){activeMovie=m;activeMovieTitle=titleOf(m);activeMovieYear=yearOf(m);$('detailTitle').textContent=activeMovieTitle;$('detailPoster').src=posterUrl(m.poster_path,'w342');$('detailMeta').textContent=[yearOf(m),m.vote_average?'★ '+Number(m.vote_average).toFixed(1):'',genreNames(m)].filter(Boolean).join(' · ');$('detailOverview').textContent=m.overview||'Описание пока отсутствует.';$('detailWatch').onclick=openPlayer;
 
-$('confirmPlayerStarted').onclick=async()=>{
-  if(playerConfirmationBusy || playerConsumed) return;
+async function openMovie(m){
+  activeMovie=m;
+  activeMovieTitle=titleOf(m);
+  activeMovieYear=yearOf(m);
 
-  try{
-    await consumeView(playerPendingKind);
-  }catch(e){
-    $('playerConfirmStatus').textContent=e.message;
+  $('detailTitle').textContent=activeMovieTitle;
+
+  $('detailPoster').src=posterUrl(m.poster_path,'w342');
+
+  $('detailMeta').textContent=[
+    yearOf(m),
+    m.vote_average?'★ '+Number(m.vote_average).toFixed(1):'',
+    genreNames(m)
+  ].filter(Boolean).join(' · ');
+
+  $('detailOverview').textContent=m.overview||'Описание пока отсутствует.';
+
+  $('detailWatch').onclick=openPlayer;
+
+  $('confirmPlayerStarted').onclick=async()=>{
+    if(playerConfirmationBusy || playerConsumed) return;
+
+    try{
+      await consumeView(playerPendingKind);
+    }catch(e){
+      $('playerConfirmStatus').textContent=e.message;
+    }
+  };
+
+  $('detailWatch').textContent='▶ Смотреть на Кинопоиске';
+
+  $('kpMatchStatus').textContent=sb
+    ?'ID будет найден автоматически при нажатии «Смотреть».'
+    :'Сначала подключи Supabase в настройках аккаунта.';
+
+  movieModal.classList.add('open');
+
+  if(m.id){
+    try{
+      const type=m.media_type==='tv'?'tv':'movie';
+      const detail=await api('/'+type+'/'+m.id+'?language=ru-RU');
+
+      $('detailOverview').textContent=
+        detail.overview||m.overview||'Описание пока отсутствует.';
+
+      $('detailMeta').textContent=[
+        yearOf(detail),
+        detail.vote_average?'★ '+Number(detail.vote_average).toFixed(1):'',
+        (detail.genres||[]).slice(0,3).map(g=>g.name).join(' · ')
+      ].filter(Boolean).join(' · ');
+
+    }catch(_){}
   }
-};
-
-$('detailWatch').textContent='▶ Смотреть на Кинопоиске';
-
-$('kpMatchStatus').textContent=kpApiToken
-  ?'ID будет найден автоматически при нажатии «Смотреть».'
-  :'Для открытия фильма по ID подключи Kinopoisk API key в настройках.';
-
-movieModal.classList.add('open');
-
-if(m.id){
-  try{
-    const type=m.media_type==='tv'?'tv':'movie';
-    const detail=await api('/'+type+'/'+m.id+'?language=ru-RU');
-
-    $('detailOverview').textContent=
-      detail.overview||m.overview||'Описание пока отсутствует.';
-
-    $('detailMeta').textContent=[
-      yearOf(detail),
-      detail.vote_average?'★ '+Number(detail.vote_average).toFixed(1):'',
-      (detail.genres||[]).slice(0,3).map(g=>g.name).join(' · ')
-    ].filter(Boolean).join(' · ');
-
-  }catch(_){}
 }
+
+$('heroWatch').addEventListener('click',()=>{
+  document.querySelector('#popular').scrollIntoView({behavior:'smooth'});
+  notify('Выбери фильм из каталога');
+});
+
+async function bootAuth() {
+  await ensureSupabaseReady();
+
+  const { data, error } = await sb.auth.getSession();
+
+  if (error) {
+    throw error;
+  }
+
+  sbSession = data.session;
+  sbUser = data.session?.user || null;
+
+  updateAccountButton();
+
+  if (sbUser) {
+    await refreshUsage();
+  }
+
+  sb.auth.onAuthStateChange((_event, session) => {
+    sbSession = session;
+    sbUser = session?.user || null;
+
+    updateAccountButton();
+
+    if (sbUser) {
+      refreshUsage();
+    }
+  });
 }
-$('heroWatch').addEventListener('click',()=>{document.querySelector('#popular').scrollIntoView({behavior:'smooth'});notify('Выбери фильм из каталога')});
-if(apiToken)loadPopular();else{setStatus('Каталог не подключён');$('movieGrid').innerHTML='<div class="loading-state">Нажми «Подключить каталог», чтобы загрузить реальные фильмы.</div>'}
-bootAuth();
+
+async function startApp() {
+  setStatus('Подключаем сервисы…');
+
+  try {
+    await bootAuth();
+
+    await loadPopular();
+
+  } catch (error) {
+    console.error('Ошибка запуска NOIR CLUB:', error);
+
+    setStatus('Сервис временно недоступен');
+
+    $('movieGrid').innerHTML =
+      '<div class="loading-state">Не удалось подключиться к сервису. Обнови страницу позже.</div>';
+  }
+}
+
+startApp();
 </script>
+
 <footer class="site-footer">
   <div class="site-footer-line"></div>
 
@@ -2520,4 +4283,125 @@ bootAuth();
     </span>
   </div>
 </footer>
+<div class="noir-v2-overlay" id="noirV2Welcome" role="dialog" aria-modal="true" aria-labelledby="noirV2Heading" aria-hidden="true">
+  <div class="noir-splash-stage" id="noirSplashStage">
+    <div class="noir-splash-logo-wrap">
+      <div class="noir-splash-logo">NOIR</div>
+      <div class="noir-splash-ver"><span>V2</span></div>
+      <div class="noir-splash-line" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="noir-skip-btn" id="skipNoirSplash">Пропустить</button>
+  </div>
+
+  <div class="noir-notes-card" id="noirNotesCard">
+    <div class="noir-notes-glow" aria-hidden="true"></div>
+
+    <div class="noir-notes-head">
+      <div class="noir-notes-pill">
+        <span class="noir-notes-dot" aria-hidden="true"></span>
+        <span>NOIR V2</span>
+      </div>
+      <button type="button" class="noir-notes-close" id="closeNoirV2" aria-label="Закрыть">✕</button>
+    </div>
+
+    <h3 class="noir-notes-title" id="noirV2Heading">NOIR CLUB обновился до V2</h3>
+    <p class="noir-notes-lead">Плавный запуск и обновлённый опыт для телефонов и ПК.</p>
+
+    <div class="noir-notes-sections">
+      <div class="noir-notes-box">
+        <div class="noir-notes-box-title">Что поменялось сейчас</div>
+        <ul class="noir-notes-list">
+          <li>Обновлённый интерфейс и более плавная навигация по разделам.</li>
+          <li>Адаптированная вёрстка и отклик элементов для экранов телефонов и ПК.</li>
+        </ul>
+      </div>
+
+      <div class="noir-notes-box">
+        <div class="noir-notes-box-title">Что будет в будущем</div>
+        <ul class="noir-notes-list">
+          <li>Адаптивный совершенный алгоритм по вашим вкусам и настроениям.</li>
+          <li>В разработке личный кабинет пользователя, где он сможет выбрать настроение и вкусы в фильмах.</li>
+        </ul>
+      </div>
+    </div>
+
+    <button type="button" class="noir-notes-btn" id="acceptNoirV2">Продолжить просмотр</button>
+  </div>
+</div>
+<script>
+  (function initNoirV2Sequence() {
+    const STORAGE_KEY = 'noir_v2_welcome_seen';
+    const overlay = document.getElementById('noirV2Welcome');
+    const skipBtn = document.getElementById('skipNoirSplash');
+    const closeBtn = document.getElementById('closeNoirV2');
+    const acceptBtn = document.getElementById('acceptNoirV2');
+
+    if (!overlay) return;
+
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === '1') return;
+    } catch (_) {}
+
+    let fadeTimer = null;
+    let stageTimer = null;
+
+    function showNotesStage() {
+      clearTimeout(fadeTimer);
+      clearTimeout(stageTimer);
+      overlay.classList.remove('is-splash-active', 'is-splash-fading');
+      overlay.classList.add('is-notes-stage');
+    }
+
+    function finishAndClose() {
+      clearTimeout(fadeTimer);
+      clearTimeout(stageTimer);
+      overlay.classList.remove('is-open', 'is-splash-active', 'is-splash-fading', 'is-notes-stage');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.removeEventListener('keydown', onKeyDown);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch (_) {}
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        if (!overlay.classList.contains('is-notes-stage')) showNotesStage();
+        else finishAndClose();
+      }
+    }
+
+    function startSequence() {
+      overlay.setAttribute('aria-hidden', 'false');
+      overlay.classList.add('is-open');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-splash-active');
+        });
+      });
+
+      fadeTimer = setTimeout(() => {
+        overlay.classList.add('is-splash-fading');
+      }, 1650);
+
+      stageTimer = setTimeout(showNotesStage, 2050);
+      document.addEventListener('keydown', onKeyDown);
+    }
+
+    if (skipBtn) skipBtn.addEventListener('click', showNotesStage);
+    if (closeBtn) closeBtn.addEventListener('click', finishAndClose);
+    if (acceptBtn) acceptBtn.addEventListener('click', finishAndClose);
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay && overlay.classList.contains('is-notes-stage')) {
+        finishAndClose();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(startSequence, 250);
+    }, { once: true });
+  })();
+</script>
 </body></html>
