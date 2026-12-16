@@ -2507,85 +2507,61 @@ main {
   }
 }
 /* =========================================
-ПРИВЕТСТВИЕ NOIR V2 (ЗАСТАВКА + ИЗМЕНЕНИЯ)
+   ЗАГРУЗКА САЙТА — NOIR CLUB SPLASH
 ========================================= */
 
-.noir-v2-overlay {
+.noir-preloader {
   position: fixed;
   inset: 0;
-  z-index: 300;
+  z-index: 999999;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 18px;
-  background: rgba(5, 5, 6, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.35s ease, visibility 0.35s ease;
-}
-
-@media (min-width: 701px) {
-  .noir-v2-overlay {
-    align-items: center;
-    padding: 28px;
-  }
-}
-
-.noir-v2-overlay.is-open {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(137, 22, 172, 0.14), transparent 55%),
+    radial-gradient(circle at 55% 55%, rgba(32, 82, 184, 0.12), transparent 60%),
+    #060607;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-}
-
-/* Этап 1: заставка логотипа */
-.noir-splash-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #060607;
-  overflow: hidden;
-  opacity: 1;
-  visibility: visible;
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.65s ease;
+    visibility 0.65s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.noir-v2-overlay.is-splash-fading .noir-splash-stage,
-.noir-v2-overlay.is-notes-stage .noir-splash-stage {
+.noir-preloader.is-hiding {
   opacity: 0;
-  transform: translate3d(0, -10px, 0) scale(0.98);
   visibility: hidden;
   pointer-events: none;
+  transform: scale(1.03);
 }
 
-.noir-splash-logo-wrap {
+.noir-preloader.is-done {
+  display: none;
+}
+
+.noir-preloader-inner {
   position: relative;
   text-align: center;
-  padding: 16px 28px;
+  padding: 20px 28px;
 }
 
-.noir-splash-logo {
+.noir-preloader-brand {
   position: relative;
+  display: inline-block;
   font-family: "Tiny5 Duo", sans-serif;
-  font-size: clamp(54px, 12vw, 108px);
+  font-size: clamp(44px, 10vw, 94px);
   font-weight: 300;
-  line-height: 0.95;
-  letter-spacing: clamp(6px, 1.5vw, 16px);
+  line-height: 1;
+  letter-spacing: clamp(5px, 1.3vw, 14px);
   background: linear-gradient(
     110deg,
     rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.28) 34%,
+    rgba(255, 255, 255, 0.28) 35%,
     #ffffff 50%,
-    rgba(255, 255, 255, 0.28) 66%,
+    rgba(255, 255, 255, 0.28) 65%,
     rgba(255, 255, 255, 0.28) 100%
   );
   background-size: 240% auto;
@@ -2594,40 +2570,65 @@ main {
   color: transparent;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: scale(0.96);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  animation:
+    noirSplashIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    noirSplashSweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
 }
 
-.noir-splash-logo::after {
+.noir-preloader-brand::after {
   content: "✦";
   position: absolute;
-  top: -6px;
-  right: 6%;
+  top: -8px;
+  right: -12px;
   font-family: sans-serif;
-  font-size: clamp(18px, 3vw, 30px);
+  font-size: clamp(16px, 2.6vw, 26px);
   line-height: 1;
   color: #ffffff;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
   opacity: 0;
   transform: scale(0.2) rotate(-35deg);
-  pointer-events: none;
+  animation: noirSplashStar 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 
-.noir-v2-overlay.is-splash-active .noir-splash-logo {
-  opacity: 1;
-  transform: scale(1);
-  animation:
-    noirWhiteSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    noirTextFadeOut 0.55s ease 1.45s forwards;
+.noir-preloader-sub {
+  margin-top: 12px;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(11px, 1.6vw, 14px);
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  animation: noirSplashSubIn 0.65s ease 0.25s forwards;
 }
 
-.noir-v2-overlay.is-splash-active .noir-splash-logo::after {
-  animation: noirStarTwinkle 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+.noir-preloader-bar {
+  width: min(170px, 42vw);
+  height: 2px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  position: relative;
 }
 
-@keyframes noirWhiteSweep {
+.noir-preloader-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2052b8, #8916ac, #da3315, #31b191);
+  transform: translate3d(-100%, 0, 0);
+  animation: noirSplashBar 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+@keyframes noirSplashIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes noirSplashSweep {
   0% {
     background-position: 120% center;
   }
@@ -2636,288 +2637,250 @@ main {
   }
 }
 
-@keyframes noirStarTwinkle {
+@keyframes noirSplashStar {
   0% {
     opacity: 0;
     transform: scale(0.2) rotate(-35deg);
   }
   45% {
     opacity: 1;
-    transform: scale(1.25) rotate(0deg);
+    transform: scale(1.2) rotate(0deg);
   }
   100% {
     opacity: 0;
-    transform: scale(0.35) rotate(35deg);
+    transform: scale(0.35) rotate(30deg);
   }
 }
 
-@keyframes noirTextFadeOut {
-  0% {
+@keyframes noirSplashSubIn {
+  to {
     opacity: 1;
-    transform: scale(1);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes noirSplashBar {
+  0% {
+    transform: translate3d(-100%, 0, 0);
   }
   100% {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-.noir-splash-ver {
-  margin-top: 10px;
-  overflow: hidden;
-}
-
-.noir-splash-ver span {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: clamp(13px, 2vw, 17px);
-  letter-spacing: 5px;
-  color: #ffffff;
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition:
-    opacity 0.5s ease 0.2s,
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-}
-
-.noir-v2-overlay.is-splash-active .noir-splash-ver span {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  animation: noirTextFadeOut 0.55s ease 1.45s forwards;
-}
-
-.noir-splash-line {
-  width: 0;
-  height: 1px;
-  margin: 18px auto 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, opacity 0.5s ease 1.45s;
-}
-
-.noir-v2-overlay.is-splash-active .noir-splash-line {
-  width: min(200px, 50vw);
-  opacity: 0;
-}
-
-.noir-skip-btn {
-  position: absolute;
-  bottom: calc(22px + env(safe-area-inset-bottom));
-  right: 22px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #b8b8b8;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.noir-skip-btn:hover {
-  background: #ffffff;
-  color: #080808;
-}
-
-/* Этап 2: карточка с изменениями */
-.noir-notes-card {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 490px);
-  max-height: calc(100dvh - 36px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  isolation: isolate;
-  border-radius: 24px;
-  padding: 22px;
-  background: rgba(14, 14, 16, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: var(--text, #f7f7f7);
-  opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.97);
-  transition:
-    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-    transform 0.5s cubic-bezier(0.22, 1.15, 0.36, 1) 0.12s;
-  will-change: transform, opacity;
-}
-
-.noir-v2-overlay.is-notes-stage .noir-notes-card {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.noir-notes-glow {
-  position: absolute;
-  top: -40%;
-  right: -20%;
-  width: 75%;
-  height: 75%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.7;
-  background:
-    radial-gradient(circle at 35% 35%, rgba(137, 22, 172, 0.24), transparent 68%),
-    radial-gradient(circle at 75% 65%, rgba(32, 82, 184, 0.22), transparent 70%);
-}
-
-.noir-notes-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.noir-notes-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #ffffff;
-}
-
-.noir-notes-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #31b191;
-  box-shadow: 0 0 10px rgba(49, 177, 145, 0.8);
-}
-
-.noir-notes-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: #cfcfcf;
-  font-size: 13px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-
-.noir-notes-close:hover {
-  background: #ffffff;
-  color: #080808;
-}
-
-.noir-notes-title {
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: clamp(22px, 3vw, 28px);
-  font-weight: 300;
-  line-height: 1.1;
-  margin-bottom: 6px;
-  color: #ffffff;
-}
-
-.noir-notes-lead {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: #a8a8a8;
-  margin-bottom: 16px;
-}
-
-.noir-notes-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.noir-notes-box {
-  padding: 13px 15px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.noir-notes-box-title {
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-
-.noir-notes-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin: 0;
-  padding: 0;
-}
-
-.noir-notes-list li {
-  position: relative;
-  padding-left: 15px;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #d2d2d2;
-}
-
-.noir-notes-list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: #8c8c8c;
-}
-
-.noir-notes-btn {
-  width: 100%;
-  padding: 12px 18px;
-  border-radius: 13px;
-  border: 1px solid #ffffff;
-  background: #ffffff;
-  color: #080808;
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-}
-
-.noir-notes-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-@media (max-width: 700px) {
-  .noir-notes-card {
-    border-radius: 22px;
-    padding: 18px;
-    margin-bottom: calc(6px + env(safe-area-inset-bottom));
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .noir-v2-overlay,
-  .noir-splash-stage,
-  .noir-splash-logo,
-  .noir-splash-logo::after,
-  .noir-splash-ver span,
-  .noir-splash-line,
-  .noir-notes-card {
-    animation: none;
-    transition: none;
+  .noir-preloader,
+  .noir-preloader-brand,
+  .noir-preloader-brand::after,
+  .noir-preloader-sub,
+  .noir-preloader-bar::after {
+    animation: none !important;
+    transition: opacity 0.25s ease !important;
   }
 }
+/* =========================================
+   NOIR ACCESS — публичная карточка лимитов
+========================================= */
+.noir-access {
+  position: relative;
+  margin-top: 22px;
+  padding: 22px 24px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(119,35,160,.17), transparent 42%),
+    linear-gradient(125deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 42px rgba(0,0,0,.2);
+}
+.noir-access::before {
+  content:"";
+  position:absolute;
+  width:230px;height:230px;
+  right:-100px;top:-150px;
+  border-radius:50%;
+  background:rgba(117,53,190,.16);
+  filter:blur(55px);
+  pointer-events:none;
+}
+.noir-access-head,.noir-access-foot,.noir-access-stat-top {
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.noir-access-head { position:relative; margin-bottom:18px; }
+.noir-access-kicker,.noir-access-muted {
+  display:block;color:#85858d;font-size:9px;letter-spacing:2px;
+  font-family:"Space Grotesk",sans-serif;
+}
+.noir-access-head h2 {
+  margin-top:4px;font:400 20px "Tiny5 Duo",sans-serif;color:#fff;
+}
+.noir-access-status {
+  padding:6px 10px;border:1px solid rgba(119,220,170,.25);
+  border-radius:30px;color:#a8e8c5;background:rgba(90,190,130,.08);
+  font:10px "Tiny5 Duo",sans-serif;letter-spacing:.5px;
+}
+.noir-access-main {
+  position:relative;display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr);
+  align-items:center;gap:26px;
+}
+.noir-access-plan { display:flex;flex-direction:column;align-items:flex-start;gap:5px; }
+.noir-access-plan strong {
+  font:400 clamp(27px,3vw,38px) "Tiny5 Duo",sans-serif;letter-spacing:1px;
+  background:linear-gradient(90deg,#fff,#b9a2ff);-webkit-background-clip:text;
+  background-clip:text;color:transparent;
+}
+.noir-access-role { color:#aaa;font-size:11px; }
+.noir-access-stats { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px; }
+.noir-access-stat { min-width:0; }
+.noir-access-stat-top { color:#e7e7e7;font-size:12px;margin-bottom:10px; }
+.noir-access-stat-top span:first-child { color:#aaa; }
+.noir-access-stat-top span:last-child,.noir-access-stat-top strong {
+  color:#fff;font:14px "Tiny5 Duo",sans-serif;
+}
+.noir-access-track {
+  height:6px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.1);
+}
+.noir-access-track i {
+  display:block;width:0;height:100%;border-radius:20px;
+  background:linear-gradient(90deg,#6e70d8,#c15bc7);
+  box-shadow:0 0 14px rgba(159,92,210,.35);transition:width .45s ease;
+}
+.noir-access-stat small,.noir-access-trial small {
+  display:block;margin-top:8px;color:#777;font-size:10px;
+}
+.noir-access-unlimited {
+  min-height:78px;display:flex;align-items:center;gap:16px;
+  padding:14px 20px;border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;background:rgba(255,255,255,.035);
+}
+.noir-access-unlimited strong {
+  font:400 43px "Tiny5 Duo",sans-serif;color:#fff;
+}
+.noir-access-unlimited span { color:#c8c8c8;font-size:13px; }
+.noir-access-trial { min-width:0; }
+.noir-access-foot {
+  position:relative;margin-top:18px;padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#777;font-size:10px;
+}
+.noir-access-foot button {
+  border:0;background:transparent;color:#c7c7c7;font:11px "Tiny5 Duo",sans-serif;
+  padding:5px 0 5px 12px;
+}
+.noir-access-foot button:hover { color:#fff; }
+@media(max-width:700px) {
+  .noir-access { margin-top:17px;padding:18px 16px 14px;border-radius:19px; }
+  .noir-access-head { margin-bottom:15px; }
+  .noir-access-head h2 { font-size:18px; }
+  .noir-access-main { grid-template-columns:1fr;gap:16px; }
+  .noir-access-plan { display:grid;grid-template-columns:1fr auto;align-items:center; }
+  .noir-access-plan .noir-access-muted { grid-column:1/-1; }
+  .noir-access-plan strong { font-size:29px; }
+  .noir-access-role { text-align:right; }
+  .noir-access-stats { gap:12px; }
+  .noir-access-stat-top { font-size:11px; }
+  .noir-access-stat-top span:last-child,.noir-access-stat-top strong { font-size:12px; }
+  .noir-access-unlimited { min-height:65px;padding:11px 14px; }
+  .noir-access-unlimited strong { font-size:36px; }
+  .noir-access-unlimited span { font-size:12px; }
+  .noir-access-foot { align-items:flex-start; }
+}
+@media(max-width:380px) {
+  .noir-access-stats { grid-template-columns:1fr; }
+}
+
+
+
+/* =========================================
+   NOIR PROFILE — VISUAL FOUNDATION
+========================================= */
+.profile-view{display:none;position:relative;z-index:2;width:min(100% - 48px,1180px);margin:34px auto 110px;animation:profileEnter .85s cubic-bezier(.2,.75,.2,1) both}
+.profile-view.is-active{display:block}
+@keyframes profileEnter{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.profile-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:14px}
+.profile-back,.profile-edit-btn,.profile-small-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);color:#f5f5f7;border-radius:13px;padding:11px 16px;transition:background .35s,border-color .35s,transform .35s}
+.profile-back:hover,.profile-edit-btn:hover,.profile-small-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+.profile-kicker{font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.24em;color:#a6a6b6}
+.profile-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:28px;background:#0d0d12;box-shadow:0 24px 90px rgba(0,0,0,.35)}
+.profile-cover{height:250px;position:relative;overflow:hidden;background:linear-gradient(115deg,#050505,#292929,#777,#171717,#050505);background-size:250% 250%;animation:profileGradient 19s ease-in-out infinite alternate}
+.profile-cover:before,.profile-cover:after{content:"";position:absolute;inset:-35%;pointer-events:none;filter:blur(45px);opacity:.7}
+.profile-cover:before{background:radial-gradient(ellipse at 22% 45%,rgba(255,255,255,.42),transparent 38%),radial-gradient(ellipse at 73% 35%,rgba(130,130,130,.48),transparent 35%);animation:profileGlow 17s ease-in-out infinite alternate}
+.profile-cover:after{background:radial-gradient(ellipse at 55% 85%,rgba(255,255,255,.24),transparent 36%);animation:profileGlow 23s ease-in-out infinite alternate-reverse}
+@keyframes profileGradient{0%{background-position:0% 50%}50%{background-position:100% 45%}100%{background-position:35% 100%}}
+@keyframes profileGlow{from{transform:translate3d(-3%,1%,0) scale(.94)}to{transform:translate3d(4%,-2%,0) scale(1.09)}}
+.profile-cover-label{position:absolute;z-index:1;right:24px;top:22px;font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.22em;color:rgba(255,255,255,.72)}
+.profile-identity{position:relative;padding:0 34px 30px;display:flex;align-items:flex-end;gap:22px;margin-top:-58px;z-index:2}
+.profile-avatar-wrap{position:relative;flex:0 0 124px;width:124px;height:124px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fff,#555,#ddd,#222,#fff);box-shadow:0 0 35px rgba(115,75,210,.3);transition:transform .5s,box-shadow .5s}
+.profile-avatar-wrap:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 0 48px rgba(145,82,220,.48)}
+.profile-avatar{width:100%;height:100%;border-radius:50%;border:4px solid #101015;background:linear-gradient(145deg,#24243a,#111116);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-size:42px;font-weight:700}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-avatar-edit{position:absolute;right:2px;bottom:2px;width:34px;height:34px;border-radius:50%;border:2px solid #101015;background:#f3f3f5;color:#111;display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.profile-avatar-edit:hover{transform:scale(1.1)}
+.profile-identity-main{min-width:0;flex:1;padding-bottom:5px}
+.profile-display-name{font:700 clamp(25px,4vw,36px) 'Manrope',sans-serif;letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere}
+.profile-id{margin-top:8px;color:#a2a2b1;font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.08em}
+.profile-id span{color:#d2d2db}
+.profile-identity-actions{padding-bottom:5px}
+.profile-intro{padding:0 34px 28px;color:#aaaab5;font-size:13px;line-height:1.8;max-width:760px}
+.profile-content{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(250px,.8fr);gap:18px;margin-top:20px}
+.profile-panel{border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));backdrop-filter:blur(18px);border-radius:22px;padding:23px;box-shadow:0 14px 45px rgba(0,0,0,.16);transition:border-color .4s,transform .4s}
+.profile-panel:hover{border-color:rgba(255,255,255,.17)}
+.profile-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
+.profile-panel-title{font:700 15px 'Space Grotesk',sans-serif;letter-spacing:.04em}
+.profile-panel-sub{color:#858592;font-size:11px;margin-top:5px}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.profile-stat{padding:17px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.055);min-height:105px}
+.profile-stat-icon{font-size:17px;margin-bottom:10px;opacity:.85}
+.profile-stat-value{font:700 25px 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.profile-stat-label{color:#9999a5;font-size:11px;margin-top:4px}
+.profile-quick-links{display:grid;gap:9px}
+.profile-quick-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.035);color:#eee;text-decoration:none;transition:all .35s}
+.profile-quick-link:hover{background:rgba(255,255,255,.085);transform:translateX(3px);border-color:rgba(255,255,255,.16)}
+.profile-account-panel{margin-top:18px}
+.profile-account-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.profile-account-item{min-width:0;padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.035)}
+.profile-account-item span{display:block;color:#888;font:600 9px 'Space Grotesk',sans-serif;letter-spacing:.13em;margin-bottom:8px}
+.profile-account-item strong{display:block;color:#f5f5f5;font-size:13px;overflow-wrap:anywhere}
+.profile-account-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.profile-account-note{color:#888;font-size:11px;line-height:1.6;margin:12px 0 0}
+#accountButton img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+@media(max-width:700px){
+  .profile-view{width:calc(100% - 24px);margin:18px auto 90px}
+  .profile-back{font-size:12px;line-height:1.2;padding:9px 11px;white-space:nowrap;min-height:36px}
+  .profile-topline{gap:8px}
+  .profile-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-identity{padding:0 16px 22px;gap:13px;flex-wrap:wrap}
+  .profile-identity-actions{width:100%;padding:0}
+  .profile-edit-btn,.profile-small-btn{font-size:12px;padding:9px 12px}
+}
+
+.profile-quick-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(100,100,100,.12));font-size:15px}
+.profile-quick-link small{display:block;color:#888895;font-size:10px;margin-top:3px}
+.profile-empty{padding:22px;border:1px dashed rgba(255,255,255,.13);border-radius:15px;color:#858592;font-size:12px;line-height:1.7}
+.profile-edit-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(14px)}
+.profile-edit-modal.open{display:flex;animation:profileEnter .3s ease both}
+.profile-edit-card{width:min(100%,440px);padding:26px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,#191920,#0b0b0f);box-shadow:0 30px 100px rgba(0,0,0,.55)}
+.profile-edit-card h3{font:700 21px 'Manrope',sans-serif;margin-bottom:7px}
+.profile-edit-card p{color:#9999a5;font-size:12px;line-height:1.7;margin-bottom:20px}
+.profile-edit-label{display:block;color:#aaaab5;font-size:11px;margin:15px 0 8px}
+.profile-edit-input{width:100%;padding:13px 14px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.055);color:#fff;outline:none}
+.profile-edit-input:focus{border-color:rgba(135,116,255,.65);box-shadow:0 0 0 3px rgba(135,116,255,.1)}
+.profile-edit-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.profile-local-note{margin-top:15px;color:#777784;font-size:10px;line-height:1.6}
+@media(max-width:760px){.profile-view{width:min(100% - 28px,1180px);margin-top:20px}.profile-cover{height:190px}.profile-identity{padding:0 20px 22px;gap:15px;margin-top:-45px;align-items:flex-end}.profile-avatar-wrap{width:94px;height:94px;flex-basis:94px}.profile-avatar{font-size:32px}.profile-identity-actions{display:flex;flex:0 0 100%;width:100%;padding:0;margin-top:2px}.profile-identity-actions .profile-edit-btn{width:100%;min-height:42px;font-size:13px}.profile-intro{padding:0 20px 22px}.profile-content{grid-template-columns:1fr}.profile-panel{padding:19px}.profile-topline{align-items:flex-start}}
+@media(max-width:430px){.profile-cover{height:155px}.profile-identity{gap:12px}.profile-avatar-wrap{width:78px;height:78px;flex-basis:78px}.profile-avatar-edit{width:29px;height:29px}.profile-id{font-size:10px}.profile-stats-grid{gap:8px}.profile-stat{padding:13px;min-height:94px}.profile-stat-value{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.profile-view,.profile-cover,.profile-cover:before,.profile-cover:after{animation:none!important;transition:none!important}}
+
+
+/* AVATAR CROP EDITOR */
+.avatar-crop-card{width:min(100%,460px);padding:25px;border-radius:24px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(145deg,#1b1b20,#09090c);box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.avatar-crop-card h3{font:700 21px 'Manrope',sans-serif;margin:0 0 7px}.avatar-crop-card>p{color:#9999a5;font-size:12px;line-height:1.6;margin:0 0 18px}
+.avatar-crop-stage{width:280px;height:280px;max-width:100%;margin:0 auto 18px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.8);background:#111;box-shadow:0 0 0 8px rgba(255,255,255,.045),0 15px 50px #000;touch-action:none;cursor:grab}
+.avatar-crop-stage:active{cursor:grabbing}.avatar-crop-stage canvas{display:block;width:100%;height:100%}
+.avatar-crop-controls{display:flex;align-items:center;gap:12px;color:#bdbdc6;font-size:12px}.avatar-crop-controls input{flex:1;accent-color:#fff;min-width:0}
+.avatar-crop-hint{text-align:center;color:#777783;font-size:10px;margin-top:12px}.avatar-crop-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+@media(max-width:480px){.avatar-crop-card{padding:20px}.avatar-crop-stage{width:min(260px,72vw);height:min(260px,72vw)}}
 
 </style>
 </head>
@@ -2938,10 +2901,145 @@ main {
   <section class="hero">
     <div class="hero-content"><div class="eyebrow" id="heroEyebrow">ТВОЙ КИНОВЕЧЕР НАЧИНАЕТСЯ ЗДЕСЬ</div><h1 id="heroTitle">Истории,<br>которые остаются.</h1><p id="heroOverview">Открывай новые миры, возвращайся к любимым историям и выбирай, что посмотреть сегодня.</p><div class="hero-meta"><span class="rating" id="heroRating">NOIR</span><span id="heroYear">Кино и сериалы</span><span id="heroGenres">Твоя следующая история</span></div><div class="actions"><button class="btn primary" id="heroWatch">▶ Смотреть</button><button class="btn" onclick="document.querySelector('#popular').scrollIntoView({behavior:'smooth'})">К каталогу</button></div></div>
   </section>
+  <section class="noir-access" id="noirAccess" aria-live="polite" style="display:none">
+    <div class="noir-access-head">
+      <div>
+        <div class="noir-access-kicker">NOIR CLUB / ACCOUNT</div>
+        <h2>Твой доступ</h2>
+      </div>
+      <span class="noir-access-status" id="accessStatus">АКТИВЕН</span>
+    </div>
+    <div class="noir-access-main">
+      <div class="noir-access-plan">
+        <span class="noir-access-muted">ТВОЙ ТАРИФ</span>
+        <strong id="accessPlan">FREE</strong>
+        <span class="noir-access-role" id="accessRole">Пользователь</span>
+      </div>
+      <div class="noir-access-stats" id="accessStats">
+        <div class="noir-access-stat">
+          <div class="noir-access-stat-top"><span>Фильмы</span><span id="accessFilmsText">0 / 3</span></div>
+          <div class="noir-access-track"><i id="accessFilmsBar"></i></div>
+          <small id="accessFilmsHint">3 просмотра в сутки</small>
+        </div>
+        <div class="noir-access-stat">
+          <div class="noir-access-stat-top"><span>Серии</span><span id="accessSeriesText">0 / 5</span></div>
+          <div class="noir-access-track"><i id="accessSeriesBar"></i></div>
+          <small id="accessSeriesHint">5 просмотров в сутки</small>
+        </div>
+      </div>
+      <div class="noir-access-unlimited" id="accessUnlimited" style="display:none">
+        <strong>∞</strong>
+        <span>Просмотры без ограничений</span>
+      </div>
+      <div class="noir-access-trial" id="accessTrial" style="display:none">
+        <div class="noir-access-stat-top"><span>Общий лимит на сегодня</span><strong id="accessTrialText">0 / 40</strong></div>
+        <div class="noir-access-track"><i id="accessTrialBar"></i></div>
+        <small id="accessTrialHint">Фильмы и серии расходуют общий лимит.</small>
+      </div>
+    </div>
+    <div class="noir-access-foot">
+      <span id="accessReset">Лимиты обновляются ежедневно по UTC.</span>
+      <button type="button" id="accessRefresh">Обновить</button>
+    </div>
+  </section>
   <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры →</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section>
   <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все →</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Идет загрузка.. Если возникла ошибка, проверьте подключение</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
   <section class="section" id="series"><div class="section-head"><h2>Почему NOIR</h2></div><div class="feature-strip"><div class="feature"><div class="symbol">◈</div><strong>Всё в одном месте</strong><p>Удобный каталог фильмов и сериалов с быстрым поиском.</p></div><div class="feature"><div class="symbol">⌕</div><strong>Легко найти</strong><p>Подборки и жанры помогут выбрать фильм под настроение.</p></div><div class="feature"><div class="symbol">▣</div><strong>На любом экране</strong><p>Интерфейс адаптируется под телефон, планшет и компьютер.</p></div></div></section>
 </main>
+
+
+<section class="profile-view" id="noirProfileView" aria-label="NOIR PROFILE">
+  <div class="profile-topline">
+    <div><div class="profile-kicker">NOIR CLUB / PERSONAL SPACE</div><div style="font:700 13px 'Space Grotesk';letter-spacing:.12em;margin-top:5px">NOIR PROFILE</div></div>
+    <button class="profile-back" id="profileBack" type="button">← На главную</button>
+  </div>
+  <section class="profile-hero">
+    <div class="profile-cover" id="profileCover"><span class="profile-cover-label">YOUR CINEMA UNIVERSE</span></div>
+    <div class="profile-identity">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profileAvatar"><span id="profileAvatarInitial">N</span></div>
+        <button class="profile-avatar-edit" id="profileAvatarChange" type="button" aria-label="Изменить аватар">✎</button>
+        <input id="profileAvatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+      <div class="profile-identity-main">
+        <div class="profile-display-name" id="profileDisplayName">NOIR USER</div>
+        <div class="profile-id">ACCOUNT ID <span id="profileAccountId">Будет назначен при подключении профиля</span></div>
+      </div>
+      <div class="profile-identity-actions"><button class="profile-edit-btn" id="profileEditOpen" type="button">✎ Редактировать</button></div>
+    </div>
+    <p class="profile-intro">Твоё личное пространство в мире кино. Собирай любимые истории, сохраняй впечатления и открывай новые направления.</p>
+  </section>
+  <section class="profile-panel profile-account-panel" id="profileAccountPanel">
+    <div class="profile-panel-head">
+      <div><div class="profile-panel-title">ACCOUNT DETAILS</div><div class="profile-panel-sub">Данные твоего аккаунта и доступ к NOIR CLUB</div></div>
+      <span class="profile-kicker">ACCOUNT</span>
+    </div>
+    <div class="profile-account-grid">
+      <div class="profile-account-item"><span>EMAIL</span><strong id="profileEmail">Не выполнен вход</strong></div>
+      <div class="profile-account-item"><span>ТАРИФ</span><strong id="profilePlan">—</strong></div>
+      <div class="profile-account-item"><span>ФИЛЬМЫ СЕГОДНЯ</span><strong id="profileFilmLimit">—</strong></div>
+      <div class="profile-account-item"><span>СЕРИИ СЕГОДНЯ</span><strong id="profileSeriesLimit">—</strong></div>
+    </div>
+    <div class="profile-account-actions">
+      <button class="profile-edit-btn" id="profileLoginOpen" type="button">Войти / Регистрация</button>
+      <button class="profile-small-btn" id="profileAccountRefresh" type="button" style="display:none">Обновить данные</button>
+      <button class="profile-small-btn" id="profileAccountLogout" type="button" style="display:none">Выйти</button>
+    </div>
+    <p class="profile-account-note" id="profileAccountNote">Войди в аккаунт, чтобы увидеть почту, тариф и дневные лимиты.</p>
+  </section>
+  <div class="profile-content">
+    <section class="profile-panel">
+      <div class="profile-panel-head"><div><div class="profile-panel-title">YOUR CINEMA</div><div class="profile-panel-sub">Твоя киноистория в цифрах</div></div><span class="profile-kicker">01 / OVERVIEW</span></div>
+      <div class="profile-stats-grid">
+        <div class="profile-stat"><div class="profile-stat-icon">▣</div><div class="profile-stat-value">—</div><div class="profile-stat-label">Просмотрено фильмов</div></div>
+        <div class="profile-stat"><div class="profile-stat-icon">▤</div><div class="profile-stat-value">—</div><div class="profile-stat-label">Просмотрено серий</div></div>
+        <div class="profile-stat"><div class="profile-stat-icon">◷</div><div class="profile-stat-value">—</div><div class="profile-stat-label">Время за просмотром</div></div>
+        <div class="profile-stat"><div class="profile-stat-icon">✧</div><div class="profile-stat-value">—</div><div class="profile-stat-label">Средняя оценка</div></div>
+      </div>
+    </section>
+    <section class="profile-panel">
+      <div class="profile-panel-head"><div><div class="profile-panel-title">YOUR SPACE</div><div class="profile-panel-sub">Разделы твоей кинематеки</div></div><span class="profile-kicker">02 / LIBRARY</span></div>
+      <div class="profile-quick-links">
+        <a class="profile-quick-link" href="#" data-profile-placeholder><span class="profile-quick-icon">♡</span><span>Избранное<small>Любимые фильмы и сериалы</small></span></a>
+        <a class="profile-quick-link" href="#" data-profile-placeholder><span class="profile-quick-icon">＋</span><span>Хочу посмотреть<small>Твой список ожидания</small></span></a>
+        <a class="profile-quick-link" href="#" data-profile-placeholder><span class="profile-quick-icon">▣</span><span>Просмотрено<small>Всё, что ты уже посмотрел</small></span></a>
+        <a class="profile-quick-link" href="#" data-profile-placeholder><span class="profile-quick-icon">★</span><span>Мои оценки<small>Личный NOIR RATING</small></span></a>
+        <a class="profile-quick-link" href="#" data-profile-placeholder><span class="profile-quick-icon">◈</span><span>NOIR STATS<small>Подробная аналитика и NOIR YEAR</small></span></a>
+      </div>
+    </section>
+    <section class="profile-panel">
+      <div class="profile-panel-head"><div><div class="profile-panel-title">CONTINUE WATCHING</div><div class="profile-panel-sub">Вернись к своей истории</div></div><span class="profile-kicker">03 / HISTORY</span></div>
+      <div class="profile-empty">Здесь появятся фильмы и серии, которые ты начал смотреть. История будет автоматически пополняться после подключения системы профилей.</div>
+    </section>
+    <section class="profile-panel">
+      <div class="profile-panel-head"><div><div class="profile-panel-title">NOIR ATMOSPHERE</div><div class="profile-panel-sub">Настроение твоего пространства</div></div><span class="profile-kicker">04 / MOOD</span></div>
+      <div class="profile-empty">Здесь можно будет выбрать постоянную атмосферу профиля и отдельно настроить настроение для персональных рекомендаций.</div>
+    </section>
+  </div>
+</section>
+<div class="profile-edit-modal" id="profileEditModal" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+  <div class="profile-edit-card">
+    <h3 id="profileEditTitle">Настроить профиль</h3>
+    <p>Измени имя, под которым тебя будут узнавать в NOIR CLUB.</p>
+    <label class="profile-edit-label" for="profileNicknameInput">НИКНЕЙМ</label>
+    <input class="profile-edit-input" id="profileNicknameInput" maxlength="28" placeholder="Твой никнейм">
+    <div class="profile-local-note">Пока это предварительная настройка в этом браузере. После подключения базы профиль будет привязан к твоему аккаунту.</div>
+    <div class="profile-edit-actions"><button class="profile-small-btn" id="profileEditCancel" type="button">Отмена</button><button class="btn primary" id="profileEditSave" type="button">Сохранить</button></div>
+  </div>
+</div>
+
+
+<div class="profile-edit-modal" id="avatarCropModal" role="dialog" aria-modal="true" aria-labelledby="avatarCropTitle">
+  <div class="avatar-crop-card">
+    <h3 id="avatarCropTitle">Настроить аватар</h3>
+    <p>Перемещай изображение и меняй масштаб, чтобы выбрать область, которая будет видна в круглом аватаре.</p>
+    <div class="avatar-crop-stage" id="avatarCropStage"><canvas id="avatarCropCanvas" width="560" height="560"></canvas></div>
+    <label class="avatar-crop-controls" for="avatarCropZoom"><span>МАСШТАБ</span><input id="avatarCropZoom" type="range" min="1" max="3" step="0.01" value="1"><span id="avatarCropZoomValue">1.0×</span></label>
+    <div class="avatar-crop-hint">Перетаскивай фото пальцем или мышью. Кадрирование будет круглым.</div>
+    <div class="avatar-crop-actions"><button class="profile-small-btn" id="avatarCropCancel" type="button">Отмена</button><button class="btn primary" id="avatarCropSave" type="button">Сохранить аватар</button></div>
+  </div>
+</div>
+
 <nav class="mobile-nav">
   <div class="nav-glass-pill" aria-hidden="true"></div>
   <a class="active" href="#home"><span>⌂</span>Главная</a>
@@ -3097,6 +3195,8 @@ let activeUsage = {
   series_count: 0,
   is_admin: false
 };
+Object.defineProperty(window,'sbUser',{get:()=>sbUser});
+Object.defineProperty(window,'activeUsage',{get:()=>activeUsage});
 
 // Адрес публичной функции конфигурации
 const SUPABASE_CONFIG_ENDPOINT =
@@ -3184,7 +3284,7 @@ function openApiModal(){
 
 function closeApiModal(){modal.classList.remove('open')}
 
-$('accountButton').addEventListener('click',openAccountModal);
+$('accountButton').addEventListener('click',()=>{ if (typeof window.openNoirProfile === 'function') window.openNoirProfile(); });
 $('closeAccount').addEventListener('click',()=>$('accountModal').classList.remove('open'));
 $('accountModal').addEventListener('click',e=>{if(e.target===$('accountModal'))$('accountModal').classList.remove('open')});
 $('showLogin').addEventListener('click',()=>setAuthMode(false));
@@ -3268,7 +3368,11 @@ async function submitAuth(){
     sbUser=result.data.user;
     updateAccountButton();
 
-    if(sbUser)renderSignedPanel();
+    if(sbUser)await refreshUsage();
+
+    // После успешного входа закрываем окно авторизации:
+    // данные аккаунта уже доступны в NOIR PROFILE.
+    $('accountModal').classList.remove('open');
 
   }catch(e){
     $('authError').textContent=e.message||'Ошибка авторизации';
@@ -3289,6 +3393,7 @@ async function signOutUser(){
 
   sbSession=null;
   sbUser=null;
+  renderPublicUsage();
 
   activeUsage={
     films_count:0,
@@ -3297,6 +3402,7 @@ async function signOutUser(){
   };
 
   updateAccountButton();
+  window.dispatchEvent(new Event('noir-auth-updated'));
   $('signedPanel').style.display='none';
   $('authPanel').style.display='block';
   $('authError').textContent='Ты вышел из аккаунта.';
@@ -3309,7 +3415,61 @@ function updateAccountButton(){
 }
 
 
+function renderPublicUsage(){
+  const card=$('noirAccess');
+  if(!card)return;
+
+  if(!sbUser){
+    card.style.display='none';
+    return;
+  }
+
+  card.style.display='block';
+
+  const plan=String(activeUsage.plan||'FREE').toUpperCase();
+  const isAdmin=!!activeUsage.is_admin;
+  const unlimited=isAdmin||!!activeUsage.is_unlimited;
+  const films=Number(activeUsage.films_count||0);
+  const series=Number(activeUsage.series_count||0);
+  const total=films+series;
+
+  $('accessPlan').textContent=plan;
+  $('accessRole').textContent=isAdmin?'Администратор':'Пользователь';
+
+  $('accessStats').style.display='none';
+  $('accessTrial').style.display='none';
+  $('accessUnlimited').style.display='none';
+
+  if(unlimited){
+    $('accessUnlimited').style.display='flex';
+    $('accessStatus').textContent='БЕЗ ОГРАНИЧЕНИЙ';
+    $('accessReset').textContent=isAdmin
+      ?'Администраторский доступ · просмотры не ограничены.'
+      :'PREMIUM · просмотры не ограничены.';
+  }else if(plan==='TRIAL'){
+    const limit=40;
+    const percent=Math.min(100,total/limit*100);
+    $('accessTrial').style.display='block';
+    $('accessTrialText').textContent=`${total} / ${limit}`;
+    $('accessTrialBar').style.width=percent+'%';
+    $('accessTrialHint').textContent=`Осталось ${Math.max(0,limit-total)} просмотров. Фильмы и серии используют общий лимит.`;
+    $('accessStatus').textContent=total>=limit?'ЛИМИТ ИСЧЕРПАН':'АКТИВЕН';
+    $('accessReset').textContent='Общий лимит обновляется ежедневно по UTC.';
+  }else{
+    $('accessStats').style.display='grid';
+    $('accessFilmsText').textContent=`${films} / 3`;
+    $('accessSeriesText').textContent=`${series} / 5`;
+    $('accessFilmsBar').style.width=Math.min(100,films/3*100)+'%';
+    $('accessSeriesBar').style.width=Math.min(100,series/5*100)+'%';
+    $('accessFilmsHint').textContent=`Осталось ${Math.max(0,3-films)} фильма сегодня`;
+    $('accessSeriesHint').textContent=`Осталось ${Math.max(0,5-series)} серий сегодня`;
+    $('accessStatus').textContent=(films>=3&&series>=5)?'ЛИМИТЫ ИСЧЕРПАНЫ':'АКТИВЕН';
+    $('accessReset').textContent='Лимиты обновляются ежедневно по UTC.';
+  }
+}
+
 function renderSignedPanel(){
+  renderPublicUsage();
   $('authPanel').style.display='none';
   $('signedPanel').style.display='block';
   $('accountEmail').textContent=sbUser?.email||'Пользователь';
@@ -3387,6 +3547,8 @@ async function refreshUsage(){
     };
 
     renderSignedPanel();
+    renderPublicUsage();
+    window.dispatchEvent(new Event('noir-auth-updated'));
     $('signedError').textContent='';
 
   }catch(e){
@@ -3439,6 +3601,7 @@ async function consumeView(kind){
     };
 
     playerConsumed=true;
+    renderPublicUsage();
 
     if($('accountModal').classList.contains('open')){
       renderSignedPanel();
@@ -4324,6 +4487,11 @@ $('heroWatch').addEventListener('click',()=>{
   notify('Выбери фильм из каталога');
 });
 
+window.openAccountModal = openAccountModal;
+window.signOutUser = signOutUser;
+window.refreshUsage = refreshUsage;
+window.renderSignedPanel = renderSignedPanel;
+
 async function bootAuth() {
   await ensureSupabaseReady();
 
@@ -4337,6 +4505,7 @@ async function bootAuth() {
   sbUser = data.session?.user || null;
 
   updateAccountButton();
+  window.dispatchEvent(new Event('noir-auth-updated'));
 
   if (sbUser) {
     await refreshUsage();
@@ -4347,6 +4516,7 @@ async function bootAuth() {
     sbUser = session?.user || null;
 
     updateAccountButton();
+    window.dispatchEvent(new Event('noir-auth-updated'));
 
     if (sbUser) {
       refreshUsage();
@@ -4372,6 +4542,18 @@ async function startApp() {
   }
 }
 
+$('accessRefresh')?.addEventListener('click',async()=>{
+  const button=$('accessRefresh');
+  button.disabled=true;
+  button.textContent='Обновляем…';
+  try{
+    await refreshUsage();
+  }finally{
+    button.disabled=false;
+    button.textContent='Обновить';
+  }
+});
+
 startApp();
 </script>
 
@@ -4390,128 +4572,46 @@ startApp();
     </span>
   </div>
 </footer>
-<div class="noir-v2-overlay" id="noirV2Welcome" role="dialog" aria-modal="true" aria-labelledby="noirV2Heading" aria-hidden="true">
-  <div class="noir-splash-stage" id="noirSplashStage">
-    <div class="noir-splash-logo-wrap">
-      <div class="noir-splash-logo">NOIR</div>
-      <div class="noir-splash-ver"><span>V2</span></div>
-      <div class="noir-splash-line" aria-hidden="true"></div>
-    </div>
-    <button type="button" class="noir-skip-btn" id="skipNoirSplash">Пропустить</button>
-  </div>
-
-  <div class="noir-notes-card" id="noirNotesCard">
-    <div class="noir-notes-glow" aria-hidden="true"></div>
-
-    <div class="noir-notes-head">
-      <div class="noir-notes-pill">
-        <span class="noir-notes-dot" aria-hidden="true"></span>
-        <span>NOIR V2</span>
-      </div>
-      <button type="button" class="noir-notes-close" id="closeNoirV2" aria-label="Закрыть">✕</button>
-    </div>
-
-    <h3 class="noir-notes-title" id="noirV2Heading">NOIR CLUB обновился до V2</h3>
-    <p class="noir-notes-lead">Плавный запуск и обновлённый опыт для телефонов и ПК.</p>
-
-    <div class="noir-notes-sections">
-      <div class="noir-notes-box">
-        <div class="noir-notes-box-title">Что поменялось сейчас</div>
-        <ul class="noir-notes-list">
-          <li>Обновлённый интерфейс и более плавная навигация по разделам.</li>
-          <li>Адаптированная вёрстка и отклик элементов для экранов телефонов и ПК.</li>
-        </ul>
-      </div>
-
-      <div class="noir-notes-box">
-        <div class="noir-notes-box-title">Что будет в будущем</div>
-        <ul class="noir-notes-list">
-          <li>Адаптивный совершенный алгоритм по вашим вкусам и настроениям.</li>
-          <li>В разработке личный кабинет пользователя, где он сможет выбрать настроение и вкусы в фильмах.</li>
-        </ul>
-      </div>
-    </div>
-
-    <button type="button" class="noir-notes-btn" id="acceptNoirV2">Продолжить просмотр</button>
+<div class="noir-preloader" id="noirPreloader" role="status" aria-live="polite" aria-label="Загрузка NOIR CLUB">
+  <div class="noir-preloader-inner">
+    <div class="noir-preloader-brand">NOIR CLUB</div>
+    <div class="noir-preloader-sub">LOADING CINEMA</div>
+    <div class="noir-preloader-bar" aria-hidden="true"></div>
   </div>
 </div>
+
 <script>
-  (function initNoirV2Sequence() {
-    const STORAGE_KEY = 'noir_v2_welcome_seen';
-    const overlay = document.getElementById('noirV2Welcome');
-    const skipBtn = document.getElementById('skipNoirSplash');
-    const closeBtn = document.getElementById('closeNoirV2');
-    const acceptBtn = document.getElementById('acceptNoirV2');
+  (function initNoirPreloader() {
+    const preloader = document.getElementById('noirPreloader');
+    if (!preloader) return;
 
-    if (!overlay) return;
+    const MIN_SHOW_TIME = 1850;
+    const startTime = Date.now();
+    let hidden = false;
 
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') return;
-    } catch (_) {}
-
-    let fadeTimer = null;
-    let stageTimer = null;
-
-    function showNotesStage() {
-      clearTimeout(fadeTimer);
-      clearTimeout(stageTimer);
-      overlay.classList.remove('is-splash-active', 'is-splash-fading');
-      overlay.classList.add('is-notes-stage');
+    function hidePreloader() {
+      if (hidden) return;
+      hidden = true;
+      preloader.classList.add('is-hiding');
+      setTimeout(() => {
+        preloader.classList.add('is-done');
+      }, 720);
     }
 
-    function finishAndClose() {
-      clearTimeout(fadeTimer);
-      clearTimeout(stageTimer);
-      overlay.classList.remove('is-open', 'is-splash-active', 'is-splash-fading', 'is-notes-stage');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.removeEventListener('keydown', onKeyDown);
-
-      try {
-        localStorage.setItem(STORAGE_KEY, '1');
-      } catch (_) {}
+    function scheduleHide() {
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, MIN_SHOW_TIME - elapsed);
+      setTimeout(hidePreloader, remaining);
     }
 
-    function onKeyDown(e) {
-      if (e.key === 'Escape') {
-        if (!overlay.classList.contains('is-notes-stage')) showNotesStage();
-        else finishAndClose();
-      }
+    if (document.readyState === 'complete') {
+      scheduleHide();
+    } else {
+      window.addEventListener('load', scheduleHide, { once: true });
+      setTimeout(hidePreloader, 3400);
     }
-
-    function startSequence() {
-      overlay.setAttribute('aria-hidden', 'false');
-      overlay.classList.add('is-open');
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          overlay.classList.add('is-splash-active');
-        });
-      });
-
-      fadeTimer = setTimeout(() => {
-        overlay.classList.add('is-splash-fading');
-      }, 1650);
-
-      stageTimer = setTimeout(showNotesStage, 2050);
-      document.addEventListener('keydown', onKeyDown);
-    }
-
-    if (skipBtn) skipBtn.addEventListener('click', showNotesStage);
-    if (closeBtn) closeBtn.addEventListener('click', finishAndClose);
-    if (acceptBtn) acceptBtn.addEventListener('click', finishAndClose);
-
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay && overlay.classList.contains('is-notes-stage')) {
-        finishAndClose();
-      }
-    });
-
-    window.addEventListener('load', () => {
-      setTimeout(startSequence, 250);
-    }, { once: true });
   })();
 </script>
-// постеры
 <script>
   (function watchPosterImages() {
     function checkPoster(poster) {
@@ -4581,4 +4681,1671 @@ startApp();
     });
   })();
 </script>
+
+<script>
+/* =========================================
+   NOIR CLUB — WATCH HISTORY + NOIR STATS
+   Supabase history integration
+========================================= */
+(function () {
+  'use strict';
+
+  const HISTORY_TABLE = 'noir_history';
+  const SUCCESS_MESSAGE = 'Просмотр успешно учтён.';
+
+  const statsGrid = document.getElementById('profileStatsGrid');
+  const statusElement = document.getElementById('playerConfirmStatus');
+
+  let savingHistory = false;
+  let loadingStats = false;
+  let lastStatsUser = null;
+
+  function getClient() {
+    return typeof sb !== 'undefined' ? sb : null;
+  }
+
+  function getUser() {
+    return typeof sbUser !== 'undefined' ? sbUser : null;
+  }
+
+  function showNotice(message) {
+    if (typeof notify === 'function') {
+      notify(message);
+    } else {
+      console.warn(message);
+    }
+  }
+
+  /* =========================================
+     SAVE CONFIRMED VIEW
+  ========================================= */
+
+  async function saveWatchHistory() {
+    const client = getClient();
+    const user = getUser();
+
+    if (!client || !user || !activeMovie) return;
+    if (savingHistory) return;
+
+    if (!playerConsumed) return;
+
+    const movieId = Number(activeMovie.id);
+
+    if (!Number.isSafeInteger(movieId) || movieId <= 0) {
+      console.error('NOIR HISTORY: некорректный TMDB ID.');
+      return;
+    }
+
+    savingHistory = true;
+
+    const mediaType =
+      activeMovie.media_type === 'tv' ? 'tv' : 'movie';
+
+    const now = new Date().toISOString();
+
+    const record = {
+      user_id: user.id,
+      tmdb_id: movieId,
+      media_type: mediaType,
+      title: String(
+        activeMovie.title ||
+        activeMovie.name ||
+        activeMovie.original_title ||
+        'Без названия'
+      ).slice(0, 500),
+      poster_path: activeMovie.poster_path || null,
+      last_watched_at: now
+    };
+
+    try {
+      /*
+       * Ищем существующую запись.
+       * Фильмы и сериалы на этом этапе
+       * учитываются на уровне произведения.
+       */
+
+      const { data: existing, error: findError } =
+        await client
+          .from(HISTORY_TABLE)
+          .select(
+            'id, watch_status, progress_seconds, duration_seconds, progress_percent, started_at, completed_at'
+          )
+          .eq('user_id', user.id)
+          .eq('tmdb_id', movieId)
+          .eq('media_type', mediaType)
+          .is('season_number', null)
+          .is('episode_number', null)
+          .maybeSingle();
+
+      if (findError) throw findError;
+
+      if (existing) {
+        /*
+         * Сохраняем прогресс.
+         * Не сбрасываем COMPLETED и не обнуляем
+         * позицию предыдущего просмотра.
+         */
+
+        const nextStatus =
+          existing.watch_status === 'COMPLETED'
+            ? 'COMPLETED'
+            : Number(existing.progress_seconds || 0) > 0
+              ? 'IN_PROGRESS'
+              : 'STARTED';
+
+        const { error: updateError } = await client
+          .from(HISTORY_TABLE)
+          .update({
+            title: record.title,
+            poster_path: record.poster_path,
+            last_watched_at: now,
+            watch_status: nextStatus
+          })
+          .eq('id', existing.id)
+          .eq('user_id', user.id);
+
+        if (updateError) throw updateError;
+
+      } else {
+        /*
+         * Новая запись.
+         * Длительность и процент не выдумываем:
+         * внешний iframe пока не предоставляет
+         * достоверный прогресс воспроизведения.
+         */
+
+        const { error: insertError } = await client
+          .from(HISTORY_TABLE)
+          .insert({
+            ...record,
+            watch_status: 'STARTED',
+            progress_seconds: 0,
+            progress_percent: 0
+          });
+
+        if (insertError) {
+          /*
+           * Если параллельно появилась запись,
+           * повторяем поиск и обновление.
+           */
+
+          if (insertError.code === '23505') {
+            const { data: duplicate, error: duplicateError } =
+              await client
+                .from(HISTORY_TABLE)
+                .select('id')
+                .eq('user_id', user.id)
+                .eq('tmdb_id', movieId)
+                .eq('media_type', mediaType)
+                .is('season_number', null)
+                .is('episode_number', null)
+                .maybeSingle();
+
+            if (duplicateError) throw duplicateError;
+            if (!duplicate) throw insertError;
+
+            const { error: retryError } = await client
+              .from(HISTORY_TABLE)
+              .update({
+                title: record.title,
+                poster_path: record.poster_path,
+                last_watched_at: now
+              })
+              .eq('id', duplicate.id)
+              .eq('user_id', user.id);
+
+            if (retryError) throw retryError;
+
+          } else {
+            throw insertError;
+          }
+        }
+      }
+
+      console.info(
+        'NOIR HISTORY: просмотр сохранён.',
+        mediaType,
+        movieId
+      );
+
+      window.dispatchEvent(
+        new CustomEvent('noir-history-updated')
+      );
+
+    } catch (error) {
+      console.error(
+        'NOIR HISTORY SAVE ERROR:',
+        error
+      );
+
+      showNotice(
+        'Просмотр учтён, но не удалось сохранить историю: ' +
+        error.message
+      );
+
+    } finally {
+      savingHistory = false;
+    }
+  }
+
+  /* =========================================
+     WATCH CONFIRMATION OBSERVER
+  ========================================= */
+
+  if (statusElement) {
+    const observer = new MutationObserver(() => {
+      if (
+        statusElement.textContent.trim() === SUCCESS_MESSAGE &&
+        typeof playerConsumed !== 'undefined' &&
+        playerConsumed
+      ) {
+        saveWatchHistory();
+      }
+    });
+
+    observer.observe(statusElement, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+
+  /* =========================================
+     STATS UI
+  ========================================= */
+
+  function createStatCard(label, value, description) {
+    const card = document.createElement('div');
+
+    card.style.cssText = [
+      'position:relative',
+      'overflow:hidden',
+      'padding:20px',
+      'min-height:112px',
+      'border:1px solid rgba(255,255,255,.11)',
+      'border-radius:17px',
+      'background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))',
+      'backdrop-filter:blur(16px)',
+      '-webkit-backdrop-filter:blur(16px)'
+    ].join(';');
+
+    const heading = document.createElement('div');
+
+    heading.textContent = label;
+
+    heading.style.cssText = [
+      'font-size:11px',
+      'letter-spacing:1.4px',
+      'text-transform:uppercase',
+      'color:rgba(255,255,255,.53)',
+      'margin-bottom:13px'
+    ].join(';');
+
+    const number = document.createElement('div');
+
+    number.textContent = String(value);
+
+    number.style.cssText = [
+      'font-family:Manrope,sans-serif',
+      'font-size:30px',
+      'font-weight:800',
+      'line-height:1',
+      'color:#fff',
+      'letter-spacing:-1px'
+    ].join(';');
+
+    const note = document.createElement('div');
+
+    note.textContent = description;
+
+    note.style.cssText = [
+      'font-size:11px',
+      'color:rgba(255,255,255,.42)',
+      'margin-top:11px'
+    ].join(';');
+
+    card.append(heading, number, note);
+
+    return card;
+  }
+
+  function renderStatsMessage(message) {
+    if (!statsGrid) return;
+
+    const element = document.createElement('div');
+
+    element.textContent = message;
+
+    element.style.cssText = [
+      'grid-column:1/-1',
+      'padding:22px',
+      'border:1px solid rgba(255,255,255,.1)',
+      'border-radius:16px',
+      'color:rgba(255,255,255,.58)',
+      'font-size:13px',
+      'text-align:center'
+    ].join(';');
+
+    statsGrid.replaceChildren(element);
+  }
+
+  function renderStats(rows) {
+    if (!statsGrid) return;
+
+    const films = rows.filter(row =>
+      row.media_type === 'movie'
+    );
+
+    const series = rows.filter(row =>
+      row.media_type === 'tv' &&
+      row.season_number === null
+    );
+
+    const episodes = rows.filter(row =>
+      row.season_number !== null &&
+      row.episode_number !== null
+    );
+
+    const completed = rows.filter(row =>
+      row.watch_status === 'COMPLETED'
+    );
+
+    const inProgress = rows.filter(row =>
+      row.watch_status === 'IN_PROGRESS'
+    );
+
+    const started = rows.filter(row =>
+      row.watch_status === 'STARTED'
+    );
+
+    const cards = [
+      createStatCard(
+        'Фильмы',
+        films.length,
+        'Уникальные фильмы в истории'
+      ),
+      createStatCard(
+        'Сериалы',
+        series.length,
+        'Сериалы в истории'
+      ),
+      createStatCard(
+        'Эпизоды',
+        episodes.length,
+        'Отдельно записанные серии'
+      ),
+      createStatCard(
+        'Завершено',
+        completed.length,
+        'Завершённые записи'
+      ),
+      createStatCard(
+        'В процессе',
+        inProgress.length,
+        'Просмотры с сохранённым прогрессом'
+      ),
+      createStatCard(
+        'Начато',
+        started.length,
+        'Просмотры без подтверждённого прогресса'
+      )
+    ];
+
+    statsGrid.replaceChildren(...cards);
+  }
+
+  /* =========================================
+     LOAD STATS FROM SUPABASE
+  ========================================= */
+
+  async function loadHistoryStats() {
+    if (!statsGrid || loadingStats) return;
+
+    const client = getClient();
+    const user = getUser();
+
+    if (!client || !user) {
+      lastStatsUser = null;
+
+      renderStatsMessage(
+        'Войди в аккаунт, чтобы увидеть свою киноаналитику.'
+      );
+
+      return;
+    }
+
+    loadingStats = true;
+
+    try {
+      renderStatsMessage(
+        'Загружаем твою киноаналитику…'
+      );
+
+      const { data, error } = await client
+        .from(HISTORY_TABLE)
+        .select(
+          'media_type, season_number, episode_number, watch_status'
+        )
+        .eq('user_id', user.id)
+        .order('last_watched_at', {
+          ascending: false
+        });
+
+      if (error) throw error;
+
+      if (getUser()?.id !== user.id) return;
+
+      const rows = data || [];
+
+      renderStats(rows);
+
+      lastStatsUser = user.id;
+
+      console.info(
+        'NOIR STATS:',
+        {
+          total: rows.length,
+          films: rows.filter(x => x.media_type === 'movie').length,
+          series: rows.filter(x =>
+            x.media_type === 'tv' &&
+            x.season_number === null
+          ).length
+        }
+      );
+
+    } catch (error) {
+      console.error(
+        'NOIR STATS LOAD ERROR:',
+        error
+      );
+
+      renderStatsMessage(
+        'Не удалось загрузить аналитику: ' +
+        error.message
+      );
+
+    } finally {
+      loadingStats = false;
+    }
+  }
+
+  /* =========================================
+     EVENTS
+  ========================================= */
+
+  window.addEventListener(
+    'noir-auth-updated',
+    () => {
+      const user = getUser();
+
+      if (!user) {
+        lastStatsUser = null;
+
+        renderStatsMessage(
+          'Войди в аккаунт, чтобы увидеть свою киноаналитику.'
+        );
+
+        return;
+      }
+
+      if (lastStatsUser !== user.id) {
+        loadHistoryStats();
+      }
+    }
+  );
+
+  window.addEventListener(
+    'noir-history-updated',
+    loadHistoryStats
+  );
+
+  /*
+   * Первоначальная загрузка.
+   * Авторизация может завершиться позже,
+   * поэтому также слушаем noir-auth-updated.
+   */
+
+  if (getUser()) {
+    loadHistoryStats();
+  } else {
+    renderStatsMessage(
+      'Войди в аккаунт, чтобы увидеть свою киноаналитику.'
+    );
+  }
+
+  window.noirRefreshHistoryStats = loadHistoryStats;
+
+})();
+</script>
+
+
+<script>
+/* =========================================
+   NOIR PROFILE — SUPABASE DATABASE + STORAGE
+   Полная версия подключения профиля
+========================================= */
+(function () {
+  'use strict';
+
+  const $p = id => document.getElementById(id);
+  const view = $p('noirProfileView');
+
+  if (!view) return;
+
+  const home = $p('home');
+  const mobileNav = document.querySelector('.mobile-nav');
+
+  const AVATAR_BUCKET = 'noir-avatars';
+  const COVER_BUCKET = 'noir-covers';
+  const SIGNED_URL_TTL = 3600;
+  const LEGACY_KEY = 'noir_profile_preview_v2';
+
+  const DEFAULT_PROFILE = {
+    username: 'NOIR USER',
+    profile_id: '',
+    avatar_url: null,
+    cover_url: null,
+    bio: '',
+    atmosphere: 'DARK',
+    current_mood: null,
+    mood_expires_at: null
+  };
+
+  let profile = { ...DEFAULT_PROFILE };
+  let avatarDisplayUrl = '';
+  let coverDisplayUrl = '';
+  let cropImage = null;
+  let cropZoom = 1;
+  let cropX = 0;
+  let cropY = 0;
+  let cropPointer = null;
+  let loadingProfile = false;
+  let savingProfile = false;
+  let currentUserId = null;
+
+  const cropModal = $p('avatarCropModal');
+  const cropCanvas = $p('avatarCropCanvas');
+  const cropCtx = cropCanvas.getContext('2d');
+  const cropStage = $p('avatarCropStage');
+  const zoomInput = $p('avatarCropZoom');
+
+  function getClient() {
+    return typeof sb !== 'undefined' ? sb : null;
+  }
+
+  function getUser() {
+    return window.sbUser || null;
+  }
+
+  function getStorage() {
+    const client = getClient();
+    return client ? client.storage : null;
+  }
+
+  function showMessage(message) {
+    if (typeof notify === 'function') {
+      notify(message);
+    } else {
+      alert(message);
+    }
+  }
+
+  function setButtonLoading(button, loading, text) {
+    if (!button) return;
+
+    button.disabled = loading;
+
+    if (loading && text) {
+      button.dataset.originalText = button.textContent;
+      button.textContent = text;
+    } else if (!loading && button.dataset.originalText) {
+      button.textContent = button.dataset.originalText;
+      delete button.dataset.originalText;
+    }
+  }
+
+  function getUsageText(count, limit, unlimited) {
+    if (unlimited) return '∞ / Без лимита';
+
+    const max = Number.isFinite(Number(limit))
+      ? Number(limit)
+      : 0;
+
+    return `${Number(count || 0)} / ${max}`;
+  }
+
+  /* =========================================
+     ACCOUNT DETAILS
+  ========================================= */
+
+  function renderAccount() {
+    const user = getUser();
+    const usage = window.activeUsage || {};
+    const loggedIn = !!user;
+
+    const admin = !!usage.is_admin;
+    const unlimited = admin || !!usage.is_unlimited;
+    const plan = String(
+      usage.plan || (admin ? 'ADMIN' : 'FREE')
+    ).toUpperCase();
+
+    $p('profileEmail').textContent =
+      loggedIn
+        ? user.email || 'Email не указан'
+        : 'Не выполнен вход';
+
+    $p('profilePlan').textContent =
+      loggedIn
+        ? (admin ? 'ADMIN' : plan)
+        : '—';
+
+    if (!loggedIn) {
+      $p('profileFilmLimit').textContent = '—';
+      $p('profileSeriesLimit').textContent = '—';
+    } else if (plan === 'TRIAL' && !unlimited) {
+      const total =
+        Number(usage.films_count || 0) +
+        Number(usage.series_count || 0);
+
+      $p('profileFilmLimit').textContent =
+        `${total} / 40`;
+
+      $p('profileSeriesLimit').textContent =
+        'Общий лимит';
+    } else {
+      $p('profileFilmLimit').textContent =
+        getUsageText(
+          usage.films_count,
+          usage.film_limit ?? 3,
+          unlimited
+        );
+
+      $p('profileSeriesLimit').textContent =
+        getUsageText(
+          usage.series_count,
+          usage.series_limit ?? 5,
+          unlimited
+        );
+    }
+
+    $p('profileLoginOpen').style.display =
+      loggedIn ? 'none' : '';
+
+    $p('profileAccountRefresh').style.display =
+      loggedIn ? '' : 'none';
+
+    $p('profileAccountLogout').style.display =
+      loggedIn ? '' : 'none';
+
+    let note =
+      'Войди в аккаунт, чтобы увидеть почту, тариф и дневные лимиты.';
+
+    if (loggedIn && unlimited) {
+      note = admin
+        ? 'Администраторский доступ: просмотры без ограничений.'
+        : 'Тариф PREMIUM: просмотры без ограничений.';
+    } else if (loggedIn && plan === 'TRIAL') {
+      note =
+        'Пробный доступ: фильмы и серии используют общий дневной лимит.';
+    } else if (loggedIn) {
+      note =
+        'Тариф FREE: до 3 фильмов и 5 серий в сутки. Лимиты обновляются ежедневно по UTC.';
+    }
+
+    $p('profileAccountNote').textContent = note;
+  }
+
+  /* =========================================
+     AVATAR / COVER DISPLAY
+  ========================================= */
+
+  function renderAvatar() {
+    const name = (
+      profile.username || 'NOIR USER'
+    ).trim();
+
+    const avatar = $p('profileAvatar');
+
+    avatar.replaceChildren();
+
+    if (avatarDisplayUrl) {
+      const img = document.createElement('img');
+
+      img.alt = 'Аватар профиля';
+      img.src = avatarDisplayUrl;
+
+      avatar.appendChild(img);
+    } else {
+      const span = document.createElement('span');
+
+      span.id = 'profileAvatarInitial';
+      span.textContent = name.charAt(0).toUpperCase();
+
+      avatar.appendChild(span);
+    }
+
+    const accountButton = $p('accountButton');
+
+    if (accountButton) {
+      accountButton.replaceChildren();
+
+      if (avatarDisplayUrl && getUser()) {
+        const img = document.createElement('img');
+
+        img.src = avatarDisplayUrl;
+        img.alt = 'Аватар аккаунта';
+
+        accountButton.appendChild(img);
+      } else {
+        accountButton.textContent =
+          getUser()
+            ? name.charAt(0).toUpperCase()
+            : 'В';
+      }
+
+      accountButton.title = 'Открыть NOIR PROFILE';
+    }
+  }
+
+  function renderCover() {
+    const cover = $p('profileCover');
+
+    if (!cover) return;
+
+    if (coverDisplayUrl) {
+      cover.style.backgroundImage =
+        `linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.35)),url("${coverDisplayUrl}")`;
+
+      cover.style.backgroundSize = 'cover';
+      cover.style.backgroundPosition = 'center';
+    } else {
+      cover.style.backgroundImage = '';
+    }
+  }
+
+  function render() {
+    $p('profileDisplayName').textContent =
+      profile.username || 'NOIR USER';
+
+    $p('profileAccountId').textContent =
+      profile.profile_id || 'Ожидаем данные профиля';
+
+    renderAvatar();
+    renderCover();
+    renderAccount();
+  }
+
+  /* =========================================
+     STORAGE — SIGNED URLS
+  ========================================= */
+
+  async function getSignedImageUrl(bucket, path) {
+    if (!path) return '';
+
+    const storage = getStorage();
+
+    if (!storage) {
+      throw new Error('Supabase Storage недоступен.');
+    }
+
+    const { data, error } = await storage
+      .from(bucket)
+      .createSignedUrl(path, SIGNED_URL_TTL);
+
+    if (error) throw error;
+
+    return data.signedUrl;
+  }
+
+  async function uploadImage(bucket, path, blob) {
+    const storage = getStorage();
+
+    if (!storage) {
+      throw new Error('Supabase Storage недоступен.');
+    }
+
+    const { data, error } = await storage
+      .from(bucket)
+      .upload(path, blob, {
+        contentType: 'image/jpeg',
+        upsert: false,
+        cacheControl: '3600'
+      });
+
+    if (error) throw error;
+
+    return data.path;
+  }
+
+  async function deleteStorageFile(bucket, path) {
+    if (!path) return;
+
+    const storage = getStorage();
+
+    if (!storage) return;
+
+    const { error } = await storage
+      .from(bucket)
+      .remove([path]);
+
+    if (error) {
+      console.warn('NOIR Storage cleanup:', error);
+    }
+  }
+
+  /* =========================================
+     DATABASE — LOAD PROFILE
+  ========================================= */
+
+  async function loadProfile() {
+    const client = getClient();
+    const user = getUser();
+
+    if (!client || !user) {
+      profile = { ...DEFAULT_PROFILE };
+      avatarDisplayUrl = '';
+      coverDisplayUrl = '';
+      currentUserId = null;
+
+      render();
+      return;
+    }
+
+    if (loadingProfile) return;
+
+    loadingProfile = true;
+
+    try {
+      currentUserId = user.id;
+
+      const { data, error } = await client
+        .from('noir_profiles')
+        .select(
+          'user_id, profile_id, username, avatar_url, cover_url, bio, atmosphere, current_mood, mood_expires_at'
+        )
+        .eq('user_id', user.id)
+        .single();
+
+      if (error) throw error;
+
+      if (getUser()?.id !== user.id) return;
+
+      if (!data) {
+        throw new Error(
+          'Профиль не найден. Проверь автоматическое создание профиля в Supabase.'
+        );
+      }
+
+      profile = {
+        ...DEFAULT_PROFILE,
+        ...data
+      };
+
+      avatarDisplayUrl = data.avatar_url
+        ? await getSignedImageUrl(
+            AVATAR_BUCKET,
+            data.avatar_url
+          )
+        : '';
+
+      coverDisplayUrl = data.cover_url
+        ? await getSignedImageUrl(
+            COVER_BUCKET,
+            data.cover_url
+          )
+        : '';
+
+      if (getUser()?.id !== user.id) return;
+
+      render();
+
+      await migrateLegacyProfile(user.id);
+
+    } catch (error) {
+      console.error('NOIR PROFILE LOAD:', error);
+
+      showMessage(
+        'Не удалось загрузить профиль: ' + error.message
+      );
+    } finally {
+      loadingProfile = false;
+    }
+  }
+
+  /* =========================================
+     LEGACY LOCAL PROFILE MIGRATION
+     Перенос старого локального профиля
+     выполняется только при первом входе.
+  ========================================= */
+
+  async function migrateLegacyProfile(userId) {
+    let legacy;
+
+    try {
+      legacy = JSON.parse(
+        localStorage.getItem(LEGACY_KEY) || 'null'
+      );
+    } catch (_) {
+      return;
+    }
+
+    if (!legacy || !getUser() || getUser().id !== userId) {
+      return;
+    }
+
+    let changed = false;
+
+    const client = getClient();
+
+    try {
+      const updates = {};
+
+      const oldName = String(
+        legacy.nickname || ''
+      ).trim();
+
+      const defaultGeneratedName =
+        /^noir_[a-f0-9]{8}$/i.test(
+          profile.username || ''
+        );
+
+      if (
+        oldName &&
+        oldName !== 'NOIR USER' &&
+        defaultGeneratedName
+      ) {
+        updates.username = oldName.slice(0, 28);
+      }
+
+      if (
+        legacy.avatar &&
+        !profile.avatar_url &&
+        String(legacy.avatar).startsWith('data:image/')
+      ) {
+        const response = await fetch(legacy.avatar);
+        const blob = await response.blob();
+
+        if (blob.size > 5 * 1024 * 1024) {
+          throw new Error(
+            'Старый аватар превышает лимит Storage.'
+          );
+        }
+
+        const path =
+          userId +
+          '/avatar-' +
+          Date.now() +
+          '.jpg';
+
+        await uploadImage(
+          AVATAR_BUCKET,
+          path,
+          blob
+        );
+
+        updates.avatar_url = path;
+      }
+
+      if (Object.keys(updates).length) {
+        const { data, error } = await client
+          .from('noir_profiles')
+          .update(updates)
+          .eq('user_id', userId)
+          .select(
+            'profile_id, username, avatar_url, cover_url, bio, atmosphere, current_mood, mood_expires_at'
+          )
+          .single();
+
+        if (error) throw error;
+
+        profile = {
+          ...profile,
+          ...data
+        };
+
+        if (data.avatar_url) {
+          avatarDisplayUrl = await getSignedImageUrl(
+            AVATAR_BUCKET,
+            data.avatar_url
+          );
+        }
+
+        changed = true;
+      }
+
+      if (changed) {
+        render();
+
+        localStorage.removeItem(LEGACY_KEY);
+
+        console.info(
+          'NOIR PROFILE: старые настройки перенесены в Supabase.'
+        );
+      }
+
+    } catch (error) {
+      console.warn(
+        'NOIR PROFILE migration:',
+        error
+      );
+    }
+  }
+
+  /* =========================================
+     DATABASE — UPDATE USERNAME
+  ========================================= */
+
+  async function saveUsername() {
+    const client = getClient();
+    const user = getUser();
+
+    if (!client || !user) {
+      showMessage('Сначала войди в аккаунт.');
+      return;
+    }
+
+    const input = $p('profileNicknameInput');
+    const value = input.value.trim();
+
+    if (!value) {
+      input.focus();
+      return;
+    }
+
+    if (value.length > 28) {
+      showMessage('Максимальная длина никнейма — 28 символов.');
+      return;
+    }
+
+    if (savingProfile) return;
+
+    if (value === profile.username) {
+      $p('profileEditModal').classList.remove('open');
+      return;
+    }
+
+    savingProfile = true;
+
+    const button = $p('profileEditSave');
+
+    setButtonLoading(
+      button,
+      true,
+      'Сохраняем…'
+    );
+
+    try {
+      const { data, error } = await client
+        .from('noir_profiles')
+        .update({
+          username: value
+        })
+        .eq('user_id', user.id)
+        .select(
+          'profile_id, username, avatar_url, cover_url, bio, atmosphere, current_mood, mood_expires_at'
+        )
+        .single();
+
+      if (error) {
+        if (error.code === '23505') {
+          throw new Error(
+            'Этот никнейм уже занят. Выбери другой.'
+          );
+        }
+
+        throw error;
+      }
+
+      profile = {
+        ...profile,
+        ...data
+      };
+
+      render();
+
+      $p('profileEditModal').classList.remove('open');
+
+      showMessage('Никнейм успешно сохранён.');
+
+    } catch (error) {
+      console.error('NOIR USERNAME UPDATE:', error);
+
+      showMessage(
+        error.message || 'Не удалось сохранить никнейм.'
+      );
+
+    } finally {
+      savingProfile = false;
+      setButtonLoading(button, false);
+    }
+  }
+
+  /* =========================================
+     AVATAR CROP EDITOR
+  ========================================= */
+
+  function cropBaseScale() {
+    if (!cropImage) return 1;
+
+    return Math.max(
+      cropCanvas.width / cropImage.width,
+      cropCanvas.height / cropImage.height
+    );
+  }
+
+  function drawCrop() {
+    if (!cropImage) return;
+
+    const base = cropBaseScale();
+    const scale = base * cropZoom;
+
+    const width = cropImage.width * scale;
+    const height = cropImage.height * scale;
+
+    const maxX = Math.max(
+      0,
+      (width - cropCanvas.width) / 2
+    );
+
+    const maxY = Math.max(
+      0,
+      (height - cropCanvas.height) / 2
+    );
+
+    cropX = Math.max(
+      -maxX,
+      Math.min(maxX, cropX)
+    );
+
+    cropY = Math.max(
+      -maxY,
+      Math.min(maxY, cropY)
+    );
+
+    cropCtx.clearRect(
+      0,
+      0,
+      cropCanvas.width,
+      cropCanvas.height
+    );
+
+    cropCtx.fillStyle = '#111';
+
+    cropCtx.fillRect(
+      0,
+      0,
+      cropCanvas.width,
+      cropCanvas.height
+    );
+
+    cropCtx.drawImage(
+      cropImage,
+      (cropCanvas.width - width) / 2 + cropX,
+      (cropCanvas.height - height) / 2 + cropY,
+      width,
+      height
+    );
+
+    $p('avatarCropZoomValue').textContent =
+      cropZoom.toFixed(1) + '×';
+  }
+
+  function closeCrop() {
+    cropModal.classList.remove('open');
+    cropImage = null;
+    cropPointer = null;
+  }
+
+  async function saveAvatar() {
+    const client = getClient();
+    const user = getUser();
+
+    if (!client || !user) {
+      showMessage('Сначала войди в аккаунт.');
+      return;
+    }
+
+    if (!cropImage || savingProfile) return;
+
+    savingProfile = true;
+
+    const button = $p('avatarCropSave');
+
+    setButtonLoading(
+      button,
+      true,
+      'Загружаем…'
+    );
+
+    let uploadedPath = null;
+
+    try {
+      const output = document.createElement('canvas');
+
+      output.width = 512;
+      output.height = 512;
+
+      const out = output.getContext('2d');
+
+      out.drawImage(
+        cropCanvas,
+        0,
+        0,
+        cropCanvas.width,
+        cropCanvas.height,
+        0,
+        0,
+        512,
+        512
+      );
+
+      const blob = await new Promise((resolve, reject) => {
+        output.toBlob(
+          result => {
+            if (result) resolve(result);
+            else reject(
+              new Error('Не удалось подготовить изображение.')
+            );
+          },
+          'image/jpeg',
+          0.94
+        );
+      });
+
+      if (blob.size > 5 * 1024 * 1024) {
+        throw new Error(
+          'Готовое изображение превышает лимит 5 МБ.'
+        );
+      }
+
+      const path =
+        user.id +
+        '/avatar-' +
+        Date.now() +
+        '.jpg';
+
+      uploadedPath = await uploadImage(
+        AVATAR_BUCKET,
+        path,
+        blob
+      );
+
+      const { data, error } = await client
+        .from('noir_profiles')
+        .update({
+          avatar_url: uploadedPath
+        })
+        .eq('user_id', user.id)
+        .select('avatar_url')
+        .single();
+
+      if (error) throw error;
+
+      const oldPath = profile.avatar_url;
+
+      profile.avatar_url = data.avatar_url;
+
+      avatarDisplayUrl = await getSignedImageUrl(
+        AVATAR_BUCKET,
+        data.avatar_url
+      );
+
+      render();
+
+      closeCrop();
+
+      if (
+        oldPath &&
+        oldPath !== uploadedPath
+      ) {
+        await deleteStorageFile(
+          AVATAR_BUCKET,
+          oldPath
+        );
+      }
+
+      showMessage('Аватар успешно сохранён.');
+
+    } catch (error) {
+      console.error('NOIR AVATAR UPDATE:', error);
+
+      if (uploadedPath) {
+        await deleteStorageFile(
+          AVATAR_BUCKET,
+          uploadedPath
+        );
+      }
+
+      showMessage(
+        error.message || 'Не удалось сохранить аватар.'
+      );
+
+    } finally {
+      savingProfile = false;
+      setButtonLoading(button, false);
+    }
+  }
+
+  /* =========================================
+     AVATAR FILE INPUT
+  ========================================= */
+
+  $p('profileAvatarChange').addEventListener(
+    'click',
+    () => {
+      if (!getUser()) {
+        showMessage('Войди в аккаунт, чтобы изменить аватар.');
+        return;
+      }
+
+      $p('profileAvatarFile').click();
+    }
+  );
+
+  $p('profileAvatarFile').addEventListener(
+    'change',
+    event => {
+      const file =
+        event.target.files &&
+        event.target.files[0];
+
+      if (!file) return;
+
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+        showMessage(
+          'Выбери изображение PNG, JPG или WEBP.'
+        );
+
+        event.target.value = '';
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        showMessage(
+          'Максимальный размер исходного изображения — 8 МБ.'
+        );
+
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const image = new Image();
+
+        image.onload = () => {
+          cropImage = image;
+          cropZoom = 1;
+          cropX = 0;
+          cropY = 0;
+
+          zoomInput.value = '1';
+
+          cropModal.classList.add('open');
+
+          drawCrop();
+        };
+
+        image.onerror = () => {
+          showMessage(
+            'Не удалось открыть это изображение.'
+          );
+        };
+
+        image.src = reader.result;
+      };
+
+      reader.onerror = () => {
+        showMessage('Не удалось прочитать файл.');
+      };
+
+      reader.readAsDataURL(file);
+
+      event.target.value = '';
+    }
+  );
+
+  zoomInput.addEventListener('input', () => {
+    cropZoom = Number(zoomInput.value);
+    drawCrop();
+  });
+
+  cropStage.addEventListener('pointerdown', event => {
+    if (!cropImage) return;
+
+    cropPointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY
+    };
+
+    cropStage.setPointerCapture(event.pointerId);
+  });
+
+  cropStage.addEventListener('pointermove', event => {
+    if (
+      !cropPointer ||
+      cropPointer.id !== event.pointerId
+    ) {
+      return;
+    }
+
+    const rect = cropStage.getBoundingClientRect();
+
+    cropX +=
+      (event.clientX - cropPointer.x) *
+      (cropCanvas.width / rect.width);
+
+    cropY +=
+      (event.clientY - cropPointer.y) *
+      (cropCanvas.height / rect.height);
+
+    cropPointer.x = event.clientX;
+    cropPointer.y = event.clientY;
+
+    drawCrop();
+  });
+
+  [
+    'pointerup',
+    'pointercancel',
+    'lostpointercapture'
+  ].forEach(name => {
+    cropStage.addEventListener(
+      name,
+      () => {
+        cropPointer = null;
+      }
+    );
+  });
+
+  $p('avatarCropCancel').addEventListener(
+    'click',
+    closeCrop
+  );
+
+  cropModal.addEventListener('click', event => {
+    if (event.target === cropModal) {
+      closeCrop();
+    }
+  });
+
+  $p('avatarCropSave').addEventListener(
+    'click',
+    saveAvatar
+  );
+
+  /* =========================================
+     PROFILE NAVIGATION
+  ========================================= */
+
+  window.openNoirProfile = async function () {
+    if (!home) return;
+
+    home.style.display = 'none';
+
+    if (mobileNav) {
+      mobileNav.style.display = 'none';
+    }
+
+    view.classList.add('is-active');
+
+    render();
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+    if (getUser()) {
+      await loadProfile();
+    }
+  };
+
+  function closeProfile() {
+    view.classList.remove('is-active');
+
+    if (home) {
+      home.style.display = '';
+    }
+
+    if (mobileNav) {
+      mobileNav.style.display = '';
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  $p('profileBack').addEventListener(
+    'click',
+    closeProfile
+  );
+
+  /* =========================================
+     PROFILE EDIT MODAL
+  ========================================= */
+
+  $p('profileEditOpen').addEventListener(
+    'click',
+    () => {
+      if (!getUser()) {
+        showMessage(
+          'Войди в аккаунт, чтобы редактировать профиль.'
+        );
+
+        return;
+      }
+
+      $p('profileNicknameInput').value =
+        profile.username || '';
+
+      $p('profileEditModal').classList.add('open');
+    }
+  );
+
+  $p('profileEditCancel').addEventListener(
+    'click',
+    () => {
+      $p('profileEditModal').classList.remove('open');
+    }
+  );
+
+  $p('profileEditModal').addEventListener(
+    'click',
+    event => {
+      if (event.target === $p('profileEditModal')) {
+        $p('profileEditModal').classList.remove('open');
+      }
+    }
+  );
+
+  $p('profileEditSave').addEventListener(
+    'click',
+    saveUsername
+  );
+
+  $p('profileNicknameInput').addEventListener(
+    'keydown',
+    event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        saveUsername();
+      }
+    }
+  );
+
+  /* =========================================
+     ACCOUNT ACTIONS
+  ========================================= */
+
+  $p('profileLoginOpen').addEventListener(
+    'click',
+    () => {
+      if (typeof window.openAccountModal === 'function') {
+        window.openAccountModal();
+      }
+    }
+  );
+
+  $p('profileAccountRefresh').addEventListener(
+    'click',
+    async () => {
+      const button = $p('profileAccountRefresh');
+
+      setButtonLoading(
+        button,
+        true,
+        'Обновляем…'
+      );
+
+      try {
+        if (typeof window.refreshUsage === 'function') {
+          await window.refreshUsage();
+        }
+
+        await loadProfile();
+
+        renderAccount();
+
+      } finally {
+        setButtonLoading(button, false);
+      }
+    }
+  );
+
+  $p('profileAccountLogout').addEventListener(
+    'click',
+    async () => {
+      if (typeof window.signOutUser === 'function') {
+        await window.signOutUser();
+      }
+    }
+  );
+
+  /* =========================================
+     AUTH STATE SYNCHRONIZATION
+  ========================================= */
+
+  let authRefreshTimer = null;
+
+  window.addEventListener(
+    'noir-auth-updated',
+    () => {
+      clearTimeout(authRefreshTimer);
+
+      authRefreshTimer = setTimeout(async () => {
+        const user = getUser();
+
+        renderAccount();
+
+        if (!user) {
+          profile = { ...DEFAULT_PROFILE };
+          avatarDisplayUrl = '';
+          coverDisplayUrl = '';
+          currentUserId = null;
+
+          render();
+
+          return;
+        }
+
+        if (currentUserId !== user.id || view.classList.contains('is-active')) {
+          await loadProfile();
+        } else {
+          render();
+        }
+      }, 100);
+    }
+  );
+
+  /* =========================================
+     INITIALIZATION
+  ========================================= */
+
+  document.querySelectorAll(
+    '[data-profile-placeholder]'
+  ).forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+
+      showMessage(
+        'Этот раздел появится в следующем обновлении NOIR PROFILE.'
+      );
+    });
+  });
+
+  render();
+
+  if (getUser()) {
+    loadProfile();
+  }
+
+})();
+</script>
+
+
 </body></html>
