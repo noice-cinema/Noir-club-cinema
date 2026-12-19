@@ -249,21 +249,6 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #080808 !important;
-  overscroll-behavior-y: none;
-}
-
-/* Чёрная заплатка, закрывающая системную полосу под Dynamic Island в iOS */
-html::after {
-  content: "";
-  position: fixed;
-  top: -120px;
-  left: 0;
-  right: 0;
-  height: calc(120px + env(safe-area-inset-top));
-  background: #080808;
-  z-index: 99999;
-  pointer-events: none;
 }
 
 body {
