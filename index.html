@@ -251,6 +251,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Чёрная заплатка, закрывающая системную полосу под Dynamic Island в iOS */
+html::after {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: 0;
+  right: 0;
+  height: calc(120px + env(safe-area-inset-top));
+  background: #080808;
+  z-index: 99999;
+  pointer-events: none;
+}
+
 body {
   min-height: 100vh;
   background: transparent;
@@ -280,15 +293,17 @@ button {
 ========================================= */
 
 .topbar {
-  height: 82px;
+  position: fixed;
+  top: 0;
+  left: 0;  
+  right: 0;
+  min-height: calc(82px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
   display: flex;
   align-items: center;
   gap: 34px;
-  position: sticky;
-  top: 0;
   z-index: 20;
-  background: rgba(8, 8, 8, 0);
-  backdrop-filter: blur(15px);
+  background: linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0.94) 75%, rgba(8, 8, 8, 0) 100%);
 }
 
 .topbar-inner {
