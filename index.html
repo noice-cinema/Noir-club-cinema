@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="theme-color" content="#080808" />
 <title>NOIR CLUB — Онлайн-кинотеатр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,32 +246,9 @@
   padding: 0;
 }
 
-html::after {
-  content: "";
-  position: fixed;
-  top: -120px;
-  left: 0;
-  right: 0;
-  height: calc(120px + env(safe-area-inset-top));
-  background: rgba(8, 8, 8, 0.85);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  z-index: 19; /* Было 25 — опустили ниже .topbar */
-  pointer-events: none;
-}
-
-/* Сама шапка поднимается на слой 20 (ПОВЕРХ заплатки) */
-.topbar {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  gap: 34px;
-  position: sticky;
-  top: env(safe-area-inset-top);
-  z-index: 20; /* Теперь выше чем html::after — логотип и аватар не размываются! */
-  background: rgba(8, 8, 8, 0.25);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+html {
+  scroll-behavior: smooth;
+  background-color: #080808;
 }
 
 body {
@@ -309,11 +285,10 @@ button {
   align-items: center;
   gap: 34px;
   position: sticky;
-  top: env(safe-area-inset-top); /* Начинается строго ниже островка! */
+  top: 0;
   z-index: 20;
-  background: rgba(8, 8, 8, 0.25);
+  background: rgba(8, 8, 8, 0);
   backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
 }
 
 .topbar-inner {
