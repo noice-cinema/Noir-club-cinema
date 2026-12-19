@@ -298,7 +298,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(8, 8, 8, 0.35);
+  /* Возвращаем полностью прозрачный верх без серого тумана */
+  background: rgba(8, 8, 8, 0);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
 }
@@ -1237,109 +1238,7 @@ main {
   }
 
 
-.mobile-nav {
-  position: fixed;
-  display: flex;
-  left: 15px;
-  right: 15px;
-  bottom: calc(12px + env(safe-area-inset-bottom));
-  height: 66px;
-  padding: 6px;
-  z-index: 30;
-  border-radius: 999px;
-  
-  /* Более прозрачное и контрастное стекло (видны цвета подложки) */
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(14, 14, 18, 0.42) 100%
-  );
-  backdrop-filter: blur(22px) saturate(190%) contrast(108%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%) contrast(108%);
-  
-  /* Двойной стеклянный контур + глубокая тень */
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.72),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
-    inset 0 -1.5px 2px rgba(255, 255, 255, 0.08),
-    inset 0 0 18px rgba(255, 255, 255, 0.04);
-    
-  align-items: center;
-  justify-content: space-between;
-  isolation: isolate;
-  touch-action: pan-y; /* Разрешаем вертикальный скролл страницы, но перехватываем горизонтальный свайп */
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Овальная стеклянная капля с эффектом линзы */
-/* Овальная стеклянная капля с пружинистой физикой */
-.nav-glass-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 0;
-  border-radius: 999px;
-  z-index: 2;
-  pointer-events: none;
-  
-  /* Прозрачное стекло с эффектом лупы */
-  background: radial-gradient(
-    110% 90% at 50% 10%,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.01) 55%,
-    rgba(255, 255, 255, 0.09) 100%
-  );
-  backdrop-filter: brightness(1.22) contrast(1.15) saturate(150%);
-  -webkit-backdrop-filter: brightness(1.22) contrast(1.15) saturate(150%);
-  
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.45),
-    inset 0 2px 2px rgba(255, 255, 255, 0.75),
-    inset 0 -2px 2px rgba(255, 255, 255, 0.45),
-    inset 3px 0 5px rgba(255, 70, 90, 0.55),
-    inset -3px 0 5px rgba(50, 160, 255, 0.6),
-    inset 0 4px 7px rgba(80, 255, 170, 0.4),
-    inset 0 -4px 7px rgba(180, 90, 255, 0.45);
-
-  /* Разделяем анимацию позиции и масштаба, чтобы при зажатии капля пружинила! */
-  scale: 1 1;
-  transition:
-    transform 0.48s cubic-bezier(0.24, 1.4, 0.45, 1),
-    width 0.42s cubic-bezier(0.24, 1.4, 0.45, 1),
-    scale 0.38s cubic-bezier(0.22, 1.75, 0.38, 1), /* Сильная пружина для раздувания */
-    box-shadow 0.25s ease;
-  will-change: transform, width, scale;
-}
-
-/* Состояние ЗАЖАТИЯ — капля раздувается и выходит за верхний/нижний край */
-.nav-glass-pill.is-pressed {
-  scale: 1.15 1.28; /* Выходит за рамки панели и пружинит */
-  
-  backdrop-filter: url(#liquid-lens-refraction) brightness(1.26) contrast(1.18) saturate(170%);
-  -webkit-backdrop-filter: brightness(1.26) contrast(1.18) saturate(170%);
-  
-  box-shadow:
-    0 16px 36px rgba(0, 0, 0, 0.68),
-    inset 0 2.5px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -2.5px 3px rgba(255, 255, 255, 0.65),
-    inset 5px 0 8px rgba(255, 65, 85, 0.8),
-    inset -5px 0 8px rgba(45, 155, 255, 0.85),
-    inset 0 6px 11px rgba(70, 255, 160, 0.6),
-    inset 0 -6px 11px rgba(175, 85, 255, 0.65);
-}
-
-/* Когда начали тянуть — отключаем задержку только для движения по X, но пружина scale остаётся! */
-.nav-glass-pill.is-dragging {
-  transition:
-    transform 0s linear,
-    scale 0.38s cubic-bezier(0.22, 1.75, 0.38, 1),
-    box-shadow 0.2s ease;
-}
-
-/* 1. Суженное по центру основание с воздухом по бокам */
+/* Нижняя мобильная навигация — Crystal Dark Liquid Glass */
 .mobile-nav {
   position: fixed;
   display: flex;
@@ -1353,37 +1252,94 @@ main {
   z-index: 30;
   border-radius: 999px;
   
-  /* Почти полностью прозрачный фон с лёгким градиентным переливом */
+  /* Тёмное прозрачное стекло без белёсого налёта */
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
-    rgba(255, 255, 255, 0.06) 100%
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(10, 10, 14, 0.38) 50%,
+    rgba(10, 10, 14, 0.55) 100%
   );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
   
-  /* Усиливаем насыщенность и яркость того, что просвечивает сквозь стекло */
-  backdrop-filter: blur(12px) saturate(210%) brightness(1.12);
-  -webkit-backdrop-filter: blur(12px) saturate(210%) brightness(1.12);
-  
-  /* Чёткая стеклянная кромка + объёмные внутренние блики */
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.55),
-    /* Яркий верхний блик преломления */
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-    /* Нижний отражённый блик */
-    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.22),
-    /* Лёгкий внутренний объём толстого стекла */
-    inset 0 0 16px rgba(255, 255, 255, 0.06);
+    0 20px 44px rgba(0, 0, 0, 0.75),
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
     
   align-items: center;
   justify-content: space-between;
+  isolation: isolate;
   overflow: visible;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 
+/* Овальная стеклянная капля с пружинистой физикой */
+.nav-glass-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 999px;
+  z-index: 2;
+  pointer-events: none;
+  
+  /* Прозрачное стекло с эффектом лупы */
+  background: radial-gradient(
+    110% 90% at 50% 10%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.01) 55%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  backdrop-filter: brightness(1.18) contrast(1.15) saturate(150%);
+  -webkit-backdrop-filter: brightness(1.18) contrast(1.15) saturate(150%);
+  
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    inset 0 2px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 2px rgba(255, 255, 255, 0.45),
+    inset 3px 0 5px rgba(255, 70, 90, 0.55),
+    inset -3px 0 5px rgba(50, 160, 255, 0.6),
+    inset 0 4px 7px rgba(80, 255, 170, 0.4),
+    inset 0 -4px 7px rgba(180, 90, 255, 0.45);
+
+  scale: 1 1;
+  transition:
+    transform 0.48s cubic-bezier(0.24, 1.4, 0.45, 1),
+    width 0.42s cubic-bezier(0.24, 1.4, 0.45, 1),
+    scale 0.38s cubic-bezier(0.22, 1.75, 0.38, 1),
+    box-shadow 0.25s ease;
+  will-change: transform, width, scale;
+}
+
+/* Состояние ЗАЖАТИЯ — капля раздувается и выходит за верхний/нижний край */
+.nav-glass-pill.is-pressed {
+  scale: 1.15 1.28;
+  
+  backdrop-filter: url(#liquid-lens-refraction) brightness(1.24) contrast(1.18) saturate(170%);
+  -webkit-backdrop-filter: brightness(1.24) contrast(1.18) saturate(170%);
+  
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.68),
+    inset 0 2.5px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2.5px 3px rgba(255, 255, 255, 0.65),
+    inset 5px 0 8px rgba(255, 65, 85, 0.8),
+    inset -5px 0 8px rgba(45, 155, 255, 0.85),
+    inset 0 6px 11px rgba(70, 255, 160, 0.6),
+    inset 0 -6px 11px rgba(175, 85, 255, 0.65);
+}
+
+/* Когда начали тянуть — отключаем задержку по X, пружина scale остаётся */
+.nav-glass-pill.is-dragging {
+  transition:
+    transform 0s linear,
+    scale 0.38s cubic-bezier(0.22, 1.75, 0.38, 1),
+    box-shadow 0.2s ease;
+}
 /* 2. Пункты меню (ваши компактные размеры) */
 .mobile-nav a {
   position: relative;
