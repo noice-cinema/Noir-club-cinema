@@ -249,9 +249,11 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #080808 !important;
+  overscroll-behavior-y: none;
 }
 
-/* Чёрная заплатка, закрывающая системную полосу под Dynamic Island в iOS */
+/* Закрываем ТОЛЬКО зону Dynamic Island чёрным/тёмным стеклом, чтобы iOS не рисовал белую полосу */
 html::after {
   content: "";
   position: fixed;
@@ -259,8 +261,10 @@ html::after {
   left: 0;
   right: 0;
   height: calc(120px + env(safe-area-inset-top));
-  background: #080808;
-  z-index: 99999;
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  z-index: 25;
   pointer-events: none;
 }
 
@@ -293,17 +297,16 @@ button {
 ========================================= */
 
 .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;  
-  right: 0;
-  min-height: calc(82px + env(safe-area-inset-top));
-  padding-top: env(safe-area-inset-top);
+  height: 82px;
   display: flex;
   align-items: center;
   gap: 34px;
+  position: sticky;
+  top: env(safe-area-inset-top); /* Начинается строго ниже островка! */
   z-index: 20;
-  background: linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0.94) 75%, rgba(8, 8, 8, 0) 100%);
+  background: rgba(8, 8, 8, 0.25);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
 
 .topbar-inner {
