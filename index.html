@@ -2,8 +2,21 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#080808" />
+
+<!-- Подключаем манифест веб-приложения -->
+<link rel="manifest" href="/manifest.json">
+
+<!-- 1. Заставляем сайт заходить под Dynamic Island -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<!-- 2. Включаем полноэкранный режим веб-приложения в Safari -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<!-- 3. Делаем статус-бар прозрачным поверх сайта -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- 4. Цвет подложки системы под ваш тёмный фон -->
+<meta name="theme-color" content="#080808">
 <title>NOIR CLUB — Онлайн-кинотеатр</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,15 +290,17 @@ button {
 ========================================= */
 
 .topbar {
-  height: 82px;
+  min-height: calc(82px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
   display: flex;
   align-items: center;
   gap: 34px;
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(8, 8, 8, 0);
+  background: rgba(8, 8, 8, 0.35);
   backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
 }
 
 .topbar-inner {
@@ -385,7 +400,6 @@ button {
 .nav a.active {
   color: #fff;
 }
-
 
 /* =========================================
    4. ПОИСК И ПРОФИЛЬ
