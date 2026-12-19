@@ -3,9 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 
-<!-- Подключаем манифест веб-приложения -->
-<link rel="manifest" href="/manifest.json">
-
 <!-- 1. Заставляем сайт заходить под Dynamic Island -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
@@ -13,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 
 <!-- 3. Делаем статус-бар строго чёрным (убирает серый туман iOS) -->
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <!-- 4. Цвет подложки системы под ваш тёмный фон -->
 <meta name="theme-color" content="#080808">
@@ -298,10 +295,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 20;
-  /* Возвращаем полностью прозрачный верх без серого тумана */
-  background: rgba(8, 8, 8, 0);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
+  background: linear-gradient(180deg, #080808 0%, rgba(8, 8, 8, 0.94) 75%, rgba(8, 8, 8, 0) 100%);
 }
 
 .topbar-inner {
