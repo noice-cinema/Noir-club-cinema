@@ -2237,25 +2237,56 @@ main {
    35. NOIR PLAYER — ОСНОВНОЕ ОКНО
 ========================================= */
 
+@keyframes playerPlasmaLite {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+}
+
 .player-backdrop {
   position: fixed;
   inset: 0;
   z-index: 99999;
+  isolation: isolate;
+  overflow-y: auto;
 
   display: none;
   align-items: flex-start;
   justify-content: center;
-
   padding: 30px 16px;
-  overflow-y: auto;
 
-  background: rgba(0, 0, 0, .92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-
+  background: #050609;
   opacity: 0;
   visibility: hidden;
   transition: opacity .25s ease, visibility .25s ease;
+}
+
+.player-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 65% 55% at 72% 25%, rgba(32, 82, 184, 0.34), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 30% 80%, rgba(18, 44, 122, 0.38), transparent 72%),
+    radial-gradient(circle at 50% 50%, rgba(5, 6, 10, 0.15), rgba(3, 4, 7, 0.9) 85%);
+  transform: translateZ(0);
+}
+
+.player-backdrop.open::before {
+  animation: playerPlasmaLite 12s ease-in-out infinite;
+}
+
+/* Убираем ::after и .player-pulse-layer с анимацией, чтобы не множить overdraw */
+.player-backdrop::after,
+.player-backdrop.open .player-pulse-layer {
+  display: none;
 }
 
 .player-backdrop.open {
@@ -2264,25 +2295,34 @@ main {
   visibility: visible;
 }
 
+/* Пауза фоновых анимаций страницы, пока открыт плеер */
+body.player-open .ambient-bg .bg-layer,
+body.player-open .hero::after,
+body.player-open .logo,
+body.player-open .poster::before {
+  animation-play-state: paused !important;
+}
+
 .player-shell {
   position: relative;
   width: min(100%, 1050px);
   min-height: 200px;
-
   margin: auto;
   padding: 25px;
-
   background: #0b0b0b;
-  border: 1px solid rgba(255,255,255,.12);
+  border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 22px;
-
   color: #fff;
-  box-shadow: 0 25px 100px rgba(0,0,0,.8);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .75);
 }
 
 @media (max-width: 700px) {
   .player-backdrop {
     padding: 12px 0;
+  }
+
+  .player-backdrop.open::before {
+    animation: none; /* На мобильных с iframe лучше статичный градиент */
   }
 
   .player-shell {
@@ -2730,6 +2770,20 @@ main {
   }
 }
 
+.player-backdrop::before,
+.player-backdrop::after,
+.player-pulse-layer {
+  pointer-events: none !important;
+}
+
+.player-shell,
+.player-top,
+.player-back {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+}
+
 /* =========================================
    NOIR CLUB — AUTH MODAL FIX
 ========================================= */
@@ -2899,6 +2953,208 @@ main {
     width: calc(100% - 20px);
   }
 }
+
+
+
+/* Кино-режим (Focus / Свет выключен) */
+.player-backdrop {
+  --dim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.player-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-focus-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #ddd;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.player-focus-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* 1. Глубокое затемнение фона без лишнего градиентного слоя */
+.player-backdrop.open {
+  transition: background-color 0.45s var(--dim-ease);
+}
+
+.player-backdrop.is-focus {
+  background-color: #010102;
+}
+
+.player-backdrop::before {
+  transition: opacity 0.45s var(--dim-ease);
+}
+
+.player-backdrop.is-focus::before {
+  opacity: 0.04 !important;
+}
+
+.player-backdrop::after {
+  display: none !important;
+  animation: none !important;
+}
+
+.player-backdrop.open .player-shell {
+  z-index: 5;
+  transition:
+    background-color 0.45s var(--dim-ease),
+    border-color 0.45s var(--dim-ease),
+    box-shadow 0.5s var(--dim-ease);
+}
+
+.player-backdrop.is-focus .player-shell {
+  background-color: #020203;
+  border-color: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.96);
+}
+
+.player-backdrop.open .player-top,
+.player-backdrop.open .player-heading,
+.player-backdrop.open .player-disclaimer {
+  transition: opacity 0.35s var(--dim-ease), border-color 0.35s var(--dim-ease);
+}
+
+.player-backdrop.is-focus .player-top {
+  border-bottom-color: rgba(255, 255, 255, 0.02);
+  opacity: 0.22;
+}
+
+.player-backdrop.is-focus .player-top:hover {
+  opacity: 0.95;
+}
+
+.player-backdrop.is-focus .player-back {
+  opacity: 0.5;
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.player-backdrop.is-focus .player-heading,
+.player-backdrop.is-focus .player-disclaimer {
+  opacity: 0.08;
+}
+
+.player-backdrop.is-focus .player-heading:hover,
+.player-backdrop.is-focus .player-disclaimer:hover {
+  opacity: 0.9;
+}
+
+.player-backdrop.is-focus .player-focus-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #080808;
+  border-color: #fff;
+  opacity: 0.85;
+}
+
+/* 2. Лёгкое статичное свечение по краям экрана (без анимации и blur поверх iframe) */
+.player-screen {
+  --player-glow: rgba(49, 177, 145, 0.24);
+  --player-plasma-a: rgba(62, 22, 172, 0.24);
+  --player-plasma-b: rgba(32, 82, 184, 0.22);
+  position: relative;
+  overflow: visible;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.78),
+    0 0 22px var(--player-glow);
+  transition: border-color 0.4s var(--dim-ease), box-shadow 0.4s var(--dim-ease);
+}
+
+.player-screen::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: 0;
+  border-radius: 24px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 36% at 50% 0%, var(--player-plasma-a), transparent 75%),
+    radial-gradient(ellipse 65% 36% at 50% 100%, var(--player-glow), transparent 75%),
+    radial-gradient(ellipse 36% 65% at 0% 50%, var(--player-plasma-b), transparent 75%),
+    radial-gradient(ellipse 36% 65% at 100% 50%, rgba(154, 48, 204, 0.18), transparent 75%);
+  opacity: 0.2;
+  transition: opacity 0.45s var(--dim-ease);
+}
+
+.player-backdrop.is-focus .player-screen {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.96),
+    0 0 28px var(--player-glow);
+}
+
+.player-backdrop.is-focus .player-screen::before {
+  opacity: 0.36;
+}
+
+/* Быстрый возврат света при выключении is-focus */
+.player-backdrop.open:not(.is-focus) .player-shell,
+.player-backdrop.open:not(.is-focus) .player-top,
+.player-backdrop.open:not(.is-focus) .player-heading,
+.player-backdrop.open:not(.is-focus) .player-disclaimer {
+  transition-duration: 0.25s;
+}
+
+/* На закрытом окне — без переходов */
+.player-backdrop:not(.open),
+.player-backdrop:not(.open) .player-screen::before {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Шиммер-прелоадер, пока грузится iframe */
+.noir-player-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(
+    115deg,
+    rgba(10, 10, 14, 0.96) 20%,
+    rgba(28, 32, 48, 0.92) 50%,
+    rgba(10, 10, 14, 0.96) 80%
+  );
+  background-size: 240% 100%;
+  animation: posterShimmerFlow 2s ease-in-out infinite;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.noir-player-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.noir-player-loader span {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 700px) {
+  .player-focus-btn {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+}
+
 /* =========================================
    ЗАГРУЗКА САЙТА — NOIR CLUB SPLASH
 ========================================= */
@@ -3460,14 +3716,17 @@ main {
 <div class="modal-backdrop" id="movieModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 id="detailTitle">Фильм</h3><button class="api-btn" id="closeMovieModal">✕</button></div><div class="detail-layout"><img class="detail-poster" id="detailPoster" alt="Постер фильма"><div><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="modal-actions"><button class="btn primary" id="detailWatch">▶ Найти на Кинопоиске</button></div></div></div><p class="api-note" id="kpMatchStatus">ID Кинопоиска будет определён автоматически при нажатии «Смотреть».</p><p class="api-note">Информация и изображения предоставлены TMDB.</p></div></div>
 
 <div class="player-backdrop" id="playerModal" aria-hidden="true">
+  <div class="player-pulse-layer" aria-hidden="true"></div>
   <div class="player-shell">
     <div class="player-top">
-      <button class="player-back" id="playerBack">← Назад к фильму</button>
-      <div class="player-brand">NOIR<span>CINEMA</span></div>
-    </div>
-    <div class="player-heading">
-      <h2 id="playerTitle">Просмотр фильма</h2>
-    </div>
+  <button class="player-back" id="playerBack">← Назад к фильму</button>
+  <div class="player-top-actions">
+    <button type="button" class="player-focus-btn" id="playerFocusBtn" title="Кино-режим">☾ Свет</button>
+  </div>
+</div>
+<div class="player-heading">
+  <h2 id="playerTitle">Просмотр фильма</h2>
+</div>
 
     <div class="player-disclaimer" id="noirDisclaimer">
       <button type="button" class="player-disclaimer-toggle" id="toggleDisclaimer" aria-label="Свернуть дисклеймер" title="Свернуть / развернуть">
@@ -4120,95 +4379,122 @@ async function consumeView(kind){
 }
 
 
-async function closePlayer(){
-  if(document.fullscreenElement){
-    try{
-      await document.exitFullscreen();
-    }catch(_){}
+function closePlayer() {
+  const screen = $('playerScreen');
+  const focusBtn = $('playerFocusBtn');
+
+  if (playerLoadController) {
+    playerLoadController.abort();
+    playerLoadController = null;
   }
 
-  playerModal.classList.remove('open');
-  playerModal.setAttribute('aria-hidden','true');
+  // Сначала гасим окно и паузу фоновых анимаций
+  playerModal.classList.remove('open', 'is-focus');
+  playerModal.setAttribute('aria-hidden', 'true');
+  playerModal.style.display = '';
+  document.body.classList.remove('player-open');
+  if (focusBtn) focusBtn.textContent = '☾ Свет';
 
-  playerPendingKind=null;
-  playerSourceLoaded=false;
-  playerConsumed=false;
-  playerConfirmationBusy=false;
+  if (document.fullscreenElement) {
+    try {
+      document.exitFullscreen().catch(() => {});
+    } catch (_) {}
+  }
 
-  $('confirmPlayerStarted').disabled=true;
-  $('playerConfirmStatus').textContent='';
+  playerPendingKind = null;
+  playerSourceLoaded = false;
+  playerConsumed = false;
+  playerConfirmationBusy = false;
 
-  $('playerScreen').innerHTML=
-    '<div class="player-empty">'+
-      '<div class="play-symbol">▷</div>'+
-      '<h3>Источник ещё не подключён</h3>'+
-      '<p>После определения ID откроется страница фильма на r.vtop.to.</p>'+
-    '</div>';
+  $('confirmPlayerStarted').disabled = true;
+  $('playerConfirmStatus').textContent = '';
+
+  if (screen) {
+    const iframe = screen.querySelector('iframe');
+    if (iframe) {
+      iframe.onload = null;
+      iframe.remove();
+    }
+
+    screen.innerHTML =
+      '<div class="player-empty">' +
+        '<div class="play-symbol">▷</div>' +
+        '<h3>Источник ещё не подключён</h3>' +
+        '<p>После определения ID откроется страница фильма на r.vtop.to.</p>' +
+      '</div>';
+  }
 }
 
-function loadPlayerFrame(){
-  const raw=$('playerUrl').value.trim();
-  const error=$('playerError');
+function loadPlayerFrame() {
+  const raw = $('playerUrl').value.trim();
+  const error = $('playerError');
 
-  error.textContent='';
-  playerSourceLoaded=false;
+  if (playerLoadController) {
+    playerLoadController.abort();
+  }
+  playerLoadController = new AbortController();
+  const { signal } = playerLoadController;
 
-  $('confirmPlayerStarted').disabled=true;
-  $('playerConfirmStatus').textContent='Загружаем источник…';
+  error.textContent = '';
+  playerSourceLoaded = false;
+
+  $('confirmPlayerStarted').disabled = true;
+  $('playerConfirmStatus').textContent = 'Загружаем источник…';
 
   let url;
-
-  try{
-    url=new URL(raw);
-  }catch(_){
-    error.textContent='Введи корректную ссылку.';
+  try {
+    url = new URL(raw);
+  } catch (_) {
+    error.textContent = 'Введи корректную ссылку.';
     return;
   }
 
-  if(url.protocol!=='https:'){
-    error.textContent='Для безопасности поддерживаются только HTTPS-ссылки.';
+  if (url.protocol !== 'https:') {
+    error.textContent = 'Для безопасности поддерживаются только HTTPS-ссылки.';
     return;
   }
 
-  const wrapper=document.createElement('div');
-  wrapper.className='noir-video-wrapper';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'noir-video-wrapper';
 
-  const frame=document.createElement('iframe');
+  const frame = document.createElement('iframe');
+  frame.src = url.href;
+  frame.title = 'Плеер: ' + activeMovieTitle;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
 
-  frame.src=url.href;
-  frame.title='Плеер: '+activeMovieTitle;
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
+  const fullscreenBtn = document.createElement('button');
+  fullscreenBtn.type = 'button';
+  fullscreenBtn.className = 'noir-fullscreen-btn';
+  fullscreenBtn.textContent = '⛶';
+  fullscreenBtn.title = 'На весь экран';
 
-  const fullscreenBtn=document.createElement('button');
-  fullscreenBtn.type='button';
-  fullscreenBtn.className='noir-fullscreen-btn';
-  fullscreenBtn.textContent='⛶';
-  fullscreenBtn.title='На весь экран';
-
-  fullscreenBtn.addEventListener('click',async()=>{
-    try{
-      if(document.fullscreenElement){
+  fullscreenBtn.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) {
         await document.exitFullscreen();
-      }else{
+      } else {
         await wrapper.requestFullscreen();
       }
-    }catch(e){
-      error.textContent='Не удалось включить полный экран.';
+    } catch (_) {
+      error.textContent = 'Не удалось включить полный экран.';
     }
-  });
+  }, { signal });
 
-  wrapper.append(frame,fullscreenBtn);
+  wrapper.append(frame, fullscreenBtn);
 
-  frame.addEventListener('load',()=>{
-    playerSourceLoaded=true;
-    $('confirmPlayerStarted').disabled=false;
-    $('playerConfirmStatus').textContent='Источник загружен. Если фильм действительно запустился, подтверди просмотр.';
-  });
+  frame.addEventListener('load', () => {
+    if (signal.aborted) return;
+    playerSourceLoaded = true;
+    $('confirmPlayerStarted').disabled = false;
+    $('playerConfirmStatus').textContent =
+      'Источник загружен. Если фильм действительно запустился, подтверди просмотр.';
+  }, { once: true, signal });
 
   $('playerScreen').replaceChildren(wrapper);
 }
+let playerLoadController = null;
 
 async function openPlayer() {
   if (!sb || !sbUser) {
@@ -5059,6 +5345,7 @@ $('accessRefresh')?.addEventListener('click',async()=>{
 startApp();
 </script>
 
+
 <footer class="site-footer">
   <div class="site-footer-line"></div>
 
@@ -5690,6 +5977,85 @@ if (disclaimerBox && toggleBtn) {
 })();
 </script>
 
+<script>
+(function forceFixPlayerClose() {
+  const modal = document.getElementById('playerModal');
+  const backBtn = document.getElementById('playerBack');
+  const screen = document.getElementById('playerScreen');
+
+  if (!modal) return;
+
+  function hardClose() {
+  if (typeof playerLoadController !== 'undefined' && playerLoadController) {
+    try { playerLoadController.abort(); } catch (_) {}
+    playerLoadController = null;
+  }
+
+  if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+
+  if (screen) {
+    const iframe = screen.querySelector('iframe');
+    if (iframe) {
+      iframe.onload = null;
+      iframe.src = 'about:blank';
+      iframe.remove();
+    }
+  }
+
+  modal.classList.remove('is-focus', 'open');
+  modal.setAttribute('aria-hidden', 'true');
+  modal.style.display = 'none';
+  document.body.classList.remove('player-open');
+
+  const focusBtn = document.getElementById('playerFocusBtn');
+  if (focusBtn) {
+    focusBtn.textContent = '☾ Свет';
+    focusBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  if (screen) {
+    screen.innerHTML =
+      '<div class="player-empty">' +
+        '<div class="play-symbol">▷</div>' +
+        '<h3>Источник ещё не подключён</h3>' +
+        '<p>После определения ID откроется страница фильма на r.vtop.to.</p>' +
+      '</div>';
+  }
+
+  requestAnimationFrame(() => {
+    modal.style.display = '';
+  });
+}
+
+  // Делегирование клика — сработает, даже если кнопку перерисовали
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#playerBack')) {
+      e.preventDefault();
+      e.stopPropagation();
+      hardClose();
+    }
+    // Закрытие по клику на пустой тёмный фон вокруг окна плеера
+    if (e.target === modal) {
+      hardClose();
+    }
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open') && !document.fullscreenElement) {
+      hardClose();
+    }
+  }, true);
+
+  // На всякий случай пробрасываем кнопку
+  if (backBtn) {
+    backBtn.style.position = 'relative';
+    backBtn.style.zIndex = '10';
+    backBtn.style.pointerEvents = 'auto';
+  }
+})();
+</script>
 
 <script>
 /* =========================================
@@ -6929,6 +7295,105 @@ if (disclaimerBox && toggleBtn) {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) hideChangelog();
   });
+})();
+</script>
+<script>
+(function enhanceNoirPlayer() {
+  const modal = document.getElementById('playerModal');
+  const screen = document.getElementById('playerScreen');
+  const focusBtn = document.getElementById('playerFocusBtn');
+  const disclaimer = document.getElementById('noirDisclaimer');
+  const toggleBtn = document.getElementById('toggleDisclaimer');
+  const titleEl = document.getElementById('playerTitle');
+
+  if (!modal || !screen) return;
+
+  function syncFocusButton() {
+    if (!focusBtn) return;
+    const active = modal.classList.contains('is-focus');
+    focusBtn.textContent = active ? '☀ Свет' : '☾ Свет';
+    focusBtn.setAttribute('aria-pressed', String(active));
+  }
+
+  // 1. Запоминаем свёрнутый дисклеймер (+ автосворачивание на телефонах)
+  const DISC_KEY = 'noir_disclaimer_collapsed';
+  if (disclaimer) {
+    const saved = localStorage.getItem(DISC_KEY);
+    if (saved === '1' || (saved === null && window.innerWidth <= 700)) {
+      disclaimer.classList.add('is-collapsed');
+    }
+    toggleBtn?.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        localStorage.setItem(DISC_KEY, disclaimer.classList.contains('is-collapsed') ? '1' : '0');
+      });
+    });
+  }
+
+  // 2. Кино-режим (приглушаем свет)
+  focusBtn?.addEventListener('click', () => {
+    modal.classList.toggle('is-focus');
+    syncFocusButton();
+  });
+
+  // 3. Адаптивный цвет подсветки от постера + заголовок + прелоадер iframe
+  function syncPlayerMeta() {
+    if (typeof activeMovie !== 'undefined' && activeMovie) {
+      const name = activeMovie.title || activeMovie.name || 'Просмотр фильма';
+      if (titleEl) titleEl.textContent = name;
+
+      const detailImg = document.getElementById('detailPoster');
+      if (detailImg && detailImg.complete && detailImg.naturalWidth > 0) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 16;
+          c.height = 16;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(detailImg, 0, 0, 16, 16);
+          const data = ctx.getImageData(0, 0, 16, 16).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] < 100) continue;
+            r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+          }
+          if (n) {
+            screen.style.setProperty(
+              '--player-glow',
+              `rgba(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)}, 0.42)`
+            );
+          }
+        } catch (_) {}
+      }
+    }
+  }
+
+  function attachLoader(wrapper) {
+    const iframe = wrapper?.querySelector('iframe');
+    if (!iframe || wrapper.querySelector('.noir-player-loader')) return;
+
+    const loader = document.createElement('div');
+    loader.className = 'noir-player-loader';
+    loader.innerHTML = '<span>ЗАГРУЖАЕМ ПЛЕЕР…</span>';
+    wrapper.appendChild(loader);
+
+    const hide = () => loader.classList.add('is-hidden');
+    iframe.addEventListener('load', hide, { once: true });
+    setTimeout(hide, 8000);
+  }
+
+  const mo = new MutationObserver(() => {
+  if (modal.classList.contains('open')) {
+    syncPlayerMeta();
+    const wrapper = screen.querySelector('.noir-video-wrapper');
+    if (wrapper) attachLoader(wrapper);
+  } else if (modal.classList.contains('is-focus')) {
+    modal.classList.remove('is-focus');
+    syncFocusButton();
+  }
+});
+
+  mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
+  mo.observe(screen, { childList: true });
+  syncFocusButton();
 })();
 </script>
 </body></html>
