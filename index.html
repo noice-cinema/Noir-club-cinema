@@ -18,6 +18,294 @@
   display: none !important;
 }
 
+
+
+
+
+
+
+
+/* НОВОГОДНИЙ ВАЙБИКС */
+/* Новогодняя гирлянда в шапке */
+.topbar { position: relative; }
+.holiday-garland {
+  position: absolute; left: 0; right: 0; bottom: -10px;
+  height: 22px; pointer-events: none; z-index: 3; overflow: hidden;
+}
+.holiday-garland::before {
+  content: ""; position: absolute; left: -4%; right: -4%; top: 2px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 50%, transparent);
+}
+.holiday-garland-track {
+  width: 100%; height: 100%; display: flex; justify-content: space-evenly; padding: 0 12px;
+}
+.garland-bulb {
+  --c: #7ae8cd; --g: rgba(49,177,145,.85);
+  position: relative; width: 8px; height: 12px; margin-top: 2px;
+  border-radius: 35% 35% 55% 55%; background: var(--c);
+  box-shadow: 0 0 8px var(--g), 0 0 16px var(--g);
+  transform-origin: 50% -2px; animation: garlandGlow 3.2s ease-in-out infinite;
+}
+.garland-bulb::before {
+  content: ""; position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
+  width: 5px; height: 3px; background: #2b2d34; border-radius: 2px 2px 0 0;
+}
+.garland-bulb:nth-child(even) { margin-top: 6px; }
+.garland-bulb:nth-child(5n+2) { --c: #ffe28a; --g: rgba(255,211,106,.85); }
+.garland-bulb:nth-child(5n+3) { --c: #ff7b93; --g: rgba(255,92,119,.82); }
+.garland-bulb:nth-child(5n+4) { --c: #8cc5ff; --g: rgba(66,153,255,.85); }
+.garland-bulb:nth-child(5n)   { --c: #c99cff; --g: rgba(154,48,204,.85); }
+@keyframes garlandGlow {
+  0%, 100% { opacity: .45; transform: rotate(-2deg) scale(.94); }
+  50% { opacity: 1; transform: rotate(2deg) scale(1.06); }
+}
+body.player-open .holiday-garland,
+#noirProfileView.is-active ~ .holiday-garland { display: none; }
+
+/* Адаптив жанров */
+@media (max-width: 1100px) {
+  .chips {
+    gap: 8px; padding: 4px 18px 8px 2px; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  }
+  .chip { scroll-snap-align: start; }
+}
+@media (max-width: 700px) {
+  .holiday-garland { bottom: -9px; height: 18px; }
+  .garland-bulb { width: 7px; height: 10px; }
+  #genres .section-head { gap: 10px; margin-bottom: 12px; }
+  .chips { gap: 7px; padding-right: 24px; }
+  .chip { padding: 8px 12px; font-size: 11px; }
+}
+
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+body.player-open .snow-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas {
+    display: none;
+  }
+}
+
+.player-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.45;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* В кино-режиме (is-focus) снег мягко гаснет, чтобы не отвлекать */
+.player-backdrop.is-focus .player-snow-canvas {
+  opacity: 0.08;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-snow-canvas {
+    display: none;
+  }
+}
+
+.player-shell {
+  position: relative;
+}
+
+.holiday-garland--player {
+  position: relative;
+  bottom: auto;
+  margin: -22px -25px 14px;
+  height: 20px;
+  opacity: 0.85;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* В кино-режиме приглушаем гирлянду в плеере, чтобы не отвлекала */
+.player-backdrop.is-focus .holiday-garland--player {
+  opacity: 0.14;
+}
+
+@media (max-width: 700px) {
+  .holiday-garland--player {
+    margin: -14px -15px 12px;
+    height: 17px;
+  }
+}
+.noir-santa-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+
+.noir-santa-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(122, 232, 205, 0.14), rgba(62, 22, 172, 0.08) 60%, transparent 72%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 28px rgba(49, 177, 145, 0.22),
+    inset 0 0 22px rgba(255, 226, 138, 0.12);
+}
+
+.noir-santa-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 226, 138, 0.35);
+  animation: noirSantaRingSpin 18s linear infinite;
+}
+
+.noir-santa-svg {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  animation: noirSantaFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes noirSantaFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-6px) rotate(2deg); }
+}
+
+@keyframes noirSantaRingSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* КОНЕЦ ВАЙБА */
+
+.noir-why-tag {
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #7ae8cd;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(49, 177, 145, 0.32);
+  background: rgba(49, 177, 145, 0.08);
+}
+
+.noir-why-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 14px;
+}
+
+.noir-why-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(16px);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.noir-why-card::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 80% 15%,
+    rgba(62, 22, 172, 0.38),
+    rgba(49, 177, 145, 0.16) 45%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.noir-why-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.noir-why-card:hover::before {
+  opacity: 1;
+}
+
+.noir-why-card--lead {
+  background:
+    radial-gradient(circle at 92% 0%, rgba(32, 82, 184, 0.24), transparent 55%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02));
+}
+
+.noir-why-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.noir-why-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.noir-why-glyph {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 16px;
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.noir-why-card strong {
+  display: block;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.noir-why-card p {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #a4a4b0;
+}
+
+@media (max-width: 900px) {
+  .noir-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 /* Оверлей на весь экран с центрированием по середине */
 .noir-changelog-overlay {
   position: fixed;
@@ -3156,7 +3444,7 @@ body.player-open .poster::before {
 }
 
 /* =========================================
-   ЗАГРУЗКА САЙТА — NOIR CLUB SPLASH
+   ЗАГРУЗКА САЙТА — NOIR CLUB HOLIDAY SPLASH
 ========================================= */
 
 .noir-preloader {
@@ -3166,17 +3454,19 @@ body.player-open .poster::before {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 50% 45%, rgba(34, 34, 34, 0.336), transparent 55%),
-    radial-gradient(circle at 55% 55%, rgba(32, 82, 184, 0.12), transparent 60%),
-    #060607;
+    radial-gradient(circle at 50% 42%, rgba(49, 177, 145, 0.18), transparent 54%),
+    radial-gradient(circle at 25% 75%, rgba(255, 123, 147, 0.13), transparent 58%),
+    radial-gradient(circle at 75% 30%, rgba(62, 22, 172, 0.22), transparent 60%),
+    #060608;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition:
-    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.65s ease,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.7s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -3193,8 +3483,19 @@ body.player-open .poster::before {
 
 .noir-preloader-inner {
   position: relative;
+  z-index: 2;
   text-align: center;
   padding: 20px 28px;
+}
+
+.noir-preloader-holiday-tag {
+  margin-bottom: 10px;
+  font-family: "Tiny5 Duo", sans-serif;
+  font-size: clamp(10px, 1.8vw, 12px);
+  letter-spacing: 3px;
+  color: #ffe28a;
+  text-shadow: 0 0 14px rgba(255, 211, 106, 0.45);
+  animation: noirHolidayFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .noir-preloader-brand {
@@ -3207,53 +3508,38 @@ body.player-open .poster::before {
   letter-spacing: clamp(5px, 1.3vw, 14px);
   background: linear-gradient(
     110deg,
-    rgba(124, 124, 124, 0.548) 0%,
-    rgba(117, 113, 113, 0.28) 35%,
-    #ffffff 50%,
-    rgba(255, 255, 255, 0.28) 65%,
-    rgba(255, 255, 255, 0.28) 100%
+    #7ae8cd 0%,
+    #ffffff 35%,
+    #ffe28a 50%,
+    #ff7b93 72%,
+    #8cc5ff 100%
   );
   background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.96);
   animation:
-    noirSplashIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    noirSplashSweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    noirHolidayBrandIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both,
+    noirHolidaySweep 3.2s ease-in-out infinite alternate;
 }
 
 .noir-preloader-brand::after {
-  content: "✦";
+  content: "❄";
   position: absolute;
-  top: -8px;
-  right: -12px;
+  top: -10px;
+  right: -14px;
   font-family: sans-serif;
   font-size: clamp(16px, 2.6vw, 26px);
   line-height: 1;
-  color: #ffffff;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
-  opacity: 0;
-  transform: scale(0.2) rotate(-35deg);
-  animation: noirSplashStar 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-}
-
-.noir-preloader-sub {
-  margin-top: 12px;
-  font-family: "Tiny5 Duo", sans-serif;
-  font-size: clamp(11px, 1.6vw, 14px);
-  letter-spacing: 6px;
-  color: rgba(255, 255, 255, 0.62);
-  opacity: 0;
-  transform: translate3d(0, 8px, 0);
-  animation: noirSplashSubIn 0.65s ease 0.25s forwards;
+  color: #ffe28a;
+  text-shadow: 0 0 14px rgba(255, 226, 138, 0.9);
+  animation: noirHolidayFlakeSpin 2.8s ease-in-out infinite;
 }
 
 .noir-preloader-bar {
-  width: min(170px, 42vw);
-  height: 2px;
+  width: min(190px, 46vw);
+  height: 3px;
   margin: 18px auto 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
@@ -3265,65 +3551,77 @@ body.player-open .poster::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #ffffff, #eeeeee, #ffffff, #000000);
-  transform: translate3d(-100%, 0, 0);
-  animation: noirSplashBar 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  background: linear-gradient(90deg, #7ae8cd, #ffe28a, #ff7b93, #8cc5ff, #c99cff);
+  box-shadow: 0 0 12px rgba(122, 232, 205, 0.65);
+  animation: noirHolidayBarGlide 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
-@keyframes noirSplashIn {
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+.noir-preloader-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
-@keyframes noirSplashSweep {
-  0% {
-    background-position: 120% center;
-  }
-  100% {
-    background-position: -120% center;
-  }
+.noir-preloader-snow span {
+  position: absolute;
+  top: -12%;
+  color: rgba(255, 255, 255, 0.72);
+  animation: noirPreloaderSnow 4.2s linear infinite;
 }
 
-@keyframes noirSplashStar {
-  0% {
-    opacity: 0;
-    transform: scale(0.2) rotate(-35deg);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1.2) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.35) rotate(30deg);
-  }
+.noir-preloader-snow span:nth-child(1)  { left: 8%;  animation-delay: 0s;    font-size: 13px; }
+.noir-preloader-snow span:nth-child(2)  { left: 18%; animation-delay: 0.7s;  color: #ffe28a; font-size: 10px; }
+.noir-preloader-snow span:nth-child(3)  { left: 29%; animation-delay: 1.4s;  font-size: 16px; }
+.noir-preloader-snow span:nth-child(4)  { left: 41%; animation-delay: 0.3s;  font-size: 20px; }
+.noir-preloader-snow span:nth-child(5)  { left: 53%; animation-delay: 1.9s;  font-size: 12px; }
+.noir-preloader-snow span:nth-child(6)  { left: 64%; animation-delay: 0.9s;  color: #7ae8cd; font-size: 11px; }
+.noir-preloader-snow span:nth-child(7)  { left: 73%; animation-delay: 1.2s;  font-size: 18px; }
+.noir-preloader-snow span:nth-child(8)  { left: 82%; animation-delay: 0.4s;  font-size: 15px; }
+.noir-preloader-snow span:nth-child(9)  { left: 90%; animation-delay: 1.6s;  color: #ff7b93; font-size: 10px; }
+.noir-preloader-snow span:nth-child(10) { left: 95%; animation-delay: 2.1s;  font-size: 13px; }
+
+@keyframes noirHolidayFadeIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes noirSplashSubIn {
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes noirHolidayBrandIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-@keyframes noirSplashBar {
-  0% {
-    transform: translate3d(-100%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes noirHolidaySweep {
+  0%   { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+@keyframes noirHolidayFlakeSpin {
+  0%, 100% { transform: scale(0.85) rotate(-15deg); opacity: 0.65; }
+  50%      { transform: scale(1.15) rotate(25deg); opacity: 1; }
+}
+
+@keyframes noirHolidayBarGlide {
+  0%   { transform: translate3d(-65%, 0, 0); }
+  100% { transform: translate3d(20%, 0, 0); }
+}
+
+@keyframes noirPreloaderSnow {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.85; }
+  100% { transform: translate3d(18px, 118vh, 0) rotate(180deg); opacity: 0.2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .noir-preloader,
+  .noir-preloader-holiday-tag,
   .noir-preloader-brand,
   .noir-preloader-brand::after,
-  .noir-preloader-sub,
-  .noir-preloader-bar::after {
+  .noir-preloader-bar::after,
+  .noir-preloader-snow span {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
     transition: opacity 0.25s ease !important;
   }
 }
@@ -3538,13 +3836,19 @@ body.player-open .poster::before {
   <div class="ambient-bg" aria-hidden="true">
   <div class="bg-layer bg-layer--slow"></div>
   <div class="bg-layer bg-layer--interactive"></div>
+
+  <canvas class="snow-canvas" id="noirSnowCanvas" aria-hidden="true"></canvas>
+
 </div>
 <header class="topbar"><div class="topbar-inner">
   <a class="logo" href="#home" style="text-decoration:none">NOIR<small>CLUB</small></a>
   <nav class="nav"><a class="active" href="#home">Главная</a><a href="#popular">Фильмы</a><a href="#series">Сериалы</a><a href="#genres">Жанры</a></nav>
   <label class="search"><input id="desktopSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
   <button class="profile" id="accountButton" aria-label="Аккаунт">В</button>
-</div></header>
+</div>
+<div class="holiday-garland" aria-hidden="true">
+    <div class="holiday-garland-track" id="holidayGarlandTrack"></div>
+  </div></header>
 <main class="shell" id="home">
   <label class="mobile-search"><input id="mobileSearch" placeholder="Найти фильм или сериал..." /><span>⌕</span></label>
   <div class="api-tools"><span class="api-status"><i class="api-dot" id="apiDot"></i><span id="apiStatus">Каталог не подключён</span></span></div>
@@ -3590,7 +3894,41 @@ body.player-open .poster::before {
   </section>
   <section class="section" id="genres"><div class="section-head"><h2>Выбери настроение</h2><a href="#popular">Все жанры</a></div><div class="chips" id="genreChips"><button class="chip active" data-filter="all">Все</button><button class="chip" data-filter="28">Боевик</button><button class="chip" data-filter="12">Приключения</button><button class="chip" data-filter="16">Мультфильмы</button><button class="chip" data-filter="35">Комедия</button><button class="chip" data-filter="18">Драма</button><button class="chip" data-filter="878">Фантастика</button><button class="chip" data-filter="53">Триллер</button></div></section>
   <section class="section" id="popular"><div class="section-head"><h2>Популярное сейчас</h2><a href="#popular">Смотреть все</a></div><div class="movie-grid" id="movieGrid"><div class="loading-state">Идет загрузка.. Если возникла ошибка, проверьте подключение</div></div><div style="display:flex;justify-content:center;margin-top:24px"><button class="btn" id="loadMore" style="display:none">Загрузить ещё фильмы</button></div><p id="emptyState" style="display:none;color:#888;font-size:13px;padding:25px 0">Ничего не найдено. Попробуй другое название.</p></section>
-  <section class="section" id="series"><div class="section-head"><h2>Почему NOIR</h2></div><div class="feature-strip"><div class="feature"><div class="symbol">◈</div><strong>Всё в одном месте</strong><p>Удобный каталог фильмов и сериалов с быстрым поиском.</p></div><div class="feature"><div class="symbol">⌕</div><strong>Легко найти</strong><p>Подборки и жанры помогут выбрать фильм под настроение.</p></div><div class="feature"><div class="symbol">▣</div><strong>На любом экране</strong><p>Интерфейс адаптируется под телефон, планшет и компьютер.</p></div></div></section>
+  <section class="section noir-why" id="why-noir" aria-labelledby="whyNoirTitle">
+  <div class="section-head">
+    <h2 id="whyNoirTitle">Почему NOIR</h2>
+    <span class="noir-why-tag">CLUB STANDARD</span>
+  </div>
+
+  <div class="noir-why-grid">
+    <article class="noir-why-card noir-why-card--lead">
+      <div class="noir-why-top">
+        <span class="noir-why-num">01</span>
+        <span class="noir-why-glyph" aria-hidden="true">◈</span>
+      </div>
+      <strong>Всё в одном месте</strong>
+      <p>Каталог фильмов и сериалов с быстрым поиском, историей просмотров и единым доступом без лишнего шума.</p>
+    </article>
+
+    <article class="noir-why-card">
+      <div class="noir-why-top">
+        <span class="noir-why-num">02</span>
+        <span class="noir-why-glyph" aria-hidden="true">⌕</span>
+      </div>
+      <strong>Легко найти</strong>
+      <p>Настроения, жанры и живые подборки помогают выбрать кино за пару секунд.</p>
+    </article>
+
+    <article class="noir-why-card">
+      <div class="noir-why-top">
+        <span class="noir-why-num">03</span>
+        <span class="noir-why-glyph" aria-hidden="true">▣</span>
+      </div>
+      <strong>На любом экране</strong>
+      <p>Адаптивная сетка, кино-режим в плеере и аккуратная навигация на телефоне, планшете и ПК.</p>
+    </article>
+  </div>
+</section>
 </main>
 
 
@@ -3717,16 +4055,26 @@ body.player-open .poster::before {
 
 <div class="player-backdrop" id="playerModal" aria-hidden="true">
   <div class="player-pulse-layer" aria-hidden="true"></div>
+  <canvas class="player-snow-canvas" id="noirPlayerSnowCanvas" aria-hidden="true"></canvas>
   <div class="player-shell">
     <div class="player-top">
-  <button class="player-back" id="playerBack">← Назад к фильму</button>
-  <div class="player-top-actions">
-    <button type="button" class="player-focus-btn" id="playerFocusBtn" title="Кино-режим">☾ Свет</button>
-  </div>
-</div>
+      <button class="player-back" id="playerBack">← Назад к фильму</button>
+      <div class="player-top-actions">
+        <button type="button" class="player-focus-btn" id="playerFocusBtn" title="Кино-режим">☾ Свет</button>
+      </div>
+    </div>
+
+    <div class="holiday-garland holiday-garland--player" aria-hidden="true">
+      <div class="holiday-garland-track" id="playerGarlandTrack"></div>
+    </div>
+
+    <div class="player-heading">
+      <h2 id="playerTitle">Просмотр фильма</h2>
+    </div>
 <div class="player-heading">
   <h2 id="playerTitle">Просмотр фильма</h2>
 </div>
+
 
     <div class="player-disclaimer" id="noirDisclaimer">
       <button type="button" class="player-disclaimer-toggle" id="toggleDisclaimer" aria-label="Свернуть дисклеймер" title="Свернуть / развернуть">
@@ -5362,7 +5710,12 @@ startApp();
   </div>
 </footer>
 <div class="noir-preloader" id="noirPreloader" role="status" aria-live="polite" aria-label="Загрузка NOIR CLUB">
+  <div class="noir-preloader-snow" aria-hidden="true">
+    <span>❄</span><span>✦</span><span>❄</span><span>·</span><span>❄</span>
+    <span>✦</span><span>·</span><span>❄</span><span>✦</span><span>❄</span>
+  </div>
   <div class="noir-preloader-inner">
+    <div class="noir-preloader-holiday-tag">✦ С НОВЫМ 2027 ГОДОМ ✦</div>
     <div class="noir-preloader-brand">NOIR CLUB</div>
     <div class="noir-preloader-bar" aria-hidden="true"></div>
   </div>
@@ -7224,46 +7577,81 @@ if (disclaimerBox && toggleBtn) {
 
 })();
 </script>
-<svg width="0" height="0" style="position:fixed; pointer-events:none;" aria-hidden="true">
-  <defs>
-    <filter id="liquid-lens-refraction" x="-20%" y="-20%" width="140%" height="140%">
-      <!-- Создаём карту выпуклой линзы -->
-      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="1" result="noise" />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </defs>
-</svg>
-<div class="noir-changelog-overlay" id="noirChangelogOverlay">
-  <div class="noir-changelog" id="noirChangelog">
+<div class="noir-changelog-overlay is-hidden" id="noirChangelogOverlay" style="display:none">
+  <div class="noir-changelog noir-changelog--holiday" id="noirChangelog">
     <div class="noir-changelog-header">
-      <div class="noir-changelog-badge">✦ ЧТО НОВОГО · v2.4</div>
-      <button type="button" class="noir-changelog-close" id="closeChangelog" aria-label="Закрыть">&times;</button>
+      <div class="noir-changelog-badge">❄ С НОВЫМ 2027 ГОДОМ · v2.5</div>
+      <button type="button" class="noir-changelog-close" id="closeChangelog" aria-label="Закрыть">×</button>
     </div>
 
-    <h3 class="noir-changelog-title">Обновление NOIR CLUB</h3>
+    <div class="noir-santa-wrap" aria-hidden="true">
+      <div class="noir-santa-ring">
+        <svg class="noir-santa-svg" viewBox="0 0 140 140" width="112" height="112" fill="none">
+          <defs>
+            <linearGradient id="noirHatGrad" x1="28" y1="20" x2="108" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff4b6e"/>
+              <stop offset="55%" stop-color="#d61f47"/>
+              <stop offset="100%" stop-color="#7a1134"/>
+            </linearGradient>
+            <linearGradient id="noirGlassesGrad" x1="36" y1="62" x2="104" y2="78" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7ae8cd"/>
+              <stop offset="50%" stop-color="#2052b8"/>
+              <stop offset="100%" stop-color="#c99cff"/>
+            </linearGradient>
+            <linearGradient id="noirFurGrad" x1="28" y1="54" x2="112" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#cfd5e6"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M32 58C31 32 51 16 74 18C94 20 107 34 111 58H32Z" fill="url(#noirHatGrad)"/>
+          <path d="M74 18C96 17 115 29 118 52C109 47 101 38 92 29Z" fill="#9c1438" opacity="0.75"/>
+          <circle cx="117" cy="54" r="10" fill="url(#noirFurGrad)"/>
+          <rect x="26" y="51" width="88" height="16" rx="8" fill="url(#noirFurGrad)"/>
+
+          <circle cx="70" cy="76" r="29" fill="#ffd9c4"/>
+          <ellipse cx="49" cy="82" rx="5.5" ry="3.2" fill="#ff7b93" opacity="0.38"/>
+          <ellipse cx="91" cy="82" rx="5.5" ry="3.2" fill="#ff7b93" opacity="0.38"/>
+
+          <rect x="43" y="65" width="24" height="15" rx="5" fill="#090a10" stroke="url(#noirGlassesGrad)" stroke-width="2.4"/>
+          <rect x="73" y="65" width="24" height="15" rx="5" fill="#090a10" stroke="url(#noirGlassesGrad)" stroke-width="2.4"/>
+          <line x1="67" y1="71" x2="73" y2="71" stroke="#7ae8cd" stroke-width="2.4"/>
+          <path d="M47 69L54 76" stroke="#7ae8cd" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          <path d="M77 69L84 76" stroke="#ffe28a" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+
+          <path d="M39 78C39 104 53 121 70 121C87 121 101 104 101 78C92 86 81 89 70 89C59 89 48 86 39 78Z" fill="url(#noirFurGrad)"/>
+          <circle cx="70" cy="82" r="5.6" fill="#ff6b86"/>
+          <circle cx="68.3" cy="80.3" r="1.6" fill="#ffd4de" opacity="0.8"/>
+          <path d="M70 86C63 93 52 93 47 88C53 84 62 84 70 86Z" fill="#ffffff"/>
+          <path d="M70 86C77 93 88 93 93 88C87 84 78 84 70 86Z" fill="#ffffff"/>
+
+          <text x="14" y="38" fill="#ffe28a" font-size="14">✦</text>
+          <text x="114" y="28" fill="#7ae8cd" font-size="11">✦</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 class="noir-changelog-title">С Новым годом, NOIR!</h3>
+    <p class="noir-changelog-greeting">
+      Тёплых вечеров, сильного кино и нуля зависаний в новом сезоне.
+    </p>
 
     <ul class="noir-changelog-list">
       <li>
         <span class="changelog-dot"></span>
         <div>
-          <strong>Навигация Liquid Glass:</strong> добавлено перетаскивание капли пальцем с преломлением и пружинящей физикой.
+          <strong>Что поменялось:</strong> гирлянда в шапке и плеере, снег на фоне и новогодняя загрузка.
         </div>
       </li>
       <li>
-        <span class="changelog-dot"></span>
+        <span class="changelog-dot changelog-dot--gold"></span>
         <div>
-          <strong>Обновлённый плеер:</strong> добавлен сворачиваемый рекламный дисклеймер.
-        </div>
-      </li>
-      <li>
-        <span class="changelog-dot"></span>
-        <div>
-          <strong>Новый логотип:</strong> живое плазменное свечение в фирменных цветах проекта.
+          <strong>В следующем обновлении:</strong> раздел сериалов и улучшенные рекомендации под настроение.
         </div>
       </li>
     </ul>
 
-    <button type="button" class="noir-changelog-btn" id="okChangelog">Понятно, круто</button>
+    <button type="button" class="noir-changelog-btn" id="okChangelog">В кинозал</button>
   </div>
 </div>
 <script>
@@ -7271,17 +7659,30 @@ if (disclaimerBox && toggleBtn) {
   const overlay = document.getElementById('noirChangelogOverlay');
   const closeBtn = document.getElementById('closeChangelog');
   const okBtn = document.getElementById('okChangelog');
-  const CHANGELOG_VERSION = 'noir_changelog_v2.4';
-
   if (!overlay) return;
 
-  if (localStorage.getItem(CHANGELOG_VERSION) === 'hidden') {
+  const EVERY_N_VISITS = 20;
+  const VERSION_KEY = 'noir_changelog_visits_v2.5_ny2027';
+
+  let visits = 0;
+  try {
+    visits = (parseInt(localStorage.getItem(VERSION_KEY) || '0', 10) || 0) + 1;
+    localStorage.setItem(VERSION_KEY, String(visits));
+  } catch (_) {
+    visits = 1;
+  }
+
+  // Показываем на 1-й раз, затем на 21-й, 41-й...
+  if ((visits - 1) % EVERY_N_VISITS !== 0) {
+    overlay.classList.add('is-hidden');
     overlay.style.display = 'none';
     return;
   }
 
+  overlay.style.display = 'flex';
+  requestAnimationFrame(() => overlay.classList.remove('is-hidden'));
+
   function hideChangelog() {
-    localStorage.setItem(CHANGELOG_VERSION, 'hidden');
     overlay.classList.add('is-hidden');
     setTimeout(() => {
       overlay.style.display = 'none';
@@ -7290,8 +7691,6 @@ if (disclaimerBox && toggleBtn) {
 
   closeBtn?.addEventListener('click', hideChangelog);
   okBtn?.addEventListener('click', hideChangelog);
-
-  // Закрытие при клике по тёмному фону вокруг плашки
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) hideChangelog();
   });
@@ -7395,5 +7794,177 @@ if (disclaimerBox && toggleBtn) {
   mo.observe(screen, { childList: true });
   syncFocusButton();
 })();
+</script>
+<script>
+
+
+
+
+
+
+
+  // НОВЫЙ ГОД ВАЙБИК
+(function () {
+  const track = document.getElementById('holidayGarlandTrack');
+  if (!track) return;
+  const render = () => {
+    const count = Math.max(8, Math.min(28, Math.floor(window.innerWidth / 58)));
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('span');
+      b.className = 'garland-bulb';
+      b.style.animationDelay = `${(i % 5) * 0.45}s`;
+      frag.appendChild(b);
+    }
+    track.replaceChildren(frag);
+  };
+  render();
+  window.addEventListener('resize', render, { passive: true });
+})();
+
+(function () {
+  const canvas = document.getElementById('noirSnowCanvas');
+  if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  let flakes = [];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(24, Math.min(75, Math.floor((w * h) / 26000)));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.8 + Math.random() * 1.9,
+      vy: 0.35 + Math.random() * 0.75,
+      vx: -0.25 + Math.random() * 0.5,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + Math.random() * 0.55
+    }));
+  }
+
+  let rafId = 0;
+  function tick() {
+    if (!document.body.classList.contains('player-open') && !document.hidden) {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.phase += 0.015;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.25;
+
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  resize();
+  tick();
+  window.addEventListener('resize', resize, { passive: true });
+})();
+(function () {
+  const modal = document.getElementById('playerModal');
+  const canvas = document.getElementById('noirPlayerSnowCanvas');
+  if (!modal || !canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  let flakes = [];
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(18, Math.min(48, Math.floor((w * h) / 36000)));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.7 + Math.random() * 1.5,
+      vy: 0.3 + Math.random() * 0.6,
+      vx: -0.2 + Math.random() * 0.4,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.2 + Math.random() * 0.45
+    }));
+  }
+
+  function tick() {
+    if (modal.classList.contains('open') && !document.hidden) {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.phase += 0.014;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.phase) * 0.2;
+
+        if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+        if (f.x > w + 6) f.x = -6;
+        if (f.x < -6) f.x = w + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  tick();
+  window.addEventListener('resize', resize, { passive: true });
+})();
+
+(function () {
+  const track = document.getElementById('playerGarlandTrack');
+  const modal = document.getElementById('playerModal');
+  if (!track) return;
+
+  const render = () => {
+    const width = track.clientWidth || modal?.querySelector('.player-shell')?.clientWidth || window.innerWidth;
+    const count = Math.max(6, Math.min(18, Math.floor(width / 58)));
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('span');
+      b.className = 'garland-bulb';
+      b.style.animationDelay = `${(i % 5) * 0.45}s`;
+      frag.appendChild(b);
+    }
+
+    track.replaceChildren(frag);
+  };
+
+  render();
+  window.addEventListener('resize', render, { passive: true });
+  if (modal) {
+    new MutationObserver(() => {
+      if (modal.classList.contains('open') && !track.childElementCount) render();
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+
+
+</script>
+</body>
+  
 </script>
 </body></html>
